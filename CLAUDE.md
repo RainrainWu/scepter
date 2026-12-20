@@ -1,13 +1,7 @@
-This repo is undergoing a large-scale refactor. The target architecture below
-is the single source of truth.
+This repository holds the portable bots, skills and sub-agents laid out below. Changes go
+through pull requests, which CI and CODEOWNERS check.
 
-## Refactor approach
-- Work directly on main.
-- Existing files are obsolete. Ignore them or delete them; do not migrate,
-  preserve, or reference them.
-- Create every file at its target location as described below.
-
-## Target structure
+## Structure
 ```
 scepter/
 ├── .github/
