@@ -9,9 +9,14 @@ Table of contents: Before the first round, Each round, Stopping.
 ## Before the first round
 
 1. Read the loop state file if it exists, and continue from it.
-2. When the pull request has merge conflicts, merge the base branch into the pull request branch
+2. Read the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ when it exists. Start the
+   implementation instance at the effort the band of the riskiest module the ticket or spec points
+   to sets, because risky code needs a deeper look: Critical or High, high; Moderate, Low, no atlas
+   or no such module, medium. It keeps that effort for the run; pass it those modules' cards, whose
+   labels, untested functions and hot spots say where to look first.
+3. When the pull request has merge conflicts, merge the base branch into the pull request branch
    yourself, never rebasing, and give the conflicts to the implementation instance as pending items.
-3. With no approved design spec, ask the implementation instance, before it changes anything, to
+4. With no approved design spec, ask the implementation instance, before it changes anything, to
    name the one to three decisions the change rests on, each with the alternatives it rejected and
    why, and the existing code it copies the pattern from. A decision with no precedent in the
    repository that is costly to reverse is a user gate; record the others in the loop state and the
@@ -25,8 +30,10 @@ Table of contents: Before the first round, Each round, Stopping.
    references/communication__pull-requests.md sets. Tell it never to push.
 2. After a round changes a lower branch of the stack, merge it into each branch above it, never
    rebasing.
-3. Review: start a new review instance for the full local review. It returns a verdict and each pull
-   request's readiness, with its must-fix items, should-fix items and questions.
+3. Review: start a new review instance for the full local review, at the effort the band of the
+   riskiest module in the round's diff sets, on the same scale, with those modules' cards. It
+   returns a verdict and each pull request's readiness, with its must-fix items, should-fix items
+   and questions.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.
