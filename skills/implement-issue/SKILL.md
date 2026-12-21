@@ -51,8 +51,8 @@ User gates: stop and return the report, opening with "Stopped: <the gate>" and i
 1. Read the ticket and detect its state with references/criteria__state-detection.md.
 2. Nothing left: report and stop, removing the worktree once merged. Only running: go to step 5.
 3. Otherwise check out the right branch in the ticket's worktree and run references/method__loop.md
-   on the whole stack (one branch is a stack of one) with the ticket (and its approved design spec,
-   if linked) or the pending items, delegating only to code-maintainer at xhigh effort per instance.
+   on the whole stack (one branch is a stack of one) with the ticket (and approved design spec, if
+   linked) or the pending items, delegating only to code-maintainer, at the effort it sets each.
 4. When the whole stack passes with nothing left, open its missing pull requests bottom first or
    push; handle threads and read back writes with references/practice__pull-requests.md.
 5. Label each pull request it opened, then run the watch cycles in references/method__watch.md:

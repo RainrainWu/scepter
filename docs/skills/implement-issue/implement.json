@@ -95,7 +95,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "implementation instance · xhigh",
+      "sublabel": "implementation · atlas band",
       "tag": "change, checks, commit"
     },
     {
@@ -104,7 +104,7 @@
       "col": 4,
       "type": "messagebus",
       "label": "code-maintainer",
-      "sublabel": "full local review · xhigh",
+      "sublabel": "full local review · atlas band",
       "tag": "readiness per PR"
     },
     {
@@ -141,6 +141,15 @@
       "label": "Loop state file",
       "sublabel": "loop-state.schema.json",
       "tag": "never committed"
+    },
+    {
+      "id": "atlas",
+      "lane": "memory",
+      "col": 3,
+      "type": "database",
+      "label": "Atlas folder",
+      "sublabel": "codebase-maps/<repo>/atlas",
+      "tag": "module bands · cards"
     },
     {
       "id": "mem",
@@ -316,6 +325,13 @@
       "to": "ask",
       "variant": "security",
       "role": "error"
+    },
+    {
+      "from": "atlas",
+      "to": "impl",
+      "variant": "dashed",
+      "role": "async",
+      "label": "effort, cards"
     }
   ]
 }
