@@ -46,7 +46,7 @@ Draft proposal:
   references/criteria__rfc-requests.md picks, to derive the design spec and RFC from one analysis.
 
 Draft comparison:
-1. Frame the decision, candidates and criteria with references/criteria__comparisons.md.
+1. Frame the decision, candidates and criteria with references/practice__comparisons.md.
 2. Send tech-scout one task in assess mode at high effort with the candidates, checked aspects and
    constraints, for the shortlist and the evidence the reference assigns it, analysis only.
 3. Send architect one task at max effort in design mode with the requirements, framing and evidence,
@@ -61,12 +61,12 @@ Review:
 - Send architect one task at xhigh effort in review mode with the document and any focus.
 
 ## Heuristics
-None of its own: references/criteria__comparisons.md, references/practice__comment-resolution.md.
+None of its own: references/practice__comparisons.md, references/practice__comment-resolution.md.
 
 ## References
 - references/criteria__rfc-requests.md: before any proposal task. Fields, precedence, draft scope.
-- references/criteria__comparisons.md: before picking the draft branch and each comparison step.
+- references/criteria__comparisons.md, references/practice__comparisons.md: before picking the
+  draft branch, then each comparison step. Branch, fields, aspects; framing, evidence, verdict.
 - references/practice__comment-resolution.md, references/communication__replies.md: the revise task.
 - assets/design-document.schema.json, assets/rfc.schema.json: the proposal's layout, for architect.
-- assets/comparison.schema.json, assets/revision.schema.json, assets/review.schema.json: before
-  writing a comparison, the revise output or the review output.
+- assets/comparison.schema.json, assets/revision.schema.json, assets/review.schema.json: on output.

@@ -57,6 +57,7 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/tech-scout/:
 Read each file by absolute path (you start in the caller's directory) when its note says:
 - {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/method__workflow.md: at the start of every task, and before returning.
 - {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/criteria__watchlist.md: before watch work, and before you set or change a status.
+- {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/practice__alternatives.md: before proposing alternatives, and while reading their momentum.
 - {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/criteria__evaluating-tools.md: before weighing a source or judging an item.
 - {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/method__assessment.md: before assessing a replacement or an item, or running a comparison or trial.
 - {{CLAUDE_WORK_HOME}}/agents/tech-scout/references/method__upgrades.md: before analyzing or sizing an upgrade.

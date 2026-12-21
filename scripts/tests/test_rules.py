@@ -88,6 +88,21 @@ class TestSkills:
             "name a reference by its topic, without a -guide or -template suffix"
         ]
 
+    def test_long_reference_warns(self, snapshot):
+        def reference_of(lines):
+            text = "# topic\n\n" + "- An item.\n" * (lines - 2)
+            return with_skill(
+                snapshot,
+                references={
+                    "practice__topic.md": TextFile(path="skills/alpha/references/practice__topic.md", text=text)
+                },
+            )
+
+        assert list(check_skills(reference_of(65))) == []
+        findings = list(check_skills(reference_of(66)))
+        assert [finding.severity for finding in findings] == [Severity.WARNING]
+        assert "skills/alpha/references/practice__topic.md is 66 lines without frontmatter" in findings[0].message
+
     def test_markdown_template_asset(self, snapshot):
         assets = {"report-template.md": TextFile(path="skills/alpha/assets/report-template.md", text="# report\n")}
         found = messages(check_skills(with_skill(snapshot, assets=assets)))
