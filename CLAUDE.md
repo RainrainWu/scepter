@@ -121,7 +121,8 @@ scepter/
   Process steps; SKILL.md keeps the overall order.
 - Name a reference by its type and topic (`criteria__severity.md`, `communication__handoff.md`),
   never with a `-guide` or `-template` suffix. Fold a short file of the same type, read at the same
-  moment as another, into it.
+  moment as another, into it. Keep a reference within 65 lines without its frontmatter; split a
+  longer one by topic or by the moment it is read, and link each part from where the whole was.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
   structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
   Instructions about it go in SKILL.md, the agent definition or references/. An agent's result is

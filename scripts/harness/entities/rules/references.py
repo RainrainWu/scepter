@@ -10,8 +10,8 @@ import re
 from collections.abc import Iterator
 
 from harness.entities.files import Document
-from harness.entities.findings import Finding, error
-from harness.entities.policy import REFERENCE_TYPES
+from harness.entities.findings import Finding, error, warning
+from harness.entities.policy import BODY_LIMIT, REFERENCE_TYPES
 
 REFERENCE_NAME = re.compile(
     "(" + "|".join(reference_type.lower() for reference_type in REFERENCE_TYPES) + r")__[a-z0-9-]+\.md"
@@ -19,7 +19,7 @@ REFERENCE_NAME = re.compile(
 
 
 def check_reference(path: str, name: str, document: Document | None) -> Iterator[Finding]:
-    """A reference's name is <type>__<topic>.md, and its content has the form its type allows."""
+    """A reference's name is <type>__<topic>.md, its content has the form its type allows, and a long one warns."""
     match = REFERENCE_NAME.fullmatch(name)
     if match is None:
         yield error(
@@ -34,6 +34,12 @@ def check_reference(path: str, name: str, document: Document | None) -> Iterator
     if document is None:
         yield error(path, 1, "a reference must be UTF-8 text")
         return
+    if len(document.body) > BODY_LIMIT:
+        yield warning(
+            f"{path} is {len(document.body)} lines without frontmatter; split it by topic to keep each "
+            f"reference within {BODY_LIMIT}",
+            path,
+        )
     reference_type = match.group(1).capitalize()
     if reference_type == "Criteria" and not document.tables:
         yield error(path, 1, "a Criteria reference judges with a table")

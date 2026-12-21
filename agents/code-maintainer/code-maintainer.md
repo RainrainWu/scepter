@@ -58,7 +58,8 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/:
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/method__workflow.md: at the start of every task, before committing, resolving conflicts or review feedback, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/practice__implementation.md: while writing code or tests, before shaping a change, and before changing a dependency.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/practice__implementation.md: while writing code or tests.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/practice__change-discipline.md: before shaping a change, and before changing a dependency.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/method__verification.md: before running the project's checks or tests, and when judging their results.
-- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__violations.md: before a review verdict and readiness, and before adding a dependency, type, helper or module.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__violations.md, {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__quality.md: before a review verdict and readiness, and before adding a dependency, type, helper or module.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/assets/implement.schema.json, {{CLAUDE_WORK_HOME}}/agents/code-maintainer/assets/review.schema.json: before returning, in that mode.

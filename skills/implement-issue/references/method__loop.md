@@ -1,8 +1,8 @@
 # implement-issue loop
 
-Every step of the implement and review loop, and of the watch after a pull request is opened or
-pushed, in order. Read this before the first round, and again at each watch cycle. The rules the
-steps follow are in references/practice__loop.md and references/practice__watch.md.
+Every step of the implement and review loop, in order. Read this before the first round. The rules
+the steps follow are in references/practice__loop.md; the watch after a pull request is opened or
+pushed is in references/method__watch.md.
 
 ## Before the first round
 
@@ -37,22 +37,6 @@ steps follow are in references/practice__loop.md and references/practice__watch.
 6. Record the round in the loop state file: the round number, each pull request's readiness and
    findings, the check results, the attempts on each failing check, and the decisions made.
 
-## Each watch cycle
-
-1. Wait until every check on each head and the AI review have finished, investigating each failing
-   check as soon as it fails.
-2. When every check passed, the AI review finished with no new comment, and every AI review thread
-   is resolved or put to the owner, the watch is done.
-3. Otherwise take the in-scope failing checks and every AI review comment into a new pass of the
-   loop, from its first round, as pending items; its full local review runs before anything is
-   pushed. When the AI review finishes while the loop runs, add its comments to the next round, so
-   that one push answers both.
-4. Push, remove and add again the AI review label each pull request carries, then reply, resolve and
-   read back as references/practice__pull-requests.md says.
-5. Record the cycle in the loop state file: its heads, whether the label was added again on each,
-   the failing checks, and each AI review comment with how it was handled. Start the next cycle on
-   the new head.
-
 ## Stopping
 
 - The loop passes only when the review finds nothing: every pull request of the stack has the
@@ -61,8 +45,6 @@ steps follow are in references/practice__loop.md and references/practice__watch.
   on its own is informational.
 - Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
   one or one a watch cycle starts; the history in the loop state file carries over to later runs.
-- Run at most as many watch cycles as the maximum number of rounds, then stop at the user gate with
-  what remains.
 - An out-of-scope failure, a check out of attempts, a check waiting on an approval, and checks or an
   AI review still running after the wait stop the run, as references/practice__loop.md and
   references/practice__watch.md describe.

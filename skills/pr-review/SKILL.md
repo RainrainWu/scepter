@@ -23,7 +23,7 @@ risk is worse than an extra question; a weak concern is worse than none, as it c
 - Never write a secret's value anywhere, because the draft and comments are shared.
 
 ## Contract
-Inputs: the pull request link, any one of a stack (references/practice__modes.md); optionally the
+Inputs: the pull request link, any one of a stack (references/practice__stacks.md); optionally the
 mode and a focus; the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ when it exists.
 Without a mode, infer it from the author: the signed-in account → self; an automated account (type
 Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
@@ -44,12 +44,11 @@ User gates: stop and return to the caller when
 
 ## Process
 1. Order the stack and set each pull request's scope from its own diff, description, ticket, threads
-   and checks (references/practice__modes.md).
+   and checks (references/practice__stacks.md).
 2. Send code-maintainer one task in review mode at the effort references/practice__modes.md sets
-   from the atlas, with a temporary worktree of the top branch (removed at the end), each diff,
-   scope, checks and touched module's card, the mode's focus and the caller's. One instance per
-   agent per run; ask it to mark findings its memory records as recurring and to update memory once,
-   in its last task.
+   from the atlas, with a temporary worktree of the top branch (removed after), each diff, scope,
+   checks and touched module's card, the mode's focus and the caller's. One instance per agent per
+   run; ask it to flag recurring findings its memory holds and update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
 4. Merge and label the findings (references/criteria__comments.md), keep each pull request's
@@ -65,8 +64,9 @@ User gates: stop and return to the caller when
 - Prefer proposing a lint rule, type or test for a recurring finding, unless no tool can catch it.
 
 ## References
-- references/practice__modes.md: first. Stacks, scopes, each mode's focus, infrastructure changes.
-- references/criteria__comments.md: before labeling and the pending review. Levels, readiness.
+- references/practice__modes.md, references/practice__stacks.md: first. Focus, effort; stacks.
+- references/criteria__comments.md, references/practice__pending-review.md: before labeling, then
+  before the pending review. Levels, recurring findings, verdict; placing comments, readiness.
 - references/communication__comments.md: before writing the comments. Format, tone, limits.
 - assets/comment.schema.json, assets/verdict-comment.schema.json, assets/review.schema.json: before
   each comment, the verdict comment and the draft.

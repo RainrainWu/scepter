@@ -31,8 +31,7 @@ a person or taking a side is worse than a gap, a missed expectation worse than a
 
 ## Contract
 Inputs, from the caller: the event (a link, or its title and start time); the owner's own systems;
-the teams or projects in scope, when the event and its documents do not show them. Nothing beyond
-the agenda is in scope.
+the teams or projects in scope unless the event or its documents show them; nothing off the agenda.
 
 Output: the page assets/report.schema.json renders, published with the Artifact tool as a private
 HTML page, never a Claude Docs document, to the series' page link if any; its link and summary only
@@ -69,4 +68,5 @@ User gates: stop and return to the caller when
 - references/practice__system-map.md: before the architect task, passed with it. What to map, show.
 - references/criteria__attendees-and-pre-reads.md: before picking them. What counts, in what order.
 - references/criteria__retrospective.md: before a retrospective's trace task. What to trace, raise.
-- references/communication__brief.md, assets/report.schema.json: before writing the brief.
+- references/communication__brief.md, references/communication__attendees-and-pre-reads.md,
+  assets/report.schema.json: before writing the brief.

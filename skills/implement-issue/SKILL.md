@@ -55,7 +55,7 @@ User gates: stop and return the report, opening with "Stopped: <the gate>" and i
    if linked) or the pending items, delegating only to code-maintainer at xhigh effort per instance.
 4. When the whole stack passes with nothing left, open its missing pull requests bottom first or
    push; handle threads and read back writes with references/practice__pull-requests.md.
-5. Label each pull request it opened, then run the watch cycles in references/method__loop.md:
+5. Label each pull request it opened, then run the watch cycles in references/method__watch.md:
    failing checks and AI review comments go back through the loop, and each push re-adds the label.
 6. Have the final implementation instance update code-maintainer's memory once; write the report.
 
@@ -67,6 +67,6 @@ None of its own: references/practice__loop.md and references/practice__watch.md 
 - references/method__loop.md, references/practice__loop.md: before the first round. Steps, rules.
 - references/practice__pull-requests.md: before a worktree, branch, pull request or reply.
 - references/communication__pull-requests.md: before a commit, pull request or question.
-- references/practice__watch.md: after opening or pushing. Label, watching, AI comments.
+- references/method__watch.md, references/practice__watch.md: after opening or pushing. Cycles.
 - assets/pr-title.schema.json, assets/pr-body.schema.json, assets/loop-state.schema.json,
   assets/report.schema.json: before writing each.

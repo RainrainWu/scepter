@@ -1299,16 +1299,16 @@ opened. The complete license is preserved in
         <text x="853.5999999999999" y="271.9" class="t-backend" font-size="7" text-anchor="middle">owner assigned · never draft</text>
         </g>
 
-        <g id="node-watch" data-node-id="watch" data-node-label="Label + watch" tabindex="0" role="button" aria-label="Focus Label + watch, practice__watch.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="practice__watch.md" data-node-tag="re-label each push" data-node-context="Skill">
-          <title>Label + watch · practice__watch.md · Skill · re-label each push</title>
+        <g id="node-watch" data-node-id="watch" data-node-label="Label + watch" tabindex="0" role="button" aria-label="Focus Label + watch, method__watch.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="method__watch.md" data-node-tag="re-label each push" data-node-context="Skill">
+          <title>Label + watch · method__watch.md · Skill · re-label each push</title>
           <rect x="1017.1999999999998" y="212" width="92" height="68" rx="8" class="c-mask"/>
           <rect x="1017.1999999999998" y="212" width="92" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 7; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(1023.1999999999998 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" x="1063.1999999999998" y="243.9" class="t-primary" font-size="10.7" font-weight="600" text-anchor="middle">Label + watch</text>
-          <text x="1063.1999999999998" y="258.4" class="t-muted" font-size="7.7" text-anchor="middle">practice__watch.md</text>
-        <text x="1063.1999999999998" y="271.2" class="t-backend" font-size="7" text-anchor="middle">re-label each push</text>
+          <text x="1063.1999999999998" y="258.8" class="t-muted" font-size="8" text-anchor="middle">method__watch.md</text>
+        <text x="1063.1999999999998" y="271.6" class="t-backend" font-size="7" text-anchor="middle">re-label each push</text>
         </g>
 
         <g id="node-impl" data-node-id="impl" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, implementation instance · xhigh, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="implementation instance · xhigh" data-node-tag="change, checks, commit" data-node-context="Sub-agents">
