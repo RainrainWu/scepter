@@ -1,17 +1,19 @@
 # meeting-prep brief
 
-How the brief's text reaches the owner, who reads it in the minutes before the meeting. Read this
-before writing the brief; how to write the pre-reads, attendees and system owners is in
-references/communication__attendees-and-pre-reads.md.
+How the brief reaches the owner, who reads it minutes before the meeting; for pre-reads, attendees
+and system owners, see references/communication__attendees-and-pre-reads.md.
 
 Table of contents: Reading it in three minutes, The owner's part, What changed since last time,
 Retrospective, Agenda and decisions.
 
 ## Reading it in three minutes
 
-- The summary says, in three lines at most, the owner's part and the one change that matters most,
-  because it may be the only part read.
+- The summary goes with the link, not on the page: in three lines at most, the owner's part and the
+  one change that matters most, because it may be the only part read.
 - One line per point, the fact first, because the owner skims between meetings.
+- Say each matter once, where the owner acts on it: an ask in their part, an open question in the
+  questions, a risk or change in the references; elsewhere name its item, as a repeat reads as news.
+- Note a gap that weakens a point beside the point as well, because the data gaps fold away.
 - Dates instead of "soon" or "recently", and numbers with their base ("3 of 8 items"), because a
   vague word reads as either good or bad news.
 
@@ -48,8 +50,9 @@ Retrospective, Agenda and decisions.
 
 ## Agenda and decisions
 
-- Keep the agenda's own topics and order, so the brief can be read along with the meeting; with no
-  agenda, make the topics the owner's needs, then risks, then changes.
+- The agenda is the topics proposed in the event or a channel thread, one line each, the first three
+  in the order proposed, or "Not found."; group the references under its topics, else the owner's
+  needs, then risks, then changes, so the brief can be read along with the meeting.
 - State the decision's question as its document states it, then who decides and by when, as the
   sources name them; give each option's evidence for and against in the document's order.
 - Write what is still unknown as questions the meeting can answer, because an unknown left as a

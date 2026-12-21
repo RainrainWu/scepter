@@ -75,9 +75,9 @@
       "lane": "skill",
       "col": 1,
       "type": "backend",
-      "label": "Read event and links",
+      "label": "Read event, links, threads",
       "sublabel": "criteria__meeting-kinds.md",
-      "tag": "the kind sets the mode"
+      "tag": "agenda \u00b7 the kind sets the mode"
     },
     {
       "id": "sec",

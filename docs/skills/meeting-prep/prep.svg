@@ -1131,7 +1131,7 @@ opened. The complete license is preserved in
         <path data-edge-from="invoke" data-edge-to="g_event" data-edge-key="1" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="48,120;32,120;32,498;64,498" d="M 48 120 L 40 120 Q 32 120 32 128 L 32 490 Q 32 498 40 498 L 64 498" class="a-security" data-animate="edge" style="--step: 9;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="invoke" data-edge-to="read" data-edge-key="2" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="184,120;270,120;270,212" d="M 184 120 L 262 120 Q 270 120 270 128 L 270 212" class="a-emphasis" data-animate="edge" style="--step: 0;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="pick" data-edge-to="work" data-edge-label="three attendees" data-edge-key="3" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="782.8,280;782.8,338" d="M 782.8 280 L 782.8 338" class="a-default" data-animate="edge" style="--step: 4;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="prev" data-edge-to="read" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="270,650;270,678;352,678;352,246;336,246" d="M 270 650 L 270 670 Q 270 678 278 678 L 344 678 Q 352 678 352 670 L 352 254 Q 352 246 344 246 L 336 246" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="prev" data-edge-to="read" data-edge-key="4" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="270,598;270,533;349,533;349,296;294,296;294,280" d="M 270 598 L 270 541 Q 270 533 278 533 L 341 533 Q 349 533 349 525 L 349 304 Q 349 296 341 296 L 302 296 Q 294 296 294 288 L 294 280" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <path data-edge-from="read" data-edge-to="g_kind" data-edge-key="5" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="270,280;270,472" d="M 270 280 L 270 472" class="a-security" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="read" data-edge-to="sec" data-edge-label="kind, teams, open items" data-edge-key="6" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="294,212;294,162;448,162;448,338" d="M 294 212 L 294 170 Q 294 162 302 162 L 440 162 Q 448 162 448 170 L 448 338" class="a-default" data-animate="edge" style="--step: 1;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <path data-edge-from="sec" data-edge-to="arch" data-edge-label="changes + status" data-edge-key="7" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="518,372;612.8,372" d="M 518 372 L 612.8 372" class="a-default" data-animate="edge" style="--step: 2;" stroke-width="1.4" marker-end="url(#arrowhead)"/>
@@ -1168,16 +1168,16 @@ opened. The complete license is preserved in
         <text x="970.8" y="142" class="t-external" font-size="7" text-anchor="middle">never shared</text>
         </g>
 
-        <g id="node-read" data-node-id="read" data-node-label="Read event and links" tabindex="0" role="button" aria-label="Focus Read event and links, criteria__meeting-kinds.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="criteria__meeting-kinds.md" data-node-tag="the kind sets the mode" data-node-context="Skill">
-          <title>Read event and links · criteria__meeting-kinds.md · Skill · the kind sets the mode</title>
-          <rect x="204" y="212" width="132" height="68" rx="8" class="c-mask"/>
-          <rect x="204" y="212" width="132" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(210 218) scale(0.6875)">
+        <g id="node-read" data-node-id="read" data-node-label="Read event, links, threads" tabindex="0" role="button" aria-label="Focus Read event, links, threads, criteria__meeting-kinds.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="criteria__meeting-kinds.md" data-node-tag="agenda · the kind sets the mode" data-node-context="Skill">
+          <title>Read event, links, threads · criteria__meeting-kinds.md · Skill · agenda · the kind sets the mode</title>
+          <rect x="184" y="212" width="172" height="68" rx="8" class="c-mask"/>
+          <rect x="184" y="212" width="172" height="68" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(190 218) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="270" y="243.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Read event and links</text>
-          <text x="270" y="258" class="t-muted" font-size="7.9" text-anchor="middle">criteria__meeting-kinds.md</text>
-        <text x="270" y="270.8" class="t-backend" font-size="7" text-anchor="middle">the kind sets the mode</text>
+          <text data-node-label="" x="270" y="243.6" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">Read event, links, threads</text>
+          <text x="270" y="258.4" class="t-muted" font-size="8" text-anchor="middle">criteria__meeting-kinds.md</text>
+        <text x="270" y="271.2" class="t-backend" font-size="7" text-anchor="middle">agenda · the kind sets the mode</text>
         </g>
 
         <g id="node-pick" data-node-id="pick" data-node-label="Pick the top three" tabindex="0" role="button" aria-label="Focus Pick the top three, criteria__attendees-and-pre-reads.md, Skill" aria-pressed="false" data-node-kind="backend" data-node-sublabel="criteria__attendees-and-pre-reads.md" data-node-tag="attendees · pre-reads" data-node-context="Skill">
