@@ -46,8 +46,8 @@ User gates: stop and return to the caller when
 - the Artifact tool is unavailable or publishing fails: return the summary only, with no page.
 
 ## Process
-1. Read the event, its agenda and linked documents, the previous occurrence's date and the series'
-   key points in the caller's memory; classify it with references/criteria__meeting-kinds.md.
+1. Read the event, its links, topics proposed in it or a channel thread, the last occurrence's date
+   and the series' key points in memory; classify it with references/criteria__meeting-kinds.md.
 2. Send secretary one task at high effort, in the mode and with the inputs that reference names.
 3. In prep mode, for every kind but a retrospective:
    - Send architect a task at medium effort in map mode as references/practice__system-map.md says.
