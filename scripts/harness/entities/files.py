@@ -42,13 +42,15 @@ class Block(Value):
 
 
 class Section(Value):
-    """A level-two heading, the lines up to the next one, and the list items and top-level paragraphs in them."""
+    """A level-two heading, the lines up to the next one, and the list items, top-level paragraphs and
+    level-three headings in them."""
 
     name: str
     line: int
     lines: tuple[str, ...]
     items: tuple[Block, ...] = ()
     paragraphs: tuple[Block, ...] = ()
+    subsections: tuple[str, ...] = ()
 
 
 class Document(Value):
@@ -67,6 +69,7 @@ class Document(Value):
     items: tuple[Block, ...]
     tables: tuple[int, ...]
     ordered_lists: tuple[int, ...]
+    paragraphs: tuple[Block, ...] = ()
 
     @property
     def section_names(self) -> tuple[str, ...]:

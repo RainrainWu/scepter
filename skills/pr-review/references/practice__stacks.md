@@ -3,6 +3,8 @@
 In any mode, find the stack first and review it as one, so findings that span pull requests are
 not split across separate reviews. Read this first, with references/practice__modes.md.
 
+Table of contents: Finding the stack, Collecting each pull request, Reviewing it as one.
+
 ## Finding the stack
 
 - A pull request is in a stack when its base branch is the head branch of another open pull
@@ -33,7 +35,7 @@ not split across separate reviews. Read this first, with references/practice__mo
 - Anchor every comment to a line in its own pull request's diff and put it in that pull request's
   own pending review; never anchor one to the whole-stack diff, which no pull request shows.
 - Keep each pull request's readiness as code-maintainer returns it
-  (references/practice__pending-review.md). One above a sent-back pull request is "after its base": it
-  gets its own comments, but no suggested action until the base is fixed.
+  (references/practice__pending-review.md). One above a sent-back pull request is "after its base":
+  it gets its own comments, but no suggested action until the base is fixed.
 - The suggested verdict, the pending review and the quality record are per pull request; the
   draft lists them in stack order.

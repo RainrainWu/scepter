@@ -1,8 +1,9 @@
 # implement-issue loop practice
 
-The rules the implement and review loop follows: the stack, the instances, the full local review,
-failing checks and the loop state file. Read this with references/method__loop.md, before the first
-round.
+The rules the implement and review loop follows. Read this with references/method__loop.md, before
+the first round.
+
+Table of contents: The stack, Instances, The full local review, Failing checks, Loop state file.
 
 ## The stack
 

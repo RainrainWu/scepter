@@ -2,6 +2,8 @@
 
 Read when sizing the impact, and before writing the fix plan.
 
+Table of contents: Blast radius, Mitigation versus permanent fix.
+
 ## Blast radius
 
 Size who and what is affected (users, tenants, requests, data, downstream systems; read versus

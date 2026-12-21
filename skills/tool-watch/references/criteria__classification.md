@@ -2,6 +2,8 @@
 
 How to sort scan results and choose each tool's recommended action. Read this before sorting.
 
+Table of contents: Update types and categories, From watchlist status to recommended action.
+
 ## Update types and categories
 
 Classify each update against the version the caller runs. An update can be of more than one type;

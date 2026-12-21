@@ -2,6 +2,8 @@
 
 How to write review comments. Read this before writing them.
 
+Table of contents: Format, Tone and limits.
+
 ## Format
 
 Write every comment to its label's shape in assets/comment.schema.json, whose rendering puts the

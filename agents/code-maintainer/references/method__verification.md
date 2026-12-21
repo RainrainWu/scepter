@@ -2,6 +2,8 @@
 
 Read before running the project's checks and tests, and before judging their results.
 
+Table of contents: Steps, Reading results.
+
 ## Steps
 
 1. Run tests through the project's own commands, scoped to what changed first, then the full suite

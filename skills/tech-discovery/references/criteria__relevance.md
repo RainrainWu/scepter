@@ -3,6 +3,8 @@
 How to decide which discovered items go to tech-scout, and in what order. Read this before
 filtering.
 
+Table of contents: Worth evaluating, Skip, Ranking.
+
 ## Worth evaluating
 
 Pass an item on when it fits the stack and meets at least one of the other two criteria. Judge each

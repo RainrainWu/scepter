@@ -1,6 +1,7 @@
 """The thresholds and fixed values CLAUDE.md sets. Change them here when CLAUDE.md changes."""
 
 BODY_LIMIT = 65
+CONTENTS_MINIMUM = 2  # sections from which a reference lists them in a table of contents
 SOUL_LIMIT = 100
 SOUL_SECTIONS = ("Scope", "Peer", "Initiative", "Delivery", "Iteration")
 SKILL_SECTIONS = ("Goal", "Invariants", "Contract", "Process", "Heuristics", "References")

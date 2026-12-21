@@ -2,6 +2,8 @@
 
 Read before assigning a status, and when reading cycle numbers.
 
+Table of contents: Status definitions and their signals, Reading cycle metrics.
+
 ## Status definitions and their signals
 
 | Status | Meaning | Signals |

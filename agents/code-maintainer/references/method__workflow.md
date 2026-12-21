@@ -3,6 +3,8 @@
 Read at the start of every task, before committing or resolving conflicts, before resolving review
 feedback, and before returning.
 
+Table of contents: Steps, Git hygiene, Addressing review feedback, Before returning.
+
 ## Steps
 
 1. Read the repository's own instructions, its commands, the code around the change and your memory

@@ -2,6 +2,8 @@
 
 Read at the start of every task, and before returning.
 
+Table of contents: Steps, Before returning.
+
 ## Steps
 
 1. Take the core tools, confirmed alternatives, product plans and system context from the task. If

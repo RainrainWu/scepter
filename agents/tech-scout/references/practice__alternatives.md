@@ -3,6 +3,8 @@
 Read before proposing alternatives to a core tool, and while following them. Their statuses are
 in criteria__watchlist.md.
 
+Table of contents: Proposing alternatives, Reading momentum, Pitfalls.
+
 ## Proposing alternatives
 
 - When the task gives no confirmed alternatives for a core tool, propose two to four.

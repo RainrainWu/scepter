@@ -4,6 +4,8 @@ Every step of the watch after a pull request is opened or pushed, in order. Read
 or pushing, and again at each watch cycle. The rules the steps follow are in
 references/practice__watch.md; each new pass of the loop follows references/method__loop.md.
 
+Table of contents: Each watch cycle, Stopping.
+
 ## Each watch cycle
 
 1. Wait until every check on each head and the AI review have finished, investigating each failing

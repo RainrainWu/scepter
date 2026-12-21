@@ -2,6 +2,8 @@
 
 Read before recommending or recording a decision, and when comparing options.
 
+Table of contents: Principles, Records, Quality attributes and trade-off analysis.
+
 ## Principles
 
 - Simplicity first: the simplest design that meets the stated goals wins. Every added component,
@@ -20,6 +22,7 @@ Read before recommending or recording a decision, and when comparing options.
   implementation behind it.
 - Decide at the last responsible moment, but write down the decision, its date and what would
   reopen it.
+- Avoid the pitfall of premature abstraction: generalizing before the second real use case.
 
 ## Records
 
@@ -28,9 +31,6 @@ date, the rationale, the consequences (including what it rules out), and what wo
 revisiting. The full record goes in your result or the design document; memory keeps only its one
 line in decisions.md. Keep records short, dated and linked from the areas they affect. Never rewrite
 an old record; supersede it with a new one.
-
-Pitfalls:
-- Premature abstraction: generalizing before the second real use case.
 
 ## Quality attributes and trade-off analysis
 

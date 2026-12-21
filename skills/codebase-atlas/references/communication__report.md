@@ -2,6 +2,8 @@
 
 What each part of the report says. Read this before writing it.
 
+Table of contents: Content, Tone, Keep out.
+
 ## Content
 - **Summary:** the riskiest module and the biggest change since the last run, in the owner's words
   for the code, such as "the refund writer", not label names alone.

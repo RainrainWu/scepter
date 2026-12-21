@@ -4,6 +4,8 @@ Read while writing code or tests. First avoid every violation in criteria__viola
 criteria__quality.md; this file holds what the tables do not about writing, and
 practice__change-discipline.md how to shape a change.
 
+Table of contents: Writing, Tests.
+
 ## Writing
 
 - Check assumptions against real data: formats and keys, soft-delete and status flags,

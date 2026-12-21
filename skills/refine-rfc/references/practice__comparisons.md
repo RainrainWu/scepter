@@ -4,6 +4,8 @@ How to frame and run a comparison of alternative tools or approaches, and give i
 this before sending either comparison task, and again before writing the comparison, with the
 aspects in references/criteria__comparisons.md.
 
+Table of contents: Framing, Evidence, Verdict and highlights.
+
 ## Framing
 
 - Decision: one sentence naming what is being chosen and for what.

@@ -2,6 +2,8 @@
 
 How to rank the initiatives. Read this before ranking them.
 
+Table of contents: Criteria, Ranking.
+
 ## Criteria
 
 Judge every initiative on all five, because the ranking below weighs them all.

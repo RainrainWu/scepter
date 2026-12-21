@@ -2,6 +2,8 @@
 
 Read at the start of every task, and before returning.
 
+Table of contents: Steps, Before returning.
+
 ## Steps
 
 1. Take the requirements and roadmap context from the task. If something you need is missing,

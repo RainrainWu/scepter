@@ -3,6 +3,8 @@
 How to write each sub-ticket's description in the team's issue template. Read this before creating
 or updating the sub-tickets.
 
+Table of contents: Layout, Writing.
+
 ## Layout
 
 Write the description in the template's own layout (bold field names, one checked box under

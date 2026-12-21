@@ -2,6 +2,8 @@
 
 Read before weighing a source or judging an item.
 
+Table of contents: Weighing sources, Dimensions.
+
 ## Weighing sources
 
 Tiers, as a starting weight and not a verdict: 1. peer-reviewed papers, 2. preprints, 3. official

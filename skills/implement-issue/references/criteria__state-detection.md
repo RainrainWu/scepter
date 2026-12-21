@@ -3,6 +3,8 @@
 How to read the ticket, find its pull request and classify its state. Read this first, before
 checking anything out.
 
+Table of contents: Reading the ticket, Finding the pull request, Classifying.
+
 ## Reading the ticket
 
 Read the ticket in the team's Linear issue template (default name: "Agentic Issue Template"), and

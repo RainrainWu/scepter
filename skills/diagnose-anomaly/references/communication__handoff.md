@@ -2,6 +2,8 @@
 
 How to write the ticket draft for the permanent fix. Read this before writing the ticket draft.
 
+Table of contents: What the draft contains, What stays out, When the cause is not confirmed.
+
 ## What the draft contains
 
 - Title: the fix in the imperative, naming the system and the condition, so it says what to do.

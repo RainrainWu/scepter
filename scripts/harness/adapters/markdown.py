@@ -45,6 +45,11 @@ def parse(file: TextFile) -> Document:
         for index, token in enumerate(tokens)
         if token.type == "heading_open" and token.markup == "##" and token.level == 0
     ]
+    subheadings = [
+        (line(token), _first_text(tokens, index))
+        for index, token in enumerate(tokens)
+        if token.type == "heading_open" and token.markup == "###" and token.level == 0
+    ]
     ends = [heading_line for heading_line, _ in headings[1:]] + [body_start + len(body) + 1]
     sections = tuple(
         Section(
@@ -53,6 +58,7 @@ def parse(file: TextFile) -> Document:
             lines=file.lines[start : end - 1],
             items=tuple(block for block in items if start < block.line < end),
             paragraphs=tuple(block for block in paragraphs if start < block.line < end),
+            subsections=tuple(name for heading_line, name in subheadings if start < heading_line < end),
         )
         for (start, name), end in zip(headings, ends, strict=False)
     )
@@ -66,6 +72,7 @@ def parse(file: TextFile) -> Document:
         items=items,
         tables=tuple(line(token) for token in tokens if token.type == "table_open"),
         ordered_lists=tuple(line(token) for token in tokens if token.type == "ordered_list_open"),
+        paragraphs=paragraphs,
     )
 
 

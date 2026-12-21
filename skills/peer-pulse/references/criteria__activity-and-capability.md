@@ -1,9 +1,9 @@
 # peer-pulse activity and capability
 
-What to count, which areas to list, what to measure on each capability axis, the bar each measure
-must clear and how a score follows, so the caller learns what the person is strong at and how to
-work with them. Read this before the secretary task, send it with that task, and read it again
-before scoring.
+How the caller learns what the person is strong at and how to work with them. Read this before the
+secretary task, send it with that task, and read it again before scoring.
+
+Table of contents: Activity numbers, Most active areas, Capability measures, Scores.
 
 ## Activity numbers
 
