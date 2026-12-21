@@ -9,8 +9,8 @@ Retrospective, Agenda and decisions.
 
 ## Reading it in three minutes
 
-- The summary says, in three lines at most, the owner's part and the one change that matters most,
-  because it may be the only part read.
+- The summary goes with the link, not on the page: in three lines at most, the owner's part and the
+  one change that matters most, because it may be the only part read; the page opens on their part.
 - One line per point, the fact first, because the owner skims between meetings.
 - Say each matter once, where the owner acts on it: an ask in their part, an open question in the
   questions, a risk or change in the agenda; elsewhere name its item, because a repeat reads as news.
