@@ -19,5 +19,7 @@ Table of contents: Pre-reads and attendees, Who owns what.
 
 - One line per system: its owning team and its relation to the owner's systems, with evidence,
   because the owner needs to know who answers for each part.
+- List the owner's systems first, then upstream, downstream and no link, because the page keeps
+  the order given and folds the list away.
 - Mark an inferred dependency, and put systems with no link to the owner's in one closing line,
   because a guessed link said in the room becomes a fact.
