@@ -110,7 +110,7 @@
       "type": "backend",
       "label": "Write the page",
       "sublabel": "report.schema.json \u00b7 HTML",
-      "tag": "changes since the note"
+      "tag": "scope \u00b7 areas \u00b7 scores \u00b7 metrics"
     },
     {
       "id": "out",

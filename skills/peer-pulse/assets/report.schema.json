@@ -7,15 +7,11 @@
     "person",
     "sources",
     "summary",
-    "changes_since_last_note",
     "current_projects",
-    "recent_deliveries",
-    "activity",
-    "capability",
     "areas",
     "relation",
-    "blockers",
-    "topics",
+    "capability",
+    "activity",
     "caveats"
   ],
   "properties": {
@@ -77,20 +73,6 @@
       "type": "string",
       "description": "Three lines or fewer, returned to the caller with the page link; the page leaves it out."
     },
-    "changes_since_last_note": {
-      "oneOf": [
-        {
-          "const": "first note"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "description": "<fact>: <as the last note had it> → <as it is now>"
-          }
-        }
-      ]
-    },
     "current_projects": {
       "type": "array",
       "items": {
@@ -138,175 +120,8 @@
             }
           }
         }
-      }
-    },
-    "recent_deliveries": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "delivery",
-          "what_changed",
-          "date",
-          "links"
-        ],
-        "properties": {
-          "delivery": {
-            "type": "string"
-          },
-          "what_changed": {
-            "type": "string"
-          },
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "links": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https?://"
-            }
-          }
-        }
-      }
-    },
-    "activity": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "tool",
-          "counts"
-        ],
-        "properties": {
-          "tool": {
-            "type": "string"
-          },
-          "counts": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": [
-                "count"
-              ],
-              "properties": {
-                "count": {
-                  "type": "string"
-                },
-                "value": {
-                  "type": "string",
-                  "description": "Left out when the tool cannot give it; a floor ends with a plus."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "capability": {
-      "type": "object",
-      "required": [
-        "axes",
-        "working_together"
-      ],
-      "properties": {
-        "axes": {
-          "type": "array",
-          "minItems": 4,
-          "maxItems": 4,
-          "items": {
-            "type": "object",
-            "required": [
-              "axis",
-              "reason",
-              "measures",
-              "evidence"
-            ],
-            "properties": {
-              "axis": {
-                "enum": [
-                  "delivery",
-                  "autonomy",
-                  "leadership",
-                  "collaboration"
-                ]
-              },
-              "score": {
-                "enum": [
-                  1,
-                  2,
-                  3
-                ],
-                "description": "Left out when not assessed."
-              },
-              "partial": {
-                "type": "boolean"
-              },
-              "reason": {
-                "type": "string"
-              },
-              "measures": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "measure",
-                    "value",
-                    "met"
-                  ],
-                  "properties": {
-                    "measure": {
-                      "type": "string"
-                    },
-                    "value": {
-                      "type": "string",
-                      "description": "With its base, such as \"1 of 4\"."
-                    },
-                    "met": {
-                      "enum": [
-                        "met",
-                        "partly met",
-                        "not met",
-                        "not assessable"
-                      ]
-                    }
-                  }
-                }
-              },
-              "evidence": {
-                "type": "array",
-                "maxItems": 2,
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "title",
-                    "link"
-                  ],
-                  "properties": {
-                    "title": {
-                      "type": "string"
-                    },
-                    "link": {
-                      "type": "string",
-                      "format": "uri",
-                      "pattern": "^https?://"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "working_together": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
+      },
+      "description": "The primary scope: the projects the person works on now."
     },
     "areas": {
       "type": "array",
@@ -344,7 +159,8 @@
             "description": "A date, or \"—\"."
           }
         }
-      }
+      },
+      "description": "The most active areas."
     },
     "relation": {
       "oneOf": [
@@ -493,69 +309,137 @@
             }
           }
         }
-      ]
+      ],
+      "description": "The stakeholder importance to the caller, and the component map."
     },
-    "blockers": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "blocker",
-          "waits_on",
-          "where_i_could_help",
-          "links"
-        ],
-        "properties": {
-          "blocker": {
-            "type": "string"
-          },
-          "waits_on": {
-            "type": "string",
-            "description": "What it waits on, and since when."
-          },
-          "where_i_could_help": {
-            "type": "string",
-            "description": "A concrete offer, or \"none\"."
-          },
-          "links": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https?://"
+    "capability": {
+      "type": "object",
+      "required": [
+        "axes"
+      ],
+      "properties": {
+        "axes": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "axis",
+              "reason",
+              "measures",
+              "evidence"
+            ],
+            "properties": {
+              "axis": {
+                "enum": [
+                  "delivery",
+                  "autonomy",
+                  "leadership",
+                  "collaboration"
+                ]
+              },
+              "score": {
+                "enum": [
+                  1,
+                  2,
+                  3
+                ],
+                "description": "Left out when not assessed."
+              },
+              "partial": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "measures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "measure",
+                    "value",
+                    "met"
+                  ],
+                  "properties": {
+                    "measure": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string",
+                      "description": "With its base, such as \"1 of 4\"."
+                    },
+                    "met": {
+                      "enum": [
+                        "met",
+                        "partly met",
+                        "not met",
+                        "not assessable"
+                      ]
+                    }
+                  }
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "link"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "link": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https?://"
+                    }
+                  }
+                }
+              }
             }
           }
         }
       }
     },
-    "topics": {
+    "activity": {
       "type": "array",
       "items": {
         "type": "object",
         "required": [
-          "topic",
-          "why_now",
-          "links"
+          "tool",
+          "counts"
         ],
         "properties": {
-          "topic": {
+          "tool": {
             "type": "string"
           },
-          "why_now": {
-            "type": "string"
-          },
-          "links": {
+          "counts": {
             "type": "array",
-            "minItems": 1,
             "items": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https?://"
+              "type": "object",
+              "required": [
+                "count"
+              ],
+              "properties": {
+                "count": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Left out when the tool cannot give it; a floor ends with a plus."
+                }
+              }
             }
           }
         }
-      }
+      },
+      "description": "The metrics, by tool."
     },
     "caveats": {
       "type": "array",
@@ -574,8 +458,9 @@
             "description": "An unreachable or incomplete source, or the window, base and context of a number shown."
           }
         }
-      }
+      },
+      "description": "Only those that change how a number, score or finding on the page reads."
     }
   },
-  "x-render": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n{{#person}}<title>{{name}} work pulse</title>{{/person}}\n<style>\n:root{--bg:#f6f5f3;--card:#fff;--ink:#1c1917;--muted:#62594f;--line:#e4e0db;--soft:#f1efec;--grid:#e9e5e0;--accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f4f1;--warn:#a16207;--bad:#b91c1c;--good:#15803d}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#0f0e0d;--card:#1b1917;--ink:#f3f1ee;--muted:#a8a097;--line:#2e2a26;--soft:#25221f;--grid:#2a2724;--accent:#2dd4bf;--accent-ink:#0b1a1d;--accent-soft:#12302c;--warn:#facc15;--bad:#f87171;--good:#4ade80;color-scheme:dark}}\n:root[data-theme=\"dark\"]{--bg:#0f0e0d;--card:#1b1917;--ink:#f3f1ee;--muted:#a8a097;--line:#2e2a26;--soft:#25221f;--grid:#2a2724;--accent:#2dd4bf;--accent-ink:#0b1a1d;--accent-soft:#12302c;--warn:#facc15;--bad:#f87171;--good:#4ade80;color-scheme:dark}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth;scroll-padding-top:64px}\n@media (min-width:1000px){html{scroll-padding-top:16px}}\nbody{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,\"Segoe UI\",sans-serif}\na{color:var(--accent)}\n.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}\n@media (min-width:1000px){.wrap{grid-template-columns:168px minmax(0,1fr)}}\nnav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;margin:-24px -16px 0;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}\nnav a{flex:none;font-size:13px;text-decoration:none;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}\nnav a:hover{color:var(--ink)}\n@media (min-width:1000px){nav{top:24px;align-self:start;flex-direction:column;overflow:visible;margin:0;padding:0;background:none;border:0}nav a{border:0;background:none;border-left:2px solid var(--line);border-radius:0;padding:3px 10px}nav a:hover{border-left-color:var(--accent)}}\nmain{max-width:800px;min-width:0}\nheader h1{font-size:26px;line-height:1.25;margin:0 0 8px}\n.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\n.chip{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}\n.chip.strong{background:var(--accent-soft);color:var(--accent)}\n.chip b{color:var(--ink);font-weight:600;margin-right:4px}\nsection{margin-top:32px}\nh2{font-size:18px;line-height:1.3;margin:0 0 12px}\nh3{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}\np{margin:0}\n.callout{margin-top:20px;padding:12px 16px;background:var(--accent-soft);border-radius:10px}\n.callout h2{font-size:14px;margin:0 0 4px}\n.callout ul{margin:0;padding-left:18px}\nul.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}\n.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:0}\n.item.lead{border-left:4px solid var(--accent)}\n.why{color:var(--muted);font-size:14px;margin-top:2px}\n.links{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}\n.links a{font-size:12px;line-height:20px;padding:0 8px;border:1px solid var(--line);border-radius:999px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.links a:hover{border-color:var(--accent)}\n.date{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-right:6px}\n.none{color:var(--muted);font-style:italic;margin:0}\n.rule{color:var(--muted);font-size:13px;margin-top:10px}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}\n[data-status=\"on track\"]{background:transparent;border:1px solid var(--good);color:var(--good)}\n[data-status=\"at risk\"]{background:transparent;border:1px solid var(--warn);color:var(--warn)}\n[data-status=\"blocked\"]{background:transparent;border:1px solid var(--bad);color:var(--bad)}\n.cap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}\n@media (min-width:720px){.cap{grid-template-columns:260px minmax(0,1fr);align-items:start}}\n.radar{max-width:300px;width:100%;margin:0 auto}\n.radar svg{width:100%;height:auto;display:block}\n.axis .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}\n.axis .name{font-weight:600;text-transform:capitalize}\n.axis .score{font:600 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace}\n.kv{display:inline-flex;gap:6px;font-size:12px;line-height:20px;padding:0 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin:6px 6px 0 0}\n.kv b{font-weight:600}\n.kv[data-met=\"met\"] b{color:var(--good)}.kv[data-met=\"partly met\"] b{color:var(--warn)}.kv[data-met=\"not met\"] b{color:var(--bad)}.kv[data-met=\"not assessable\"] b{color:var(--muted)}\n.badge{display:inline-block;font-weight:600;font-size:14px;padding:2px 12px;border-radius:999px;text-transform:capitalize;margin-bottom:8px}\n.badge[data-level=\"high\"]{background:var(--accent);color:var(--accent-ink)}\n.badge[data-level=\"medium\"]{background:var(--accent-soft);color:var(--accent)}\n.badge[data-level=\"low\"]{background:var(--soft);color:var(--muted)}\n.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:10px}\n.scroll svg{display:block;min-width:660px;width:100%;height:auto}\n.areas li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}\n.areas .grow{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}\n.tile .v{display:block;font:600 22px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}\ndetails.fold{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}\ndetails.fold>summary{cursor:pointer;font-weight:600;font-size:16px}\ndetails.fold[open]>summary{margin-bottom:10px}\ndetails.fold li{margin:4px 0}\ndetails.list>summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}\n.ring{fill:none;stroke:var(--grid)}.spoke{stroke:var(--line)}\n.rpoly{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}\n.vtx{fill:var(--accent);stroke:var(--card);stroke-width:2}\n.t{fill:var(--muted);font:600 13px system-ui,sans-serif}.tm{fill:var(--muted);font:400 11px system-ui,sans-serif}.scv{fill:var(--ink);font:600 15px ui-monospace,monospace}\n.node{fill:var(--card);stroke-width:1.5}.node.person{stroke:var(--accent);stroke-width:2.5}.node.shared{stroke:var(--muted)}.node.caller{stroke:var(--line)}\n.nname{fill:var(--ink);font:600 12.5px system-ui,sans-serif}.ndet{fill:var(--muted);font:400 11.5px system-ui,sans-serif}\n.edge{fill:none;stroke:var(--muted);stroke-width:1.6}.edge.inferred{stroke-dasharray:5 4}\n.elab{fill:var(--muted);font:500 11px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}\n.colh{fill:var(--muted);font:600 11px system-ui,sans-serif;letter-spacing:.08em}.arrowhead{fill:var(--muted)}\n@media print{body{background:#fff;color:#000}nav{display:none}.wrap{display:block}.item,details.fold{break-inside:avoid}}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<nav aria-label=\"Sections\">\n<a href=\"#together\">Working together</a>\n<a href=\"#topics\">Topics</a>\n<a href=\"#blockers\">Blockers</a>\n<a href=\"#capability\">Capability</a>\n<a href=\"#relation\">Relation to yours</a>\n<a href=\"#work\">Their work</a>\n<a href=\"#activity\">Activity</a>\n<a href=\"#caveats\">Caveats</a>\n</nav>\n<main>\n<header>\n{{#person}}\n<h1>{{name}}</h1>\n<div class=\"chips\">\n{{#job_title}}<span class=\"chip strong\">{{job_title}}</span>{{/job_title}}\n<span class=\"chip\">{{since}} to {{until}}</span>\n<span class=\"chip\">prepared {{prepared_at}}</span>\n</div>\n{{/person}}\n<div class=\"chips\" style=\"margin-top:6px\">{{#sources}}<span class=\"chip\"><b>{{tool}}</b>{{result}}{{#detail}} · {{detail}}{{/detail}}</span>{{/sources}}</div>\n</header>\n\n<div class=\"callout\">\n<h2>Since the last note</h2>\n<ul>{{#changes_since_last_note}}<li>{{.}}</li>{{/changes_since_last_note}}</ul>\n{{^changes_since_last_note}}<p class=\"none\">none</p>{{/changes_since_last_note}}\n</div>\n\n{{#capability}}\n<section id=\"together\">\n<h2>Working together</h2>\n<ul class=\"items\">{{#working_together}}<li class=\"item lead\">{{.}}</li>{{/working_together}}</ul>\n{{^working_together}}<p class=\"none\">none</p>{{/working_together}}\n</section>\n{{/capability}}\n\n<section id=\"topics\">\n<h2>Topics worth discussing</h2>\n<ul class=\"items\">{{#topics}}<li class=\"item\"><p>{{topic}}</p><p class=\"why\">{{why_now}}</p><div class=\"links\">{{#links}}<a href=\"{{.}}\" title=\"{{.}}\" target=\"_blank\" rel=\"noopener\">source</a>{{/links}}</div></li>{{/topics}}</ul>\n{{^topics}}<p class=\"none\">none</p>{{/topics}}\n</section>\n\n<section id=\"blockers\">\n<h2>Blockers, and where you could help</h2>\n<ul class=\"items\">{{#blockers}}<li class=\"item\"><p>{{blocker}}</p><p class=\"why\">Waits on {{waits_on}}</p><p class=\"why\">You could help: {{where_i_could_help}}</p><div class=\"links\">{{#links}}<a href=\"{{.}}\" title=\"{{.}}\" target=\"_blank\" rel=\"noopener\">source</a>{{/links}}</div></li>{{/blockers}}</ul>\n{{^blockers}}<p class=\"none\">none</p>{{/blockers}}\n</section>\n\n{{#capability}}\n<section id=\"capability\">\n<h2>Capability</h2>\n<div class=\"cap\">\n<div class=\"radar\" id=\"radar\"></div>\n<ul class=\"items\" id=\"axes\">{{#axes}}<li class=\"item axis\" data-axis=\"{{axis}}\" data-score=\"{{score}}\"><div class=\"head\"><span class=\"name\">{{axis}}</span><span class=\"score\">{{#score}}{{score}}<span class=\"why\"> / 3</span>{{/score}}{{^score}}<span class=\"why\">not assessed</span>{{/score}}</span>{{#partial}}<span class=\"chip\">partial</span>{{/partial}}</div><p class=\"why\">{{reason}}</p><div>{{#measures}}<span class=\"kv\" data-met=\"{{met}}\">{{measure}} <b>{{value}}</b></span>{{/measures}}</div><div class=\"links\">{{#evidence}}<a href=\"{{link}}\" title=\"{{link}}\" target=\"_blank\" rel=\"noopener\">{{title}}</a>{{/evidence}}</div></li>{{/axes}}</ul>\n</div>\n<p class=\"rule\">Scored 1 to 3 per axis against fixed bars, never against other people; working hours, availability and time planning are never evidence.</p>\n</section>\n{{/capability}}\n\n{{#relation}}\n<section id=\"relation\">\n<h2>Relation to your systems</h2>\n{{#missing}}<p class=\"none\">{{missing}}</p>{{/missing}}\n{{#level}}<span class=\"badge\" data-level=\"{{level}}\">{{level}}</span>\n<p>{{reason}}</p>{{/level}}\n<ul class=\"items\" style=\"margin-top:10px\">{{#findings}}<li class=\"item\"><span class=\"chip\">{{type}}</span><p>{{finding}}</p><div class=\"links\"><a href=\"{{link}}\" title=\"{{link}}\" target=\"_blank\" rel=\"noopener\">source</a></div></li>{{/findings}}</ul>\n{{#unconnected}}<p class=\"why\" style=\"margin-top:8px\">No connection: {{unconnected}}</p>{{/unconnected}}\n{{#map}}\n<div class=\"scroll\" id=\"map\"></div>\n<p class=\"why\">{{caption}}</p>\n<details class=\"list\"><summary>As a list</summary>\n<ul id=\"map-nodes\">{{#nodes}}<li data-id=\"{{id}}\" data-column=\"{{column}}\" data-row=\"{{row}}\" data-label=\"{{label}}\" data-detail=\"{{detail}}\">{{column}}: {{label}}{{#detail}} ({{detail}}){{/detail}}</li>{{/nodes}}</ul>\n<ul id=\"map-edges\">{{#edges}}<li data-from=\"{{from}}\" data-to=\"{{to}}\" data-label=\"{{label}}\" data-inferred=\"{{inferred}}\">{{from}} → {{to}}: {{label}}{{#inferred}} (inferred){{/inferred}}</li>{{/edges}}</ul>\n</details>\n{{/map}}\n{{#level}}<p class=\"rule\">High: the same system or a direct dependency. Medium: upstream or downstream across a clear interface. Low: otherwise.</p>{{/level}}\n</section>\n{{/relation}}\n\n<section id=\"work\">\n<h2>Their work</h2>\n<h3>Current projects</h3>\n<div class=\"cards\">{{#current_projects}}<div class=\"item\"><div class=\"chips\"><b>{{project}}</b><span class=\"chip\" data-status=\"{{status}}\">{{status}}</span></div><p class=\"why\">{{where_it_stands}}</p><div class=\"links\">{{#links}}<a href=\"{{link}}\" title=\"{{link}}\" target=\"_blank\" rel=\"noopener\">{{title}}</a>{{/links}}</div></div>{{/current_projects}}</div>\n{{^current_projects}}<p class=\"none\">none</p>{{/current_projects}}\n<h3>Recent deliveries</h3>\n<ul class=\"items\">{{#recent_deliveries}}<li class=\"item\"><p><span class=\"date\">{{date}}</span>{{delivery}}</p><p class=\"why\">{{what_changed}}</p><div class=\"links\">{{#links}}<a href=\"{{.}}\" title=\"{{.}}\" target=\"_blank\" rel=\"noopener\">source</a>{{/links}}</div></li>{{/recent_deliveries}}</ul>\n{{^recent_deliveries}}<p class=\"none\">none</p>{{/recent_deliveries}}\n<h3>Most active areas</h3>\n<ul class=\"items areas\">{{#areas}}<li class=\"item\"><span class=\"chip\">{{tool}} {{kind}}</span><a class=\"grow\" href=\"{{link}}\" target=\"_blank\" rel=\"noopener\">{{name}}</a><span class=\"why\">{{activity}} · last {{last}}</span></li>{{/areas}}</ul>\n{{^areas}}<p class=\"none\">none</p>{{/areas}}\n</section>\n\n<details class=\"fold\" id=\"activity\">\n<summary>Activity counts</summary>\n<p class=\"why\">Counts measure activity, not impact.</p>\n{{#activity}}<h3>{{tool}}</h3><div class=\"tiles\">{{#counts}}<div class=\"item tile\"><span class=\"v\">{{#value}}{{value}}{{/value}}{{^value}}—{{/value}}</span><span class=\"why\">{{count}}</span></div>{{/counts}}</div>{{/activity}}\n{{^activity}}<p class=\"none\">none</p>{{/activity}}\n</details>\n\n<details class=\"fold\" id=\"caveats\">\n<summary>Caveats</summary>\n<ul>{{#caveats}}<li><span class=\"chip\">{{tool}}</span> {{caveat}}</li>{{/caveats}}</ul>\n{{^caveats}}<p class=\"none\">none</p>{{/caveats}}\n</details>\n</main>\n</div>\n<script>\n(function () {\n  var NS = 'http://www.w3.org/2000/svg';\n  function sv(tag, attrs, text) {\n    var e = document.createElementNS(NS, tag);\n    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });\n    if (text != null) e.textContent = text;\n    return e;\n  }\n  function label(href) {\n    try {\n      var url = new URL(href);\n      if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;\n      var parts = url.hostname.split('.');\n      var site = parts.length > 1 ? parts[parts.length - 2] : parts[0];\n      if (site.length <= 3 && parts.length > 2) site = parts[parts.length - 3];\n      var id = (url.pathname + url.hash).match(/\\b[A-Z][A-Z0-9]+-\\d+\\b/) || url.pathname.match(/\\/pull\\/(\\d+)/);\n      var tail = id ? (id[1] ? ' #' + id[1] : ' ' + id[0]) : '';\n      return site.charAt(0).toUpperCase() + site.slice(1) + tail;\n    } catch (error) { return null; }\n  }\n  document.querySelectorAll('.links a').forEach(function (link) {\n    if (link.textContent !== 'source') return;\n    var text = label(link.getAttribute('href'));\n    if (text) link.textContent = text;\n  });\n  ['activity', 'caveats'].forEach(function (id) {\n    document.querySelectorAll('nav a[href=\"#' + id + '\"]').forEach(function (link) {\n      link.addEventListener('click', function () { document.getElementById(id).open = true; });\n    });\n  });\n  window.addEventListener('beforeprint', function () {\n    document.querySelectorAll('details').forEach(function (fold) { fold.open = true; });\n  });\n  var radar = document.getElementById('radar');\n  if (radar) {\n    var AX = [['delivery', -90], ['autonomy', 0], ['leadership', 90], ['collaboration', 180]];\n    var cx = 200, cy = 160, R = 100, score = {};\n    document.querySelectorAll('#axes [data-axis]').forEach(function (r) {\n      var s = parseInt(r.getAttribute('data-score'), 10);\n      score[r.getAttribute('data-axis')] = s >= 1 && s <= 3 ? s : null;\n    });\n    var pt = function (deg, s) { var a = deg * Math.PI / 180; return [cx + R * s / 3 * Math.cos(a), cy + R * s / 3 * Math.sin(a)]; };\n    var svg = sv('svg', { viewBox: '0 0 400 320', role: 'img', 'aria-label': 'Capability on a 1 to 3 scale: ' + AX.map(function (a) { return a[0] + ' ' + (score[a[0]] || 'not assessed'); }).join(', ') });\n    [1, 2, 3].forEach(function (k) { svg.append(sv('polygon', { class: 'ring', points: AX.map(function (a) { return pt(a[1], k).join(','); }).join(' ') })); });\n    AX.forEach(function (a) { var e = pt(a[1], 3); svg.append(sv('line', { class: 'spoke', x1: cx, y1: cy, x2: e[0], y2: e[1] })); });\n    var pts = AX.filter(function (a) { return score[a[0]]; }).map(function (a) { return pt(a[1], score[a[0]]).join(','); });\n    if (pts.length >= 2) svg.append(sv(pts.length > 2 ? 'polygon' : 'polyline', { class: 'rpoly', points: pts.join(' ') }));\n    AX.forEach(function (a) {\n      var end = pt(a[1], 3), x = end[0], y = end[1], anchor = 'middle';\n      if (a[1] === -90) y -= 14; else if (a[1] === 90) y += 22; else if (a[1] === 0) { x += 12; y += 4; anchor = 'start'; } else { x -= 12; y += 4; anchor = 'end'; }\n      svg.append(sv('text', { class: 't', x: x, y: y, 'text-anchor': anchor }, a[0]));\n      if (!score[a[0]]) { svg.append(sv('text', { class: 'tm', x: x, y: y + 15, 'text-anchor': anchor }, 'not assessed')); return; }\n      var p = pt(a[1], score[a[0]]);\n      svg.append(sv('circle', { class: 'vtx', cx: p[0], cy: p[1], r: 6 }));\n      svg.append(sv('text', { class: 'scv', x: p[0] + 10, y: p[1] - 8 }, String(score[a[0]])));\n    });\n    radar.append(svg);\n  }\n  var map = document.getElementById('map');\n  if (map) {\n    var W = 190, H = 60, TOP = 36, STEP = 100, COLS = ['person', 'shared', 'caller'];\n    var HEAD = { person: (document.querySelector('h1') || {}).textContent || 'Person', shared: 'Shared', caller: 'Yours' };\n    var pos = {}, maxRow = 0, nodes = [];\n    document.querySelectorAll('#map-nodes li').forEach(function (n) {\n      var col = COLS.indexOf(n.getAttribute('data-column')), row = parseInt(n.getAttribute('data-row'), 10) || 0;\n      if (col < 0) return;\n      maxRow = Math.max(maxRow, row);\n      pos[n.getAttribute('data-id')] = { x: 10 + col * 265, y: TOP + row * STEP };\n      nodes.push(n);\n    });\n    var m = sv('svg', { viewBox: '0 0 740 ' + (TOP + maxRow * STEP + H + 14), role: 'img', 'aria-label': 'Component map' });\n    var defs = sv('defs'), mk = sv('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });\n    mk.append(sv('path', { class: 'arrowhead', d: 'M0 0 L10 5 L0 10 z' })); defs.append(mk); m.append(defs);\n    COLS.forEach(function (c, i) { m.append(sv('text', { class: 'colh', x: 10 + i * 265, y: 18 }, HEAD[c].toUpperCase())); });\n    document.querySelectorAll('#map-edges li').forEach(function (e) {\n      var a = pos[e.getAttribute('data-from')], b = pos[e.getAttribute('data-to')], d, lx, ly, anchor = 'middle';\n      if (!a || !b) return;\n      if (a.x === b.x) {\n        var x = a.x + W / 2, down = a.y < b.y, y1 = down ? a.y + H : a.y, y2 = down ? b.y : b.y + H;\n        d = 'M' + x + ' ' + y1 + ' V' + y2; lx = x + 8; ly = (y1 + y2) / 2 + 4; anchor = 'start';\n      } else {\n        var ltr = a.x < b.x, x1 = ltr ? a.x + W : a.x, x2 = ltr ? b.x : b.x + W, ya = a.y + H / 2, yb = b.y + H / 2;\n        if (ya === yb) { d = 'M' + x1 + ' ' + ya + ' H' + x2; lx = (x1 + x2) / 2; ly = ya - 8; }\n        else { var mx = (x1 + x2) / 2; d = 'M' + x1 + ' ' + ya + ' H' + mx + ' V' + yb + ' H' + x2; lx = mx - 6; ly = (ya + yb) / 2 + 4; anchor = 'end'; }\n      }\n      var inferred = String(e.getAttribute('data-inferred')).toLowerCase() === 'true';\n      m.append(sv('path', { class: 'edge' + (inferred ? ' inferred' : ''), d: d, 'marker-end': 'url(#arr)' }));\n      m.append(sv('text', { class: 'elab', x: lx, y: ly, 'text-anchor': anchor }, e.getAttribute('data-label') + (inferred ? ' (inferred)' : '')));\n    });\n    nodes.forEach(function (n) {\n      var p = pos[n.getAttribute('data-id')];\n      m.append(sv('rect', { class: 'node ' + n.getAttribute('data-column'), x: p.x, y: p.y, width: W, height: H, rx: 6 }));\n      m.append(sv('text', { class: 'nname', x: p.x + 10, y: p.y + 26 }, n.getAttribute('data-label')));\n      if (n.getAttribute('data-detail')) m.append(sv('text', { class: 'ndet', x: p.x + 10, y: p.y + 44 }, n.getAttribute('data-detail')));\n    });\n    map.append(m);\n  }\n})();\n</script>\n</body>\n</html>\n"
+  "x-render": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n{{#person}}<title>{{name}} work pulse</title>{{/person}}\n<style>\n:root{--bg:#f6f5f3;--card:#fff;--ink:#1c1917;--muted:#62594f;--line:#e4e0db;--soft:#f1efec;--grid:#e9e5e0;--accent:#0f766e;--accent-ink:#fff;--accent-soft:#e6f4f1;--warn:#a16207;--bad:#b91c1c;--good:#15803d}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#0f0e0d;--card:#1b1917;--ink:#f3f1ee;--muted:#a8a097;--line:#2e2a26;--soft:#25221f;--grid:#2a2724;--accent:#2dd4bf;--accent-ink:#0b1a1d;--accent-soft:#12302c;--warn:#facc15;--bad:#f87171;--good:#4ade80;color-scheme:dark}}\n:root[data-theme=\"dark\"]{--bg:#0f0e0d;--card:#1b1917;--ink:#f3f1ee;--muted:#a8a097;--line:#2e2a26;--soft:#25221f;--grid:#2a2724;--accent:#2dd4bf;--accent-ink:#0b1a1d;--accent-soft:#12302c;--warn:#facc15;--bad:#f87171;--good:#4ade80;color-scheme:dark}\n*{box-sizing:border-box}\nhtml{scroll-behavior:smooth;scroll-padding-top:64px}\n@media (min-width:1000px){html{scroll-padding-top:16px}}\nbody{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,\"Segoe UI\",sans-serif}\na{color:var(--accent)}\n.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}\n@media (min-width:1000px){.wrap{grid-template-columns:168px minmax(0,1fr)}}\nnav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;margin:-24px -16px 0;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}\nnav a{flex:none;font-size:13px;text-decoration:none;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}\nnav a:hover{color:var(--ink)}\n@media (min-width:1000px){nav{top:24px;align-self:start;flex-direction:column;overflow:visible;margin:0;padding:0;background:none;border:0}nav a{border:0;background:none;border-left:2px solid var(--line);border-radius:0;padding:3px 10px}nav a:hover{border-left-color:var(--accent)}}\nmain{max-width:800px;min-width:0}\nheader h1{font-size:26px;line-height:1.25;margin:0 0 8px}\n.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\n.chip{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}\n.chip.strong{background:var(--accent-soft);color:var(--accent)}\n.chip b{color:var(--ink);font-weight:600;margin-right:4px}\nsection{margin-top:32px}\nh2{font-size:18px;line-height:1.3;margin:0 0 12px}\nh3{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}\np{margin:0}\nul.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}\n.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:0}\n.item.lead{border-left:4px solid var(--accent)}\n.why{color:var(--muted);font-size:14px;margin-top:2px}\n.links{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}\n.links a{font-size:12px;line-height:20px;padding:0 8px;border:1px solid var(--line);border-radius:999px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.links a:hover{border-color:var(--accent)}\n.date{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-right:6px}\n.none{color:var(--muted);font-style:italic;margin:0}\n.rule{color:var(--muted);font-size:13px;margin-top:10px}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}\n[data-status=\"on track\"]{background:transparent;border:1px solid var(--good);color:var(--good)}\n[data-status=\"at risk\"]{background:transparent;border:1px solid var(--warn);color:var(--warn)}\n[data-status=\"blocked\"]{background:transparent;border:1px solid var(--bad);color:var(--bad)}\n.cap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}\n@media (min-width:720px){.cap{grid-template-columns:260px minmax(0,1fr);align-items:start}}\n.radar{max-width:300px;width:100%;margin:0 auto}\n.radar svg{width:100%;height:auto;display:block}\n.axis .name{font-weight:600;text-transform:capitalize}\n.axis .score{font:600 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace}\n.kv{display:inline-flex;gap:6px;font-size:12px;line-height:20px;padding:0 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin:6px 6px 0 0}\n.kv b{font-weight:600}\n.kv[data-met=\"met\"] b{color:var(--good)}.kv[data-met=\"partly met\"] b{color:var(--warn)}.kv[data-met=\"not met\"] b{color:var(--bad)}.kv[data-met=\"not assessable\"] b{color:var(--muted)}\n.badge{display:inline-block;font-weight:600;font-size:14px;padding:2px 12px;border-radius:999px;text-transform:capitalize;margin-bottom:8px}\n.badge[data-level=\"high\"]{background:var(--accent);color:var(--accent-ink)}\n.badge[data-level=\"medium\"]{background:var(--accent-soft);color:var(--accent)}\n.badge[data-level=\"low\"]{background:var(--soft);color:var(--muted)}\n.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:10px}\n.scroll svg{display:block;min-width:660px;width:100%;height:auto}\ndetails.fold{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}\ndetails.fold>summary{cursor:pointer;font-weight:600;font-size:16px}\ndetails.fold[open]>summary{margin-bottom:10px}\ndetails.fold li{margin:4px 0}\n.ring{fill:none;stroke:var(--grid)}.spoke{stroke:var(--line)}\n.rpoly{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}\n.vtx{fill:var(--accent);stroke:var(--card);stroke-width:2}\n.t{fill:var(--muted);font:600 13px system-ui,sans-serif}.tm{fill:var(--muted);font:400 11px system-ui,sans-serif}.scv{fill:var(--ink);font:600 15px ui-monospace,monospace}\n.node{fill:var(--card);stroke-width:1.5}.node.person{stroke:var(--accent);stroke-width:2.5}.node.shared{stroke:var(--muted)}.node.caller{stroke:var(--line)}\n.nname{fill:var(--ink);font:600 12.5px system-ui,sans-serif}.ndet{fill:var(--muted);font:400 11.5px system-ui,sans-serif}\n.edge{fill:none;stroke:var(--muted);stroke-width:1.6}.edge.inferred{stroke-dasharray:5 4}\n.elab{fill:var(--muted);font:500 11px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}\n.colh{fill:var(--muted);font:600 11px system-ui,sans-serif;letter-spacing:.08em}.arrowhead{fill:var(--muted)}\n.rows{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px}\n.rows li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:9px 14px;border-top:1px solid var(--line)}\n.rows li:first-child{border-top:0}\n.rows .grow{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}\n.rows .links{margin:0}\ndetails.more>summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}\ndetails.more[open]>summary{margin-bottom:4px}\n.axes{list-style:none;margin:0;padding:0;display:grid;gap:8px}\n.axis details.more>summary{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0;color:var(--ink);font-size:15px}\n.axis details.more>summary::-webkit-details-marker{display:none}\n.axis details.more>summary::before{content:\"▸\";color:var(--muted);font-size:12px}\n.axis details.more[open]>summary::before{content:\"▾\"}\n.metrics{display:grid;gap:8px}\n.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 16px}\n@media (min-width:640px){.tool{grid-template-columns:110px minmax(0,1fr);align-items:start}}\n.tool h3{margin:2px 0 0}\n.tool dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 16px}\n.tool dt{color:var(--muted);font-size:12px;line-height:1.3}\n.tool dd{margin:0;font:600 20px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}\n.tool div{display:flex;flex-direction:column-reverse;justify-content:flex-end}\n[data-result=\"partial\"] b{color:var(--warn)}[data-result=\"no match\"] b{color:var(--bad)}\n@media print{body{background:#fff;color:#000}nav{display:none}.wrap{display:block}.item,details.fold{break-inside:avoid}}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<nav aria-label=\"Sections\">\n<a href=\"#scope\">Primary scope</a>\n<a href=\"#areas\">Most active areas</a>\n<a href=\"#importance\">Stakeholder importance</a>\n{{#relation}}{{#map}}<a href=\"#map-section\">Component map</a>{{/map}}{{/relation}}\n<a href=\"#capability\">Capability coordinate</a>\n<a href=\"#metrics\">Metrics</a>\n<a href=\"#caveats\">Caveats</a>\n</nav>\n<main>\n<header>\n{{#person}}\n<h1>{{name}}</h1>\n<div class=\"chips\">\n{{#job_title}}<span class=\"chip strong\">{{job_title}}</span>{{/job_title}}\n<span class=\"chip\">{{since}} to {{until}}</span>\n<span class=\"chip\">prepared {{prepared_at}}</span>\n</div>\n{{/person}}\n<div class=\"chips\" style=\"margin-top:6px\">{{#sources}}<span class=\"chip\" data-result=\"{{result}}\"><b>{{tool}}</b>{{result}}</span>{{/sources}}</div>\n</header>\n\n<section id=\"scope\">\n<h2>Primary scope</h2>\n<div class=\"cards\">{{#current_projects}}<div class=\"item\"><div class=\"chips\"><b>{{project}}</b><span class=\"chip\" data-status=\"{{status}}\">{{status}}</span></div><div class=\"links\">{{#links}}<a href=\"{{link}}\" title=\"{{link}}\" target=\"_blank\" rel=\"noopener\">{{title}}</a>{{/links}}</div><details class=\"more\"><summary>Where it stands</summary><p>{{where_it_stands}}</p></details></div>{{/current_projects}}</div>\n{{^current_projects}}<p class=\"none\">none</p>{{/current_projects}}\n</section>\n\n<section id=\"areas\">\n<h2>Most active areas</h2>\n<ul class=\"rows\">{{#areas}}<li><span class=\"chip\">{{tool}} {{kind}}</span><a class=\"grow\" href=\"{{link}}\" target=\"_blank\" rel=\"noopener\">{{name}}</a><span class=\"why\">{{activity}}</span><span class=\"date\">{{last}}</span></li>{{/areas}}</ul>\n{{^areas}}<p class=\"none\">none</p>{{/areas}}\n</section>\n\n{{#relation}}\n<section id=\"importance\">\n<h2>Stakeholder importance to you</h2>\n{{#missing}}<p class=\"none\">{{missing}}</p>{{/missing}}\n{{#level}}<div class=\"chips\"><span class=\"badge\" data-level=\"{{level}}\">{{level}}</span><span>{{reason}}</span></div>{{/level}}\n<ul class=\"rows\" style=\"margin-top:10px\">{{#findings}}<li><span class=\"chip\">{{type}}</span><span class=\"grow\">{{finding}}</span><span class=\"links\"><a href=\"{{link}}\" title=\"{{link}}\" target=\"_blank\" rel=\"noopener\">source</a></span></li>{{/findings}}</ul>\n{{#unconnected}}<p class=\"why\" style=\"margin-top:8px\">No connection: {{unconnected}}</p>{{/unconnected}}\n{{#level}}<p class=\"rule\">High: the same system or a direct dependency. Medium: upstream or downstream across a clear interface. Low: otherwise.</p>{{/level}}\n</section>\n{{#map}}\n<section id=\"map-section\">\n<h2>Component map</h2>\n<div class=\"scroll\" id=\"map\"></div>\n<p class=\"why\">{{caption}}</p>\n<details class=\"more\"><summary>As a list</summary>\n<ul id=\"map-nodes\">{{#nodes}}<li data-id=\"{{id}}\" data-column=\"{{column}}\" data-row=\"{{row}}\" data-label=\"{{label}}\" data-detail=\"{{detail}}\">{{column}}: {{label}}{{#detail}} ({{detail}}){{/detail}}</li>{{/nodes}}</ul>\n<ul id=\"map-edges\">{{#edges}}<li data-from=\"{{from}}\" data-to=\"{{to}}\" data-label=\"{{label}}\" data-inferred=\"{{inferred}}\">{{from}} → {{to}}: {{label}}{{#inferred}} (inferred){{/inferred}}</li>{{/edges}}</ul>\n</details>\n</section>\n{{/map}}\n{{/relation}}\n\n{{#capability}}\n<section id=\"capability\">\n<h2>Capability coordinate</h2>\n<div class=\"cap\">\n<div class=\"radar\" id=\"radar\"></div>\n<ul class=\"axes\" id=\"axes\">{{#axes}}<li class=\"item axis\" data-axis=\"{{axis}}\" data-score=\"{{score}}\"><details class=\"more\"><summary><span class=\"name\">{{axis}}</span><span class=\"score\">{{#score}}{{score}}<span class=\"why\"> / 3</span>{{/score}}{{^score}}<span class=\"why\">not assessed</span>{{/score}}</span>{{#partial}}<span class=\"chip\">partial</span>{{/partial}}</summary><p class=\"why\">{{reason}}</p><div>{{#measures}}<span class=\"kv\" data-met=\"{{met}}\">{{measure}} <b>{{value}}</b></span>{{/measures}}</div><div class=\"links\">{{#evidence}}<a href=\"{{link}}\" title=\"{{link}}\" target=\"_blank\" rel=\"noopener\">{{title}}</a>{{/evidence}}</div></details></li>{{/axes}}</ul>\n</div>\n<p class=\"rule\">Scored 1 to 3 per axis against fixed bars, never against other people; working hours, availability and time planning are never evidence.</p>\n</section>\n{{/capability}}\n\n<section id=\"metrics\">\n<h2>Metrics</h2>\n<div class=\"metrics\">{{#activity}}<div class=\"item tool\"><h3>{{tool}}</h3><dl>{{#counts}}<div><dt>{{count}}</dt><dd>{{#value}}{{value}}{{/value}}{{^value}}<span class=\"none\">—</span>{{/value}}</dd></div>{{/counts}}</dl></div>{{/activity}}</div>\n{{^activity}}<p class=\"none\">none</p>{{/activity}}\n<p class=\"rule\">Counts measure activity, not impact.</p>\n</section>\n\n<details class=\"fold\" id=\"caveats\">\n<summary>Caveats</summary>\n<ul>{{#caveats}}<li><span class=\"chip\">{{tool}}</span> {{caveat}}</li>{{/caveats}}</ul>\n{{^caveats}}<p class=\"none\">none</p>{{/caveats}}\n</details>\n</main>\n</div>\n<script>\n(function () {\n  var NS = 'http://www.w3.org/2000/svg';\n  function sv(tag, attrs, text) {\n    var e = document.createElementNS(NS, tag);\n    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });\n    if (text != null) e.textContent = text;\n    return e;\n  }\n  function label(href) {\n    try {\n      var url = new URL(href);\n      if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;\n      var parts = url.hostname.split('.');\n      var site = parts.length > 1 ? parts[parts.length - 2] : parts[0];\n      if (site.length <= 3 && parts.length > 2) site = parts[parts.length - 3];\n      var id = (url.pathname + url.hash).match(/\\b[A-Z][A-Z0-9]+-\\d+\\b/) || url.pathname.match(/\\/pull\\/(\\d+)/);\n      var tail = id ? (id[1] ? ' #' + id[1] : ' ' + id[0]) : '';\n      return site.charAt(0).toUpperCase() + site.slice(1) + tail;\n    } catch (error) { return null; }\n  }\n  document.querySelectorAll('.links a').forEach(function (link) {\n    if (link.textContent !== 'source') return;\n    var text = label(link.getAttribute('href'));\n    if (text) link.textContent = text;\n  });\n  ['caveats'].forEach(function (id) {\n    document.querySelectorAll('nav a[href=\"#' + id + '\"]').forEach(function (link) {\n      link.addEventListener('click', function () { document.getElementById(id).open = true; });\n    });\n  });\n  window.addEventListener('beforeprint', function () {\n    document.querySelectorAll('details').forEach(function (fold) { fold.open = true; });\n  });\n  var radar = document.getElementById('radar');\n  if (radar) {\n    var AX = [['delivery', -90], ['autonomy', 0], ['leadership', 90], ['collaboration', 180]];\n    var cx = 200, cy = 160, R = 100, score = {};\n    document.querySelectorAll('#axes [data-axis]').forEach(function (r) {\n      var s = parseInt(r.getAttribute('data-score'), 10);\n      score[r.getAttribute('data-axis')] = s >= 1 && s <= 3 ? s : null;\n    });\n    var pt = function (deg, s) { var a = deg * Math.PI / 180; return [cx + R * s / 3 * Math.cos(a), cy + R * s / 3 * Math.sin(a)]; };\n    var svg = sv('svg', { viewBox: '0 0 400 320', role: 'img', 'aria-label': 'Capability on a 1 to 3 scale: ' + AX.map(function (a) { return a[0] + ' ' + (score[a[0]] || 'not assessed'); }).join(', ') });\n    [1, 2, 3].forEach(function (k) { svg.append(sv('polygon', { class: 'ring', points: AX.map(function (a) { return pt(a[1], k).join(','); }).join(' ') })); });\n    AX.forEach(function (a) { var e = pt(a[1], 3); svg.append(sv('line', { class: 'spoke', x1: cx, y1: cy, x2: e[0], y2: e[1] })); });\n    var pts = AX.filter(function (a) { return score[a[0]]; }).map(function (a) { return pt(a[1], score[a[0]]).join(','); });\n    if (pts.length >= 2) svg.append(sv(pts.length > 2 ? 'polygon' : 'polyline', { class: 'rpoly', points: pts.join(' ') }));\n    AX.forEach(function (a) {\n      var end = pt(a[1], 3), x = end[0], y = end[1], anchor = 'middle';\n      if (a[1] === -90) y -= 14; else if (a[1] === 90) y += 22; else if (a[1] === 0) { x += 12; y += 4; anchor = 'start'; } else { x -= 12; y += 4; anchor = 'end'; }\n      svg.append(sv('text', { class: 't', x: x, y: y, 'text-anchor': anchor }, a[0]));\n      if (!score[a[0]]) { svg.append(sv('text', { class: 'tm', x: x, y: y + 15, 'text-anchor': anchor }, 'not assessed')); return; }\n      var p = pt(a[1], score[a[0]]);\n      svg.append(sv('circle', { class: 'vtx', cx: p[0], cy: p[1], r: 6 }));\n      svg.append(sv('text', { class: 'scv', x: p[0] + 10, y: p[1] - 8 }, String(score[a[0]])));\n    });\n    radar.append(svg);\n  }\n  var map = document.getElementById('map');\n  if (map) {\n    var W = 190, H = 60, TOP = 36, STEP = 100, COLS = ['person', 'shared', 'caller'];\n    var HEAD = { person: (document.querySelector('h1') || {}).textContent || 'Person', shared: 'Shared', caller: 'Yours' };\n    var pos = {}, maxRow = 0, nodes = [];\n    document.querySelectorAll('#map-nodes li').forEach(function (n) {\n      var col = COLS.indexOf(n.getAttribute('data-column')), row = parseInt(n.getAttribute('data-row'), 10) || 0;\n      if (col < 0) return;\n      maxRow = Math.max(maxRow, row);\n      pos[n.getAttribute('data-id')] = { x: 10 + col * 265, y: TOP + row * STEP };\n      nodes.push(n);\n    });\n    var m = sv('svg', { viewBox: '0 0 740 ' + (TOP + maxRow * STEP + H + 14), role: 'img', 'aria-label': 'Component map' });\n    var defs = sv('defs'), mk = sv('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });\n    mk.append(sv('path', { class: 'arrowhead', d: 'M0 0 L10 5 L0 10 z' })); defs.append(mk); m.append(defs);\n    COLS.forEach(function (c, i) { m.append(sv('text', { class: 'colh', x: 10 + i * 265, y: 18 }, HEAD[c].toUpperCase())); });\n    document.querySelectorAll('#map-edges li').forEach(function (e) {\n      var a = pos[e.getAttribute('data-from')], b = pos[e.getAttribute('data-to')], d, lx, ly, anchor = 'middle';\n      if (!a || !b) return;\n      if (a.x === b.x) {\n        var x = a.x + W / 2, down = a.y < b.y, y1 = down ? a.y + H : a.y, y2 = down ? b.y : b.y + H;\n        d = 'M' + x + ' ' + y1 + ' V' + y2; lx = x + 8; ly = (y1 + y2) / 2 + 4; anchor = 'start';\n      } else {\n        var ltr = a.x < b.x, x1 = ltr ? a.x + W : a.x, x2 = ltr ? b.x : b.x + W, ya = a.y + H / 2, yb = b.y + H / 2;\n        if (ya === yb) { d = 'M' + x1 + ' ' + ya + ' H' + x2; lx = (x1 + x2) / 2; ly = ya - 8; }\n        else { var mx = (x1 + x2) / 2; d = 'M' + x1 + ' ' + ya + ' H' + mx + ' V' + yb + ' H' + x2; lx = mx - 6; ly = (ya + yb) / 2 + 4; anchor = 'end'; }\n      }\n      var inferred = String(e.getAttribute('data-inferred')).toLowerCase() === 'true';\n      m.append(sv('path', { class: 'edge' + (inferred ? ' inferred' : ''), d: d, 'marker-end': 'url(#arr)' }));\n      m.append(sv('text', { class: 'elab', x: lx, y: ly, 'text-anchor': anchor }, e.getAttribute('data-label') + (inferred ? ' (inferred)' : '')));\n    });\n    nodes.forEach(function (n) {\n      var p = pos[n.getAttribute('data-id')];\n      m.append(sv('rect', { class: 'node ' + n.getAttribute('data-column'), x: p.x, y: p.y, width: W, height: H, rx: 6 }));\n      m.append(sv('text', { class: 'nname', x: p.x + 10, y: p.y + 26 }, n.getAttribute('data-label')));\n      if (n.getAttribute('data-detail')) m.append(sv('text', { class: 'ndet', x: p.x + 10, y: p.y + 44 }, n.getAttribute('data-detail')));\n    });\n    map.append(m);\n  }\n})();\n</script>\n</body>\n</html>\n"
 }

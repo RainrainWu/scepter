@@ -1,6 +1,6 @@
 ---
 name: peer-pulse
-description: Describes one person's current projects, recent deliveries, activity, blockers and the systems they own, and scores their delivery, autonomy, leadership and collaboration from 1 to 3 against fixed bars so the caller knows how best to work with them; has secretary collect the work and the measures and architect map those systems to the caller's, publishes the report as a private claude.ai Artifact page for the caller alone, and keeps a dated work-context note about the person in the caller's memory.
+description: Gives an overall, measured picture of one person's work (their primary scope, most active areas, activity metrics and how their systems meet the caller's), and scores their delivery, autonomy, leadership and collaboration from 1 to 3 against fixed bars so the caller knows how best to work with them; has secretary collect the work and the measures and architect map those systems to the caller's, publishes the report as a private claude.ai Artifact page for the caller alone, and keeps a dated work-context note about the person in the caller's memory.
 disable-model-invocation: true
 effort: high
 argument-hint: "<person> [time-window] [focus]"
@@ -54,8 +54,8 @@ User gates: stop and return to the caller when
    systems from secretary's results and the caller's, asking for the mapping in
    references/practice__relationship-mapping.md.
 4. Score each axis with references/criteria__activity-and-capability.md, apply
-   references/communication__fair-description.md to everything returned, then write the page,
-   highlighting what changed since the last note, and publish it.
+   references/communication__fair-description.md to everything returned, then write the page and
+   publish it.
 5. Save the note and apply its expiry rule, then invite follow-up questions.
 
 ## Heuristics

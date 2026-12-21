@@ -28,5 +28,5 @@ Table of contents: Progress over activity, Numbers with context, Facts and inter
   trait ("independent", "slow"), because the caller acts on what the person did.
 - Give each measure's evidence as links the caller can open, and say which measures were not
   assessable and why, because a thin sample read as a low score is unfair.
-- Say what each strength means for working together ("ask for design review early: first comments
-  arrive within a day"), because the scores exist to help the caller work with the person.
+- Keep a caveat only when it changes how a number, score or finding on the page reads (a source
+  not reached, a floor, a thin sample), because the caller reads the caveats to weigh the page.
