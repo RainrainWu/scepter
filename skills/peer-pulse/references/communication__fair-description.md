@@ -16,6 +16,9 @@ Table of contents: Progress over activity, Numbers with context, Facts and inter
 - Show an output rate only with its context: the scope of the work, the cycle commitments, and
   interruptions such as incidents or reviews.
 - Give every number its time window and its denominator, such as completed out of committed.
+- Mark a metric notable when it stands out against the person's own scope and window (reviews far
+  above pull requests opened, none where the scope expects some), with why in one phrase, never
+  against other people, because the colour must point at the work, not rank the person.
 
 ## Facts and interpretation
 
