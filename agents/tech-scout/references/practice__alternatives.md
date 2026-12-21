@@ -3,7 +3,7 @@
 Read before proposing alternatives to a core tool, and while following them. Their statuses are
 in criteria__watchlist.md.
 
-Contents: Proposing alternatives · Reading momentum · Pitfalls.
+Table of contents: Proposing alternatives, Reading momentum, Pitfalls.
 
 ## Proposing alternatives
 

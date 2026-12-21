@@ -3,7 +3,7 @@
 What to store about the person in the caller's memory, and how. Read this before looking up, saving
 or updating a note.
 
-Contents: Layout · Store · Never store · Keeping it current · Expiry.
+Table of contents: Layout, Store, Never store, Keeping it current, Expiry.
 
 ## Layout
 

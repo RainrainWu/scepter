@@ -2,7 +2,7 @@
 
 Read when sizing the impact, and before writing the fix plan.
 
-Contents: Blast radius · Mitigation versus permanent fix.
+Table of contents: Blast radius, Mitigation versus permanent fix.
 
 ## Blast radius
 

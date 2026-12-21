@@ -14,7 +14,7 @@ as before.
 | References | no | Context to read before designing: tickets, documents, code. |
 | Images | no | Diagrams or screenshots to read as context; link them where a section relies on them. |
 
-Contents: From checked sections to the design document · Scope of a draft.
+Table of contents: From checked sections to the design document, Scope of a draft.
 
 ## From checked sections to the design document
 

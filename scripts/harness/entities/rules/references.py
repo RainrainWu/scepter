@@ -4,7 +4,7 @@ A reference is one type: Criteria judges or looks up with a table, Method lists 
 items with their reasons, and Communication says how the output's text reaches its reader. Only a Criteria
 reference uses tables and only a Method reference lists ordered steps, so every procedure a skill or agent
 follows can be found by name. A reference with two sections or more lists them, and their subsections, in a
-Contents line before the first one, so its first lines show its whole outline.
+table of contents before the first one, so its first lines show its whole outline.
 """
 
 import re
@@ -20,17 +20,17 @@ REFERENCE_NAME = re.compile(
 
 
 def contents_line(document: Document) -> str:
-    """The Contents line a reference's outline calls for: each section, with its subsections in parentheses."""
+    """The table of contents a reference's outline calls for: each section, with its subsections in parentheses."""
     entries = (
         f"{section.name} ({', '.join(section.subsections)})" if section.subsections else section.name
         for section in document.sections
     )
-    return "Contents: " + " · ".join(entries) + "."
+    return "Table of contents: " + ", ".join(entries) + "."
 
 
 def check_reference(path: str, name: str, document: Document | None) -> Iterator[Finding]:
     """A reference's name is <type>__<topic>.md, its content has the form its type allows, a long one warns,
-    and one with several sections lists them in a Contents line."""
+    and one with several sections lists them in a table of contents."""
     match = REFERENCE_NAME.fullmatch(name)
     if match is None:
         yield error(
@@ -51,6 +51,9 @@ def check_reference(path: str, name: str, document: Document | None) -> Iterator
             f"within {BODY_LIMIT}",
             path,
         )
+    for section in document.sections:
+        if any("," in heading for heading in (section.name, *section.subsections)):
+            yield error(path, section.line, "a heading holds no comma, which separates the table of contents")
     if len(document.sections) >= CONTENTS_MINIMUM:
         expected = contents_line(document)
         first = document.sections[0].line

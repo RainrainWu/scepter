@@ -3,7 +3,7 @@
 How to have architect map who owns each system the meeting touches and how those systems depend on
 each other. Read this before the architect task, and include what it asks for in that task.
 
-Contents: What to send · What to establish.
+Table of contents: What to send, What to establish.
 
 ## What to send
 

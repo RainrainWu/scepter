@@ -3,7 +3,7 @@
 How the caller learns what the person is strong at and how to work with them. Read this before the
 secretary task, send it with that task, and read it again before scoring.
 
-Contents: Activity numbers · Most active areas · Capability measures · Scores.
+Table of contents: Activity numbers, Most active areas, Capability measures, Scores.
 
 ## Activity numbers
 

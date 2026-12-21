@@ -2,7 +2,7 @@
 
 Read before running the project's checks and tests, and before judging their results.
 
-Contents: Steps · Reading results.
+Table of contents: Steps, Reading results.
 
 ## Steps
 

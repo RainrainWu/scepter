@@ -3,7 +3,7 @@
 Read at the start of every task, before committing or resolving conflicts, before resolving review
 feedback, and before returning.
 
-Contents: Steps · Git hygiene · Addressing review feedback · Before returning.
+Table of contents: Steps, Git hygiene, Addressing review feedback, Before returning.
 
 ## Steps
 

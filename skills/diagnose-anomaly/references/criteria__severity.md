@@ -3,7 +3,7 @@
 How to judge severity and urgency. Read this before judging severity, and again before setting the
 urgency of the fix plan.
 
-Contents: Severity levels · Ongoing and severe: return immediately · Urgency.
+Table of contents: Severity levels, Ongoing and severe: return immediately, Urgency.
 
 ## Severity levels
 

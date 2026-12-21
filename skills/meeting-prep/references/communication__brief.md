@@ -4,8 +4,8 @@ How the brief's text reaches the owner, who reads it in the minutes before the m
 before writing the brief; how to write the pre-reads, attendees and system owners is in
 references/communication__attendees-and-pre-reads.md.
 
-Contents: Reading it in three minutes · The owner's part · What changed since last time ·
-Retrospective · Agenda, decisions and questions.
+Table of contents: Reading it in three minutes, The owner's part, What changed since last time,
+Retrospective, Agenda and decisions.
 
 ## Reading it in three minutes
 
@@ -46,7 +46,7 @@ Retrospective · Agenda, decisions and questions.
 - For a change, give one thing to try next period and how the team will tell it worked, because an
   action with no check is never closed.
 
-## Agenda, decisions and questions
+## Agenda and decisions
 
 - Keep the agenda's own topics and order, so the brief can be read along with the meeting; with no
   agenda, make the topics the owner's needs, then risks, then changes.

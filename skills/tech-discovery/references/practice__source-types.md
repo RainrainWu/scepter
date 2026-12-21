@@ -3,7 +3,7 @@
 How to read each type of source while discovering items. Read this before reading sources. This is
 for screening; tech-scout does the deep evaluation.
 
-Contents: Papers · Technical articles · Tool announcements · Every source.
+Table of contents: Papers, Technical articles, Tool announcements, Every source.
 
 ## Papers
 

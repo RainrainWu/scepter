@@ -2,7 +2,7 @@
 
 Where to look, and what counts as evidence. Read this before collecting evidence.
 
-Contents: Sources · Evidence.
+Table of contents: Sources, Evidence.
 
 ## Sources
 

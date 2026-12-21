@@ -3,7 +3,7 @@
 In any mode, find the stack first and review it as one, so findings that span pull requests are
 not split across separate reviews. Read this first, with references/practice__modes.md.
 
-Contents: Finding the stack · Collecting each pull request · Reviewing it as one.
+Table of contents: Finding the stack, Collecting each pull request, Reviewing it as one.
 
 ## Finding the stack
 

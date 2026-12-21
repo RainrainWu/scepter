@@ -3,8 +3,8 @@
 How to tell which kind a meeting is, what to send secretary for it, and what its summary leads
 with. Read this before classifying the meeting and before the first secretary task.
 
-Contents: Kinds · What to send secretary · Topics by attending team · Not prepared · When more than
-one fits.
+Table of contents: Kinds, What to send secretary, Topics by attending team, Not prepared, When more
+than one fits.
 
 ## Kinds
 

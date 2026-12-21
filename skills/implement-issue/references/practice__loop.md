@@ -3,7 +3,7 @@
 The rules the implement and review loop follows. Read this with references/method__loop.md, before
 the first round.
 
-Contents: The stack · Instances · The full local review · Failing checks · Loop state file.
+Table of contents: The stack, Instances, The full local review, Failing checks, Loop state file.
 
 ## The stack
 

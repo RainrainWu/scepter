@@ -3,7 +3,7 @@
 How to pick the three attendees and the three documents the brief leads with. Read this after the
 architect task, before picking them.
 
-Contents: Attendees · Pre-reads.
+Table of contents: Attendees, Pre-reads.
 
 ## Attendees
 

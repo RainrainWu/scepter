@@ -3,7 +3,7 @@
 Read at the start of every investigation, when listing what changed, when building the timeline, and
 again before ranking hypotheses.
 
-Contents: Approach · What changed · Timeline.
+Table of contents: Approach, What changed, Timeline.
 
 ## Approach
 

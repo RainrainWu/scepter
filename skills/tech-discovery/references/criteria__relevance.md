@@ -3,7 +3,7 @@
 How to decide which discovered items go to tech-scout, and in what order. Read this before
 filtering.
 
-Contents: Worth evaluating · Skip · Ranking.
+Table of contents: Worth evaluating, Skip, Ranking.
 
 ## Worth evaluating
 

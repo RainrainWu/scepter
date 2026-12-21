@@ -3,7 +3,7 @@
 How to leave the comments in a pending review and keep each pull request's readiness. Read this
 before the pending review, after labeling with references/criteria__comments.md.
 
-Contents: Pending review · Readiness.
+Table of contents: Pending review, Readiness.
 
 ## Pending review
 

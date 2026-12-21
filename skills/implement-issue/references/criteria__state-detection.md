@@ -3,7 +3,7 @@
 How to read the ticket, find its pull request and classify its state. Read this first, before
 checking anything out.
 
-Contents: Reading the ticket · Finding the pull request · Classifying.
+Table of contents: Reading the ticket, Finding the pull request, Classifying.
 
 ## Reading the ticket
 

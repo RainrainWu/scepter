@@ -2,7 +2,7 @@
 
 Read before describing a person's work, and when writing your result.
 
-Contents: Writing a status report · Describing people's work fairly.
+Table of contents: Writing a status report, Describing people's work fairly.
 
 ## Writing a status report
 

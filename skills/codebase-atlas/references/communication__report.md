@@ -2,7 +2,7 @@
 
 What each part of the report says. Read this before writing it.
 
-Contents: Content · Tone · Keep out.
+Table of contents: Content, Tone, Keep out.
 
 ## Content
 - **Summary:** the riskiest module and the biggest change since the last run, in the owner's words

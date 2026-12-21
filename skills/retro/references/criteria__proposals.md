@@ -3,7 +3,7 @@
 Allowed targets, priority and category, and what every proposal needs. Read this before writing
 any proposal.
 
-Contents: Allowed targets · Priority · Category · Every proposal.
+Table of contents: Allowed targets, Priority, Category, Every proposal.
 
 ## Allowed targets
 

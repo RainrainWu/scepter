@@ -2,7 +2,7 @@
 
 How to sort scan results and choose each tool's recommended action. Read this before sorting.
 
-Contents: Update types and categories · From watchlist status to recommended action.
+Table of contents: Update types and categories, From watchlist status to recommended action.
 
 ## Update types and categories
 

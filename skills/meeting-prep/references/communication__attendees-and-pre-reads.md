@@ -3,7 +3,7 @@
 How the brief's pre-reads, attendees and system owners reach the owner. Read this before writing
 those parts, with references/communication__brief.md.
 
-Contents: Pre-reads and attendees · Who owns what.
+Table of contents: Pre-reads and attendees, Who owns what.
 
 ## Pre-reads and attendees
 

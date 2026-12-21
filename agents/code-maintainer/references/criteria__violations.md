@@ -4,7 +4,7 @@ What to look for in a change, by category: consistency, security and function he
 criteria__quality.md. Read both before a review verdict, and before adding a dependency, type,
 helper or module.
 
-Contents: How to use these tables · Readiness · Consistency · Security · Function.
+Table of contents: How to use these tables, Readiness, Consistency, Security, Function.
 
 ## How to use these tables
 

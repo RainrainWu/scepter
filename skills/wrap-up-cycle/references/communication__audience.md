@@ -2,7 +2,7 @@
 
 How to set the tone and depth of the draft for its audience. Read this before writing the draft.
 
-Contents: Both audiences · Team audience · Leadership audience · Other audiences.
+Table of contents: Both audiences, Team audience, Leadership audience, Other audiences.
 
 ## Both audiences
 

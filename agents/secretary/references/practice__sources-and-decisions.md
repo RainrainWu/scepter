@@ -3,7 +3,7 @@
 Read when sources disagree or overlap, when tracing or recording a decision, and before updating
 memory.
 
-Contents: Reconciling sources · Decision records · Keeping the workspace map.
+Table of contents: Reconciling sources, Decision records, Keeping the workspace map.
 
 ## Reconciling sources
 

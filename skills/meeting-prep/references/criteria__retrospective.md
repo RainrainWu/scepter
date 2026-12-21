@@ -3,7 +3,7 @@
 What to trace, which points are worth raising and with what examples, and which documents to read
 first, in retrospective mode. Read this after the status task, before the trace task.
 
-Contents: What to trace · Points worth raising · Pre-reads.
+Table of contents: What to trace, Points worth raising, Pre-reads.
 
 ## What to trace
 

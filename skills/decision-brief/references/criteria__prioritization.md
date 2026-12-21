@@ -2,7 +2,7 @@
 
 How to rank the initiatives. Read this before ranking them.
 
-Contents: Criteria · Ranking.
+Table of contents: Criteria, Ranking.
 
 ## Criteria
 

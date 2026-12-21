@@ -110,15 +110,18 @@ class TestSkills:
             return messages(check_skills(with_skill(snapshot, references={"practice__topic.md": reference})))
 
         outline = "## One\n\n- An item.\n\n## Two\n\n### Part\n\n- An item.\n"
-        listed = "# topic\n\nWhat it holds.\n\nContents: One · Two (Part).\n\n" + outline
+        listed = "# topic\n\nWhat it holds.\n\nTable of contents: One, Two (Part).\n\n" + outline
         assert findings_for(listed) == []
         assert findings_for(listed.replace("Two (Part)", "Two")) == [
-            'list the sections right before the first one, as "Contents: One · Two (Part)."'
+            'list the sections right before the first one, as "Table of contents: One, Two (Part)."'
         ]
         assert findings_for("# topic\n\nWhat it holds.\n\n" + outline) == [
-            'list the sections right before the first one, as "Contents: One · Two (Part)."'
+            'list the sections right before the first one, as "Table of contents: One, Two (Part)."'
         ]
         assert findings_for("# topic\n\n## One\n\n- An item.\n") == []
+        assert findings_for("# topic\n\n## One, two\n\n- An item.\n") == [
+            "a heading holds no comma, which separates the table of contents"
+        ]
 
     def test_markdown_template_asset(self, snapshot):
         assets = {"report-template.md": TextFile(path="skills/alpha/assets/report-template.md", text="# report\n")}

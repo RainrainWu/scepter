@@ -3,7 +3,7 @@
 Read before suggesting papers, judging one, or writing reading notes. Weigh each source with the
 tiers in criteria__evaluating-tools.md.
 
-Contents: Judging a paper · Finding candidates · The shortlist.
+Table of contents: Judging a paper, Finding candidates, The shortlist.
 
 ## Judging a paper
 

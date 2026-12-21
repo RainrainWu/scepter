@@ -2,7 +2,7 @@
 
 Read before recommending or recording a decision, and when comparing options.
 
-Contents: Principles · Records · Quality attributes and trade-off analysis.
+Table of contents: Principles, Records, Quality attributes and trade-off analysis.
 
 ## Principles
 

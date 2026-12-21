@@ -3,9 +3,9 @@
 How to describe someone's work fairly. Read this before writing the report, and apply it to
 everything the agents returned.
 
-Contents: Progress, not activity · Numbers with context · Facts and interpretation · Scores.
+Table of contents: Progress over activity, Numbers with context, Facts and interpretation, Scores.
 
-## Progress, not activity
+## Progress over activity
 
 - Report what changed because of the work and what it involved (a migration, an incident fix, a
   design), because messages, commits and closed items misrepresent effort; activity counts appear

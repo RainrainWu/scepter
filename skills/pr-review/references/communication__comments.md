@@ -2,7 +2,7 @@
 
 How to write review comments. Read this before writing them.
 
-Contents: Format · Tone and limits.
+Table of contents: Format, Tone and limits.
 
 ## Format
 

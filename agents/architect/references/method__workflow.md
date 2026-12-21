@@ -2,7 +2,7 @@
 
 Read at the start of every task, and before returning.
 
-Contents: Steps · Before returning.
+Table of contents: Steps, Before returning.
 
 ## Steps
 

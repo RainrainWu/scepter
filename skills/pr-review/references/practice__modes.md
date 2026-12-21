@@ -4,7 +4,7 @@ What each mode focuses on, and how to handle large pull requests. Read this firs
 collecting anything, and pass the focus for the mode along with the review task. How to find,
 collect and review a stack is in references/practice__stacks.md.
 
-Contents: Every mode · Self · Peer · Dependency · Infrastructure changes · Large pull requests.
+Table of contents: Every mode, Self, Peer, Dependency, Infrastructure changes, Large pull requests.
 
 ## Every mode
 

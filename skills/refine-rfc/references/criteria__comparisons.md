@@ -4,7 +4,7 @@ When a draft is a comparison, how to read a scout request, and which aspects the
 covers. Read this before picking the draft branch, and again before writing the comparison. How to
 frame it, gather evidence and give the verdict is in references/practice__comparisons.md.
 
-Contents: When a draft is a comparison · Scout request fields · From checked aspects to the
+Table of contents: When a draft is a comparison, Scout request fields, From checked aspects to the
 comparison document.
 
 ## When a draft is a comparison

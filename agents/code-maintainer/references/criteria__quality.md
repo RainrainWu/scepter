@@ -3,7 +3,7 @@
 What to look for in a change beyond consistency, security and function: practice, verification,
 interface and utility. Use these tables as criteria__violations.md says, and read both together.
 
-Contents: Practice · Verification · Interface · Utility.
+Table of contents: Practice, Verification, Interface, Utility.
 
 ## Practice
 

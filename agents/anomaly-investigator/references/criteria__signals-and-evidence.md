@@ -3,7 +3,7 @@
 Read before the first query, when reading errors, latency, traffic or saturation, and again before
 assigning confidence.
 
-Contents: Reading signals · Evidence and confidence (Exactness, Empty results and access).
+Table of contents: Reading signals, Evidence and confidence (Exactness, Empty results and access).
 
 ## Reading signals
 

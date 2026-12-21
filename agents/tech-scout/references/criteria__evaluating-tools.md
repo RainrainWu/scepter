@@ -2,7 +2,7 @@
 
 Read before weighing a source or judging an item.
 
-Contents: Weighing sources · Dimensions.
+Table of contents: Weighing sources, Dimensions.
 
 ## Weighing sources
 

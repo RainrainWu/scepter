@@ -4,7 +4,7 @@ Read before shaping a change and before changing a dependency. First avoid every
 criteria__violations.md and criteria__quality.md; this file holds what the tables do not about how
 to change code and its dependencies.
 
-Contents: Change discipline · Dependency changes.
+Table of contents: Change discipline, Dependency changes.
 
 ## Change discipline
 

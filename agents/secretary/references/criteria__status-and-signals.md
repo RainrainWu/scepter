@@ -2,7 +2,7 @@
 
 Read before assigning a status, and when reading cycle numbers.
 
-Contents: Status definitions and their signals · Reading cycle metrics.
+Table of contents: Status definitions and their signals, Reading cycle metrics.
 
 ## Status definitions and their signals
 
