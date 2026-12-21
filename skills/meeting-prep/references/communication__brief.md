@@ -12,7 +12,7 @@ Retrospective, Agenda and decisions.
   one change that matters most, because it may be the only part read.
 - One line per point, the fact first, because the owner skims between meetings.
 - Say each matter once, where the owner acts on it: an ask in their part, an open question in the
-  questions, a risk or change in the discussion; elsewhere name its item, as a repeat reads as news.
+  questions, a risk or change in the references; elsewhere name its item, as a repeat reads as news.
 - Note a gap that weakens a point beside the point as well, because the data gaps fold away.
 - Dates instead of "soon" or "recently", and numbers with their base ("3 of 8 items"), because a
   vague word reads as either good or bad news.
@@ -51,7 +51,7 @@ Retrospective, Agenda and decisions.
 ## Agenda and decisions
 
 - The agenda is the topics proposed in the event or a channel thread, one line each, the first three
-  in the order proposed, or "Not found."; group the discussion under its topics, else the owner's
+  in the order proposed, or "Not found."; group the references under its topics, else the owner's
   needs, then risks, then changes, so the brief can be read along with the meeting.
 - State the decision's question as its document states it, then who decides and by when, as the
   sources name them; give each option's evidence for and against in the document's order.
