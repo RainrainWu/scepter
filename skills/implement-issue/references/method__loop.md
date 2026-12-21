@@ -4,6 +4,8 @@ Every step of the implement and review loop, in order. Read this before the firs
 the steps follow are in references/practice__loop.md; the watch after a pull request is opened or
 pushed is in references/method__watch.md.
 
+Contents: Before the first round · Each round · Stopping.
+
 ## Before the first round
 
 1. Read the loop state file if it exists, and continue from it.

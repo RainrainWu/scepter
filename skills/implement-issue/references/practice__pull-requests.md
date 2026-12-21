@@ -4,6 +4,8 @@ How to set up worktrees and branches, open pull requests, reply to review commen
 writes. Read this before creating a worktree or branch, opening a pull request or replying to a
 comment, and again before reading back the writes.
 
+Contents: Worktrees · Branches · Pull requests · Replies to review comments · Reading back writes.
+
 ## Worktrees
 
 - Each ticket gets its own worktree on the ticket's branch, in `<repository>-worktrees/<ticket

@@ -2,6 +2,8 @@
 
 Read before writing or revising an RFC.
 
+Contents: Sections · Writing · Density · Precision · People · Revising.
+
 ## Sections
 In this order, unless a section layout or template the task sets replaces it:
 - Context: the problem, why now, and the current state.

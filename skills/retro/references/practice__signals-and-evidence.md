@@ -2,6 +2,8 @@
 
 Where to look, and what counts as evidence. Read this before collecting evidence.
 
+Contents: Sources · Evidence.
+
 ## Sources
 
 - The bot's journal: closed items and their pull requests.

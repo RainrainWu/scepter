@@ -3,6 +3,8 @@
 Read when drawing component and data boundaries, when planning migration, rollout and rollback, and
 when breaking work into tickets.
 
+Contents: Boundaries · Evolutionary change · Decomposition.
+
 ## Boundaries
 
 - Cohesion: things that change together live together.

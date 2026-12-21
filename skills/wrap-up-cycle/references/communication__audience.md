@@ -2,6 +2,8 @@
 
 How to set the tone and depth of the draft for its audience. Read this before writing the draft.
 
+Contents: Both audiences · Team audience · Leadership audience · Other audiences.
+
 ## Both audiences
 
 - Headline where the cycle landed and what needs attention, then one item per line, status first

@@ -3,6 +3,8 @@
 How to judge severity and urgency. Read this before judging severity, and again before setting the
 urgency of the fix plan.
 
+Contents: Severity levels · Ongoing and severe: return immediately · Urgency.
+
 ## Severity levels
 
 Judge each criterion on its own; the highest level any criterion reaches sets the severity.

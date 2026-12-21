@@ -4,6 +4,9 @@ How the brief's text reaches the owner, who reads it in the minutes before the m
 before writing the brief; how to write the pre-reads, attendees and system owners is in
 references/communication__attendees-and-pre-reads.md.
 
+Contents: Reading it in three minutes · The owner's part · What changed since last time ·
+Retrospective · Agenda, decisions and questions.
+
 ## Reading it in three minutes
 
 - The summary says, in three lines at most, the owner's part and the one change that matters most,

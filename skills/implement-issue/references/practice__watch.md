@@ -4,6 +4,8 @@ The rules for labeling pull requests for the AI review, watching their checks an
 and handling its comments. Read this after opening or pushing, with the watch cycle in
 references/method__loop.md.
 
+Contents: The label · Watching · Handling AI review comments.
+
 ## The label
 
 - Use the AI review label the caller passed. Without one, look among the repository's labels for

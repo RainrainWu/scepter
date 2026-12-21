@@ -2,6 +2,8 @@
 
 How to decide which layer a problem belongs to. Read this before attributing patterns to layers.
 
+Contents: Layers · Choosing the layer · Examples.
+
 ## Layers
 
 - Tool: a check that decides the matter without judgment, such as a lint rule, a type, a test, a

@@ -3,6 +3,8 @@
 Allowed targets, priority and category, and what every proposal needs. Read this before writing
 any proposal.
 
+Contents: Allowed targets · Priority · Category · Every proposal.
+
 ## Allowed targets
 
 - Weekly mode: the bot's own SOUL, and the skills, agents and references it uses.

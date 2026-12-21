@@ -3,6 +3,8 @@
 How the brief's pre-reads, attendees and system owners reach the owner. Read this before writing
 those parts, with references/communication__brief.md.
 
+Contents: Pre-reads and attendees · Who owns what.
+
 ## Pre-reads and attendees
 
 - For each pre-read, say in one line which part matters for this meeting (a section, a table, the

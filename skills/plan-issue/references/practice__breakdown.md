@@ -4,6 +4,8 @@ The rules this skill adds to architect's own decomposition principles (vertical 
 changes, dependency order). Read this before sending the design task, and pass these rules to
 architect with it.
 
+Contents: Splitting · Size and risk.
+
 ## Splitting
 
 - Consistent sizing: split anything too large to review in one pull request.

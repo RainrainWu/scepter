@@ -101,7 +101,24 @@ class TestSkills:
         assert list(check_skills(reference_of(65))) == []
         findings = list(check_skills(reference_of(66)))
         assert [finding.severity for finding in findings] == [Severity.WARNING]
-        assert "skills/alpha/references/practice__topic.md is 66 lines without frontmatter" in findings[0].message
+        assert findings[0].path == "skills/alpha/references/practice__topic.md"
+        assert findings[0].message.startswith("66 lines without frontmatter")
+
+    def test_reference_contents(self, snapshot):
+        def findings_for(text):
+            reference = TextFile(path="skills/alpha/references/practice__topic.md", text=text)
+            return messages(check_skills(with_skill(snapshot, references={"practice__topic.md": reference})))
+
+        outline = "## One\n\n- An item.\n\n## Two\n\n### Part\n\n- An item.\n"
+        listed = "# topic\n\nWhat it holds.\n\nContents: One · Two (Part).\n\n" + outline
+        assert findings_for(listed) == []
+        assert findings_for(listed.replace("Two (Part)", "Two")) == [
+            'list the sections right before the first one, as "Contents: One · Two (Part)."'
+        ]
+        assert findings_for("# topic\n\nWhat it holds.\n\n" + outline) == [
+            'list the sections right before the first one, as "Contents: One · Two (Part)."'
+        ]
+        assert findings_for("# topic\n\n## One\n\n- An item.\n") == []
 
     def test_markdown_template_asset(self, snapshot):
         assets = {"report-template.md": TextFile(path="skills/alpha/assets/report-template.md", text="# report\n")}

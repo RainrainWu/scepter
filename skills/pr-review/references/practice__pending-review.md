@@ -3,6 +3,8 @@
 How to leave the comments in a pending review and keep each pull request's readiness. Read this
 before the pending review, after labeling with references/criteria__comments.md.
 
+Contents: Pending review · Readiness.
+
 ## Pending review
 
 Peer mode only. The owner reads the pending review and submits it; this skill never does.

@@ -4,6 +4,8 @@ How to label review comments, propose tools for recurring findings, and choose t
 verdict. Read this before labeling findings. Leaving them in a pending review and keeping each pull
 request's readiness are in references/practice__pending-review.md.
 
+Contents: Levels · Recurring findings · Suggested verdict.
+
 ## Levels
 
 | Label | When | Length |

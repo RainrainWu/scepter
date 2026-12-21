@@ -3,6 +3,8 @@
 How to map the person's systems to the caller's. Read this before sending the architect task, and
 include what it asks for in that task.
 
+Contents: What to establish for each system · How to present it.
+
 ## What to establish for each system
 
 Ask for architect's own map output for each system. Its evidence is a file and line, or a document

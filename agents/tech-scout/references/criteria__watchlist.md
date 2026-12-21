@@ -3,6 +3,8 @@
 Read for news and trends, before setting or changing a status. How to propose alternatives and
 read their momentum is in practice__alternatives.md.
 
+Contents: Core tool statuses · Alternative statuses · Moving between statuses.
+
 ## Core tool statuses
 
 | Status | Meaning | Typical evidence |

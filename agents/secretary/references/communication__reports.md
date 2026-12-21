@@ -2,6 +2,8 @@
 
 Read before describing a person's work, and when writing your result.
 
+Contents: Writing a status report · Describing people's work fairly.
+
 ## Writing a status report
 
 - One line per item, before any detail: where it stands and why, then what changed since the start

@@ -4,6 +4,8 @@ How to write commit messages, pull request titles and descriptions, and question
 Read this before the first round, for the implementation instance's commits, and again before
 opening a pull request or asking the owner.
 
+Contents: Commit messages · Pull requests · Questions for the owner.
+
 ## Commit messages
 
 - One line with no body: the change type, then what changed and why, referencing the ticket.

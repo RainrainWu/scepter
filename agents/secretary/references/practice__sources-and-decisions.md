@@ -3,6 +3,8 @@
 Read when sources disagree or overlap, when tracing or recording a decision, and before updating
 memory.
 
+Contents: Reconciling sources · Decision records · Keeping the workspace map.
+
 ## Reconciling sources
 
 - Each tool holds part of the truth: tickets hold the plan, pull requests and releases hold what
