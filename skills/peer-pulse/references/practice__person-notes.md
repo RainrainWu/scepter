@@ -23,7 +23,7 @@ Give every entry an as-of date, and a link to its source where there is one:
 
 ## Never store
 
-Anything the skill's invariants rule out, scores and capability measures, and content that is not
+Anything the skill's invariants rule out, risk levels and their measures, and content that is not
 about work, because a note holds dated work facts only, never judgments about the person.
 
 ## Keeping it current

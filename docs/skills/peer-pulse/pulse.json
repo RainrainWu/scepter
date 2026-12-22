@@ -99,8 +99,8 @@
       "lane": "skill",
       "col": 3,
       "type": "backend",
-      "label": "Score and describe",
-      "sublabel": "criteria__activity-and-capability.md",
+      "label": "Rate risks and describe",
+      "sublabel": "criteria__collaboration-risks.md",
       "tag": "communication__fair-description.md"
     },
     {
@@ -110,7 +110,7 @@
       "type": "backend",
       "label": "Write the page",
       "sublabel": "report.schema.json \u00b7 HTML",
-      "tag": "scope \u00b7 areas \u00b7 scores \u00b7 metrics"
+      "tag": "scope \u00b7 areas \u00b7 risks \u00b7 metrics"
     },
     {
       "id": "out",
@@ -136,7 +136,7 @@
       "col": 0,
       "type": "security",
       "label": "Personality asked",
-      "sublabel": "facts and scores instead"
+      "sublabel": "facts and risks instead"
     },
     {
       "id": "cand",
