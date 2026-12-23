@@ -23,9 +23,9 @@ sample is below its minimum is "not assessable", never low.
 | Drive | Status updates: the longest gap between updates on a project the person leads | More than 3 weeks | 2 to 3 weeks | 1 project led | Project status updates in the issue tracker |
 | Drive | Blockers not raised: blockers older than 2 working days not raised with their owner or in the team's channel | 2 or more | 1 | 1 blocker | Blocked tickets and the threads about them |
 | Drive | Decisions reopened: decisions the person led that were reopened later in the window | 2 or more | 1 | 1 decision | The same discussions and later threads |
-| Responsiveness | Review response time: median hours, weekends left out, from a review request to the person's first response, with the slowest tenth beside it | Median over 24 | Median 8 to 24 | 3 requests | Review requests to the person |
-| Responsiveness | Reviews left hanging: review requests with no response by merge or after 3 working days | 30% or more | 10% to 29% | 3 requests | The same requests |
-| Responsiveness | Mentions unanswered: public mentions of the person with no reply after 1 working day | 30% or more | 10% to 29% | 5 mentions | Mentions in public channels |
+| Reachability | Review response time: median hours, weekends left out, from a review request to the person's first response, with the slowest tenth beside it | Median over 24 | Median 8 to 24 | 3 requests | Review requests to the person |
+| Reachability | Reviews left hanging: review requests with no response by merge or after 3 working days | 30% or more | 10% to 29% | 3 requests | The same requests |
+| Reachability | Mentions unanswered: public mentions of the person with no reply after 1 working day | 30% or more | 10% to 29% | 5 mentions | Mentions in public channels |
 
 - A measure below its medium bar is low.
 - Give each measure its value with its base ("3 of 15"), its sample and up to two evidence links.

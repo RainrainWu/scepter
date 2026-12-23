@@ -322,7 +322,7 @@
           "type": "array",
           "minItems": 4,
           "maxItems": 4,
-          "description": "High first, then medium, low and not enough evidence; ties in the order execution, self-reliance, drive, responsiveness.",
+          "description": "High first, then medium, low and not enough evidence; ties in the order execution, self-reliance, drive, reachability.",
           "items": {
             "type": "object",
             "required": [
@@ -339,7 +339,7 @@
                   "execution",
                   "self-reliance",
                   "drive",
-                  "responsiveness"
+                  "reachability"
                 ]
               },
               "level": {
