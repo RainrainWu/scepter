@@ -1224,8 +1224,8 @@ opened. The complete license is preserved in
           <text x="733" y="264" class="t-backend" font-size="7" text-anchor="start" data-card-width="121">what broke</text>
         </g>
 
-        <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, upgrade mode · xhigh, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="upgrade mode · xhigh" data-node-tag="draft · method__size.md" data-node-context="Sub-agents" data-node-card="">
-          <title>tech-scout · upgrade mode · xhigh · Sub-agents · draft · method__size.md</title>
+        <g id="node-scout" data-node-id="scout" data-node-label="tech-scout" tabindex="0" role="button" aria-label="Focus tech-scout, upgrade mode · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="upgrade mode · high" data-node-tag="draft · method__size.md" data-node-context="Sub-agents" data-node-card="">
+          <title>tech-scout · upgrade mode · high · Sub-agents · draft · method__size.md</title>
           <rect x="428" y="338" width="136" height="68" rx="8" class="c-mask"/>
           <rect x="428" y="338" width="136" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(437 366) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -1235,7 +1235,7 @@ opened. The complete license is preserved in
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" x="457" y="360" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="101">tech-scout</text>
-          <text x="457" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="101">upgrade mode · xhigh</text>
+          <text x="457" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="101">upgrade mode · high</text>
           <text x="457" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="101">draft · method__size.md</text>
         </g>
 
