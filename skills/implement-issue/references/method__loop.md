@@ -9,11 +9,12 @@ Table of contents: Before the first round, Each round, Stopping.
 ## Before the first round
 
 1. Read the loop state file if it exists, and continue from it.
-2. Read the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ when it exists. Start the
-   implementation instance at the effort the band of the riskiest module the ticket or spec points
-   to sets, because risky code needs a deeper look: Critical or High, high; Moderate, Low, no atlas
-   or no such module, medium. It keeps that effort for the run; pass it those modules' cards, whose
-   labels, untested functions and hot spots say where to look first.
+2. Read the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ when it exists, and check
+   its freshness as the work profile's CLAUDE.md says. Start the implementation instance at the
+   effort the band of the riskiest module the ticket or spec points to sets, because risky code
+   needs a deeper look: Critical or High, high; Moderate, Low, no atlas or no such module, medium.
+   It keeps that effort for the run; pass it those modules' cards, whose labels, untested functions
+   and hot spots say where to look first.
 3. When the pull request has merge conflicts, merge the base branch into the pull request branch
    yourself, never rebasing, and give the conflicts to the implementation instance as pending items.
 4. With no approved design spec, ask the implementation instance, before it changes anything, to

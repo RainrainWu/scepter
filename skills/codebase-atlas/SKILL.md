@@ -33,7 +33,7 @@ Inputs: the repository's name and git URL; the areas about to change, from upcom
 roadmap, when known.
 
 Output: the atlas in ~/.claude-work/codebase-maps/<repository-name>/atlas/ (README.md with the heat
-map, a page per folder, a card per module), which fathom rewrites only where ratings changed; this
+map, a page per folder, a card per module, each stamped with the rating's date and commit); this
 run's ratings in last-run/ beside it, replacing the previous; the report to
 assets/report.schema.json. code-maintainer updates its memory once, durable knowledge only.
 

@@ -4,8 +4,8 @@ The steps of every run, in order. URL is the repository's git URL; MAPS is
 ~/.claude-work/codebase-maps/<repository-name>; OUT is
 `<scratchpad>/fathom/<repository-name>-<YYYYMMDD-HHMM>`, which must not exist yet.
 
-1. Pin fathom at v3.1.2. FATHOM below is
-   `uvx --python 3.15 --from git+https://github.com/RainrainWu/fathom@v3.1.2 fathom`: uv builds
+1. Pin fathom at v3.1.3. FATHOM below is
+   `uvx --python 3.15 --from git+https://github.com/RainrainWu/fathom@v3.1.3 fathom`: uv builds
    that tag once into its own cache and downloads Python 3.15 when missing, so no checkout of
    fathom is kept. Never use the moving `@v3` tag or the default branch, because a new version can
    change ratings and every band change would then come from fathom, not the code.
@@ -28,7 +28,8 @@ The steps of every run, in order. URL is the repository's git URL; MAPS is
 6. Publish:
    `FATHOM publish OUT/data.json --repo OUT/checkout --judgement OUT/judgement.json --atlas MAPS/atlas`.
    - `--repo OUT/checkout` makes it read the repository's own `.fathom/risk-model.json`.
-   - It writes only MAPS/atlas/, and prints "unchanged" when nothing changed.
+   - It writes only MAPS/atlas/, stamping every page with the rating's date and commit, so a new
+     commit or a new day rewrites every page; it prints "unchanged" only for the same snapshot.
 7. Summarize:
    `FATHOM report OUT/data.json --repo OUT/checkout --judgement OUT/judgement.json --json-out OUT/final.json`.
    Compare each module's `scores.overall` band with last run's final.json. The bands are
