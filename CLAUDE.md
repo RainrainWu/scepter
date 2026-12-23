@@ -17,6 +17,7 @@ scepter/
 ├── README.md                      # Overview, architecture diagram, skill flowcharts
 ├── pyproject.toml, uv.lock        # The checker's dependencies and tool settings, locked for uv
 ├── docs/
+│   ├── architecture.json          # Architecture diagram's Archify source
 │   ├── architecture-dark.svg      # Architecture diagram, dark theme
 │   └── skills/                    # Skill flowcharts, for humans only (see its README.md)
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
