@@ -258,21 +258,6 @@ class TestAgents:
         assert "frontmatter must set effort: high" in found
         assert "sub-agent memory, when used, is memory: user" in found
 
-    def test_model_by_agent(self, snapshot):
-        assert "frontmatter must set model: claude-opus-5-5" in agent_findings(
-            snapshot, AGENT_MD.replace("claude-opus-5-5", "claude-sonnet-5-6")
-        )
-        secretary = AGENT_MD.replace("name: worker", "name: secretary")
-        on_sonnet = secretary.replace("claude-opus-5-5", "claude-sonnet-5-6")
-
-        def model_findings(text):
-            definition = TextFile(path="agents/secretary/secretary.md", text=text)
-            found = messages(check_agents(with_agent(snapshot, name="secretary", definition=definition)))
-            return [message for message in found if "model" in message]
-
-        assert model_findings(on_sonnet) == []
-        assert model_findings(secretary) == ["frontmatter must set model: claude-sonnet-5-6"]
-
     def test_naming_a_bot_or_skill(self, snapshot):
         notes = TextFile(
             path="agents/worker/references/practice__notes.md", text="Hand it to Umbrella, then run alpha.\n"

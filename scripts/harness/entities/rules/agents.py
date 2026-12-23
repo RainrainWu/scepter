@@ -16,8 +16,6 @@ from harness.entities.policy import (
     AGENT_MEMORY,
     AGENT_MODEL,
     AGENT_SECTIONS,
-    GATHERING_AGENTS,
-    GATHERING_MODEL,
 )
 from harness.entities.rules.references import check_reference
 from harness.entities.rules.sections import check_body, check_links, check_rule_forms, folder_files
@@ -90,9 +88,8 @@ def _check_frontmatter(agent: AgentFolder, document: Document) -> Iterator[Findi
         yield error(path, 2, f"name must be {agent.name}")
     elif not re.fullmatch(r"[a-z]+(-[a-z]+)*", agent.name):
         yield error(path, 2, "name uses lowercase letters and hyphens only")
-    model = GATHERING_MODEL if agent.name in GATHERING_AGENTS else AGENT_MODEL
-    if fields.get("model") != model:
-        yield error(path, 1, f"frontmatter must set model: {model}")
+    if fields.get("model") != AGENT_MODEL:
+        yield error(path, 1, f"frontmatter must set model: {AGENT_MODEL}")
     if fields.get("effort") != AGENT_EFFORT:
         yield error(path, 1, f"frontmatter must set effort: {AGENT_EFFORT}")
     if "memory" in fields and fields["memory"] != AGENT_MEMORY:

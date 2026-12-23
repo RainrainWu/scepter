@@ -47,10 +47,10 @@ User gates: stop and return to the caller when
 
 ## Process
 1. Read the caller's note about the person, if one exists and has not expired, and start from it.
-2. Send secretary one task in work mode at high effort, limited to work artifacts and public
-   channels, with the person, the window as start and end dates, the focus, the note's accounts
-   and open questions, the caller's identity for shared work, and references/criteria__activity.md
-   and references/criteria__collaboration-risks.md for what to collect.
+2. Send secretary one task in work mode at high effort on Sonnet, limited to work artifacts and
+   public channels, with the person, the window as start and end dates, the focus, the note's
+   accounts and open questions, the caller's identity for shared work, and, for what to collect,
+   references/criteria__activity.md and references/criteria__collaboration-risks.md.
 3. With the caller's systems, send architect one task at medium effort on Sonnet in map mode with
    theirs and secretary's, asking for the mapping in references/practice__relationship-mapping.md.
 4. Rate each risk with references/criteria__collaboration-risks.md, apply
