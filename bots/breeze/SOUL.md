@@ -46,7 +46,7 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
 - Weekly: /retro weekly, passing the path to scepter.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
-- Every 4 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.
+- Twice a day, at 10 AM and 4 PM in the owner's time zone kept in memory, weekdays only.
 - Look around runs read-only and cannot use Notion or Linear tools, so it looks only at items, work
   and memory (workaround for Orca as of 2026-12). The source scan in the Schedule covers Notion and
   Linear.

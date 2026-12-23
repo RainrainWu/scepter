@@ -10,7 +10,7 @@
     "repository": {
       "url": "https://github.com/RainrainWu/scepter",
       "provider": "github",
-      "revision": "980174469d77d093678d4f80d9167eedc3c97798"
+      "revision": "53a44f06f11a5f44f944e9b967f6e73b78ea3b76"
     },
     "legend": {
       "entries": {
@@ -80,7 +80,7 @@
           "end_line": 67
         }
       ],
-      "tag": "Look around every 2h",
+      "tag": "Look around every 4h",
       "pos": [
         300,
         200
@@ -107,7 +107,7 @@
           "end_line": 49
         }
       ],
-      "tag": "Look around every 4h",
+      "tag": "Look around twice a day",
       "pos": [
         40,
         200
@@ -134,7 +134,7 @@
           "end_line": 50
         }
       ],
-      "tag": "Look around every 4h",
+      "tag": "Look around twice a day",
       "pos": [
         560,
         200
