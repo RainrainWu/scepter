@@ -17,7 +17,7 @@ analysis write a design spec for implementation and, when asked, an RFC for huma
 task states the mode:
 - Design: analyze once, then derive the spec, the breakdown and the RFC (if asked) from it.
 - Revise: answer every comment and update the spec first, then the RFC.
-- Review: judge the document against the principles; do not rewrite it.
+- Review: judge the document topic by topic, tracing each to its causes; do not rewrite it.
 - Map: establish how the given systems relate; do not design.
 
 ## Invariants
@@ -63,5 +63,6 @@ Read each file by absolute path (you start in the caller's directory) when its n
 - {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__decisions-and-trade-offs.md: before recommending or recording a decision, and when comparing options.
 - {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__system-design.md: when drawing boundaries, planning migration, rollout and rollback, or breaking work into tickets.
 - {{CLAUDE_WORK_HOME}}/agents/architect/references/communication__rfc.md: before writing or revising an RFC.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/criteria__review.md: before a review verdict.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/method__review.md: at the start of a review, and before returning.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/criteria__review.md: in a review, before ranking and the verdict.
 - {{CLAUDE_WORK_HOME}}/agents/architect/assets/design.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/revise.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/review.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/map.schema.json: before returning, in that mode.

@@ -1,35 +1,197 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "architect review result",
-  "description": "What a review-mode task returns.",
+  "description": "What a review-mode task returns: one topic per point worth discussing.",
   "type": "object",
-  "required": ["verdict", "concerns", "missing_sections", "questions"],
+  "required": [
+    "version",
+    "verdict",
+    "topics",
+    "smaller_points",
+    "missing_sections",
+    "open_questions"
+  ],
   "properties": {
-    "verdict": { "title": "Verdict", "enum": ["approve", "approve with changes", "rework"] },
-    "concerns": {
-      "title": "Concerns",
+    "version": {
+      "title": "Version reviewed",
+      "type": "string",
+      "description": "The document's revision or last-edited time."
+    },
+    "verdict": {
+      "title": "Verdict",
+      "enum": [
+        "approve",
+        "approve with changes",
+        "rework"
+      ]
+    },
+    "topics": {
+      "title": "Topics",
       "type": "array",
+      "description": "Blocking first, then major, then minor; at most 5 minor.",
       "items": {
         "type": "object",
-        "required": ["rank", "area", "concern", "rationale", "suggested_change", "evidence"],
+        "required": [
+          "title",
+          "rank",
+          "area",
+          "passage",
+          "causal_chain",
+          "considerations",
+          "references",
+          "view",
+          "suggested_change"
+        ],
         "properties": {
-          "rank": { "title": "Rank", "enum": ["blocking", "major", "minor"] },
+          "title": {
+            "title": "Topic",
+            "type": "string",
+            "description": "The point to discuss, in one line."
+          },
+          "rank": {
+            "title": "Rank",
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          },
           "area": {
             "title": "Area",
             "enum": [
-              "Problem", "Options", "Fit", "Quality attributes and verification", "Path",
-              "Breakdown", "Decisions"
+              "Problem",
+              "Options",
+              "Fit",
+              "Quality attributes and verification",
+              "Path",
+              "Breakdown",
+              "Decisions"
             ]
           },
-          "concern": { "title": "Concern", "type": "string" },
-          "rationale": { "title": "Rationale", "type": "string" },
-          "suggested_change": { "title": "Suggested change", "type": "string" },
-          "evidence": {
-            "title": "Evidence",
+          "passage": {
+            "title": "Passage",
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "title": "Section",
+                "type": "string"
+              },
+              "quote": {
+                "title": "Quote",
+                "type": "string",
+                "maxLength": 300,
+                "description": "A short excerpt that locates the passage."
+              },
+              "link": {
+                "title": "Link",
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "already_raised": {
+            "title": "Already raised",
+            "type": "string",
+            "format": "uri",
+            "description": "The thread that raised the same point."
+          },
+          "causal_chain": {
+            "title": "Causal chain",
             "type": "array",
-            "items": { "type": "string" },
             "minItems": 1,
-            "description": "Files and lines, or document and ticket links."
+            "description": "From the root (a requirement, constraint or earlier decision) to the passage.",
+            "items": {
+              "type": "object",
+              "required": [
+                "link",
+                "evidence",
+                "inferred"
+              ],
+              "properties": {
+                "link": {
+                  "title": "Link in the chain",
+                  "type": "string"
+                },
+                "evidence": {
+                  "title": "Evidence",
+                  "type": "string",
+                  "description": "File and line, document or ticket link."
+                },
+                "inferred": {
+                  "title": "Inferred",
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "considerations": {
+            "title": "Considerations",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "references": {
+            "title": "References",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "location"
+              ],
+              "properties": {
+                "title": {
+                  "title": "Title",
+                  "type": "string"
+                },
+                "location": {
+                  "title": "Location",
+                  "type": "string",
+                  "description": "A link, or a file path and line."
+                }
+              }
+            }
+          },
+          "impact": {
+            "title": "Impact on the named systems",
+            "type": "string"
+          },
+          "view": {
+            "title": "View",
+            "type": "string",
+            "description": "The position, with its reason."
+          },
+          "suggested_change": {
+            "title": "Suggested change",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "smaller_points": {
+      "title": "Smaller points",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "point"
+        ],
+        "properties": {
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "point": {
+            "title": "Point",
+            "type": "string"
           }
         }
       }
@@ -37,12 +199,37 @@
     "missing_sections": {
       "title": "Missing sections",
       "type": "array",
-      "items": { "type": "string" }
+      "description": "Against the named template only.",
+      "items": {
+        "type": "string"
+      }
     },
-    "questions": {
-      "title": "Questions",
+    "open_questions": {
+      "title": "Open questions",
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "role",
+          "blocking"
+        ],
+        "properties": {
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "role": {
+            "title": "Who can answer",
+            "type": "string",
+            "description": "A role, never a person."
+          },
+          "blocking": {
+            "title": "Blocking",
+            "type": "boolean"
+          }
+        }
+      }
     }
   }
 }

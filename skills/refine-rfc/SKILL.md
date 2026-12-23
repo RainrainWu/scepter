@@ -23,14 +23,14 @@ review. A draft that strays from the asked scope or rests on unchecked claims is
 Inputs, from the caller, by mode: `draft <requirements-link> [proposal | comparison]` (a ticket,
 parent, or RFC or scout template request) with the constraints, audience, related documents, any
 organization template and the branch (else references/criteria__comparisons.md picks it);
-`revise <rfc-link>` with any separate design spec link; `review <doc-link>` with any focus.
+`revise <rfc-link>` with any spec link; `review <doc-link>` with any focus and the caller's systems.
 
 Scope: only what the request asks; topics it only mentions go under "Related scope", never designed.
 
 Output, each mode's last step: a proposal's RFC with its design spec, or a comparison in
-assets/comparison.schema.json, each listing Related scope for the caller to raise; revise's
-assets/revision.schema.json with a reply draft per comment; review's assets/review.schema.json,
-its verdict rework if any concern blocks, approve with changes if the worst is major, else approve.
+assets/comparison.schema.json, each listing Related scope to raise; revise's
+assets/revision.schema.json with a reply draft per comment; review's assets/review.schema.json, one
+topic per point to discuss, anchored, traced and with a comment draft, its verdict set by the worst.
 
 User gates: stop and return to the caller when
 - required inputs are missing or the document is inaccessible: say what is needed; so is a
@@ -52,13 +52,11 @@ Draft comparison:
 3. Send architect one task at max effort in design mode with the requirements, framing and evidence,
    for its judgment of every candidate and a recommendation.
 
-Revise:
-- Send architect one task at xhigh effort in revise mode with the RFC, the spec and every
-  unresolved comment on either, to resolve each (references/practice__comment-resolution.md) and
-  draft its reply (references/communication__replies.md).
-
-Review:
-- Send architect one task at xhigh effort in review mode with the document and any focus.
+Revise and review, each one architect task at xhigh effort in that mode:
+- Revise: with the RFC, the spec, every unresolved comment on either and the two revise references,
+  to resolve each comment and draft its reply.
+- Review: with the document, its unresolved threads, any focus and the caller's systems; then write
+  the review with references/communication__review.md.
 
 ## Heuristics
 None of its own: references/practice__comparisons.md, references/practice__comment-resolution.md.
@@ -68,5 +66,6 @@ None of its own: references/practice__comparisons.md, references/practice__comme
 - references/criteria__comparisons.md, references/practice__comparisons.md: before picking the
   draft branch, then each comparison step. Branch, fields, aspects; framing, evidence, verdict.
 - references/practice__comment-resolution.md, references/communication__replies.md: the revise task.
+- references/communication__review.md: before writing the review from architect's result.
 - assets/design-document.schema.json, assets/rfc.schema.json: the proposal's layout, for architect.
 - assets/comparison.schema.json, assets/revision.schema.json, assets/review.schema.json: on output.
