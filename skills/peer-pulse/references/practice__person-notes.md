@@ -17,22 +17,19 @@ Give every entry an as-of date, and a link to its source where there is one:
 - The account matched in each tool, with its link.
 - Current projects and status.
 - Systems owned, and how they relate to the caller's systems.
-- Recent deliveries, with links.
-- Blockers.
 - Clarifications the caller gave, marked as coming from the caller.
 - Open questions.
 - The page's Artifact link, so the next run republishes to the same page.
 
 ## Never store
 
-Anything the skill's invariants rule out, scores and capability measures, and content that is not
+Anything the skill's invariants rule out, risk levels and their measures, and content that is not
 about work, because a note holds dated work facts only, never judgments about the person.
 
 ## Keeping it current
 
 - Replace facts that are no longer current instead of appending to them.
-- Keep the note short: remove resolved blockers, answered questions and deliveries outside the
-  run's window (default: the last four weeks).
+- Keep the note short: remove answered questions and projects no longer current.
 
 ## Expiry
 
