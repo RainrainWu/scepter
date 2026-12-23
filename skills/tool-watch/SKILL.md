@@ -55,12 +55,12 @@ Trends:
   confirmed.
 
 Replace:
-- Send tech-scout one task in assess mode at max effort with the tool, its version, the alternative
-  and the focus list: a replacement assessment and, when the evidence is not first-hand, a bounded
-  trial plan. No draft change.
+- Send tech-scout one task in assess mode at xhigh effort with the tool, its version, the
+  alternative and the focus list: a replacement assessment and, when the evidence is not first-hand,
+  a bounded trial plan. No draft change.
 
 Size:
-- Send tech-scout one task in upgrade mode at xhigh effort with references/method__size.md, the
+- Send tech-scout one task in upgrade mode at high effort with references/method__size.md, the
   tool, its current version and the target version.
 
 ## Heuristics

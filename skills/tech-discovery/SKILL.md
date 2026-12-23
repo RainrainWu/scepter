@@ -57,7 +57,7 @@ Scan:
 
 Evaluate:
 1. Apply the scope.
-2. Send tech-scout one task at xhigh effort with the stack context and the item: in assess mode for
+2. Send tech-scout one task at high effort with the stack context and the item: in assess mode for
    a deep evaluation with the scan entry, or in papers mode for a chosen paper's reading notes,
    recording the choice.
 3. Write the digest.

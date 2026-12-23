@@ -42,15 +42,15 @@ User gates: stop and return to the caller when
 
 ## Process
 Draft proposal:
-- Send architect one task at max effort in design mode with the inputs and the template
+- Send architect one task at xhigh effort in design mode with the inputs and the template
   references/criteria__rfc-requests.md picks, to derive the design spec and RFC from one analysis.
 
 Draft comparison:
 1. Frame the decision, candidates and criteria with references/practice__comparisons.md.
 2. Send tech-scout one task in assess mode at high effort with the candidates, checked aspects and
    constraints, for the shortlist and the evidence the reference assigns it, analysis only.
-3. Send architect one task at max effort in design mode with the requirements, framing and evidence,
-   for its judgment of every candidate and a recommendation.
+3. Send architect one task at xhigh effort in design mode with the requirements, framing and
+   evidence, for its judgment of every candidate and a recommendation.
 
 Revise and review, each one architect task at xhigh effort in that mode:
 - Revise: with the RFC, the spec, every unresolved comment on either and the two revise references,

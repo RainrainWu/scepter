@@ -48,7 +48,7 @@ User gates: before creating or editing any ticket, stop and return to the caller
   without the code is unreliable.
 
 ## Process
-1. Send architect one task at max effort in design mode with the parent's existing sub-tickets to
+1. Send architect one task at xhigh effort in design mode with the parent's existing sub-tickets to
    reuse and references/practice__breakdown.md: read the parent (its Prompt and References, per
    references/criteria__ticket-templates.md), its linked documents and conversations, and the code;
    return the design spec, the breakdown with each sub-ticket's size, the decisions that

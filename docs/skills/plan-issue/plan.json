@@ -79,7 +79,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "design mode \u00b7 max",
+      "sublabel": "design mode \u00b7 xhigh",
       "tag": "reads Prompt + References"
     },
     {
