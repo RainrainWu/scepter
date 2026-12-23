@@ -41,18 +41,18 @@ User gates: stop and return to the caller when
 
 ## Process
 Papers:
-1. Send tech-scout one task in papers mode at high effort with the plans, the architecture, the
-   stack context, the focus and the window, for a ranked shortlist of three to five papers, each
-   tied to a named plan or system, with a recommended pick.
+1. Send tech-scout one task in papers mode at high effort on Sonnet with the plans, the
+   architecture, the stack context, the focus and the window, for a ranked shortlist of three to
+   five papers, each tied to a named plan or system, with a recommended pick.
 2. Write the digest.
 
 Scan:
 1. Find notable papers, articles and new tools on the topic in the window, reading each source with
    references/practice__source-types.md.
 2. Apply the scope, then filter and rank with references/criteria__relevance.md.
-3. Send tech-scout tasks in watch mode at high effort, in batches of 10 in rank order, with the
-   stack context: its usual entry for each item, with the type (paper, article or tool), the link,
-   the relevance to the stack and why it matters.
+3. Send tech-scout tasks in watch mode at high effort on Sonnet, in batches of 10 in rank order,
+   with the stack context: its usual entry for each item, with the type (paper, article or tool),
+   the link, the relevance to the stack and why it matters.
 4. Write the digest.
 
 Evaluate:

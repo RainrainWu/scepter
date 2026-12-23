@@ -85,7 +85,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "trace or status mode \u00b7 high",
+      "sublabel": "trace, or status on Sonnet \u00b7 high",
       "tag": "since the previous occurrence"
     },
     {
@@ -94,7 +94,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "map mode \u00b7 medium",
+      "sublabel": "map mode \u00b7 medium \u00b7 Sonnet",
       "tag": "practice__system-map.md"
     },
     {
@@ -112,7 +112,7 @@
       "col": 4,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "work mode \u00b7 high",
+      "sublabel": "work mode \u00b7 high \u00b7 Sonnet",
       "tag": "titles \u00b7 related work"
     },
     {

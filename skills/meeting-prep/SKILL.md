@@ -48,11 +48,11 @@ User gates: stop and return to the caller when
 ## Process
 1. Read the event, its links, topics proposed in it or a channel thread, the last occurrence's date
    and the series' key points in memory; classify it with references/criteria__meeting-kinds.md.
-2. Send secretary one task at high effort, in the mode and with the inputs that reference names.
+2. Send secretary one task at high effort, mode and inputs per that reference; status on Sonnet.
 3. In prep mode, for every kind but a retrospective:
-   - Send architect a task at medium effort in map mode as references/practice__system-map.md says.
+   - Send architect a task in map mode, medium effort on Sonnet: references/practice__system-map.md.
    - Pick three attendees and three pre-reads with references/criteria__attendees-and-pre-reads.md.
-   - Send secretary one task at high effort in work mode with those attendees, scope and window.
+   - Send secretary one task at high effort on Sonnet in work mode: those attendees, scope, window.
 4. In retrospective mode:
    - Pick at most three items to trace with references/criteria__retrospective.md, and send them
      to secretary in one task at high effort in trace mode.
