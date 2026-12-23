@@ -29,7 +29,7 @@ Table of contents: Progress over activity, Numbers with context, Facts and inter
 
 - Write each level's reason and what to plan for as the measures behind it ("3 of 4 questions were
   answered in the documents"), never as a trait or a label for the person ("lazy", "unreliable",
-  "always asking"), because the caller acts on what the person did and a label outlives its facts.
+  "helpless"), because the caller acts on what the person did and a label outlives its facts.
 - Write what to plan for as the caller's next step on the work, not advice about the person.
 - Give each measure's evidence as links the caller can open, and say which measures were not
   assessable and why, because a thin sample read as a risk, or as no risk, is unfair.
