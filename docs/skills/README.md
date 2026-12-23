@@ -52,6 +52,12 @@ diagram in one change and update this version, so no image mixes two versions' l
 4. Run `uv run scripts/check.py --base main`: it fails when a diagram names a file its skill does
    not have, and warns when a SKILL.md changed while none of its diagrams did.
 
+The architecture diagram in the root README follows the same steps from its source,
+`docs/architecture.json`, with `architecture` in place of `workflow`, `--repo-root .` so Archify
+verifies the files each component cites, `.archify/architecture/architecture.html` as the page and
+`docs/architecture-dark.svg` as the export. Update its source when a bot, skill, sub-agent or script
+it shows changes, and keep each cited line range current.
+
 `finalize` fails on layout problems, and a non-zero exit is never a pass. Fix the JSON and rerun
 both commands. Without Archify, update the JSON anyway and say in the change that the SVG still
 needs regenerating; a stale SVG fails silently.

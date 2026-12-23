@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "scepter architecture",
+    "output": ".archify/architecture/architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/RainrainWu/scepter",
+      "provider": "github",
+      "revision": "980174469d77d093678d4f80d9167eedc3c97798"
+    },
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Owner"
+        },
+        "backend": {
+          "label": "Bot"
+        },
+        "frontend": {
+          "label": "Skill group"
+        },
+        "messagebus": {
+          "label": "Sub-agent"
+        },
+        "database": {
+          "label": "Repository or memory"
+        },
+        "cloud": {
+          "label": "Script or CI"
+        },
+        "security": {
+          "label": "Session rules"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "owner",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "decides, reviews drafts",
+      "sources": [
+        {
+          "path": "bots/_shared/collaboration.md",
+          "line": 9,
+          "end_line": 10
+        }
+      ],
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "umbrella",
+      "type": "backend",
+      "label": "Umbrella",
+      "sublabel": "engineering lead",
+      "sources": [
+        {
+          "path": "bots/umbrella/SOUL.md",
+          "line": 3,
+          "end_line": 7
+        },
+        {
+          "path": "bots/umbrella/SOUL.md",
+          "line": 67,
+          "end_line": 67
+        }
+      ],
+      "tag": "Look around every 2h",
+      "pos": [
+        300,
+        200
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "breeze",
+      "type": "backend",
+      "label": "Breeze",
+      "sublabel": "business and product",
+      "sources": [
+        {
+          "path": "bots/breeze/SOUL.md",
+          "line": 3,
+          "end_line": 6
+        },
+        {
+          "path": "bots/breeze/SOUL.md",
+          "line": 49,
+          "end_line": 49
+        }
+      ],
+      "tag": "Look around every 4h",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "shizuku",
+      "type": "backend",
+      "label": "Shizuku",
+      "sublabel": "core tools and research",
+      "sources": [
+        {
+          "path": "bots/shizuku/SOUL.md",
+          "line": 3,
+          "end_line": 6
+        },
+        {
+          "path": "bots/shizuku/SOUL.md",
+          "line": 50,
+          "end_line": 50
+        }
+      ],
+      "tag": "Look around every 4h",
+      "pos": [
+        560,
+        200
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "botmem",
+      "type": "database",
+      "label": "Bot memory",
+      "sublabel": "work context, lists",
+      "sources": [
+        {
+          "path": "CLAUDE.md",
+          "line": 50,
+          "end_line": 52
+        }
+      ],
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "scepter",
+      "sublabel": "SOUL.md per bot",
+      "sources": [
+        {
+          "path": "CLAUDE.md",
+          "line": 74,
+          "end_line": 75
+        },
+        {
+          "path": ".github/CODEOWNERS",
+          "line": 1,
+          "end_line": 1
+        }
+      ],
+      "tag": "CODEOWNERS: owner reviews",
+      "pos": [
+        430,
+        40
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "eng",
+      "type": "frontend",
+      "label": "Engineering skills",
+      "sublabel": "plan \u00b7 implement \u00b7 review",
+      "sources": [
+        {
+          "path": "skills/plan-issue/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "skills/implement-issue/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "skills/codebase-atlas/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        }
+      ],
+      "tag": "diagnose \u00b7 RFC \u00b7 atlas",
+      "pos": [
+        300,
+        380
+      ],
+      "size": [
+        168,
+        66
+      ]
+    },
+    {
+      "id": "biz",
+      "type": "frontend",
+      "label": "Business skills",
+      "sublabel": "brief \u00b7 wrap-up \u00b7 peer-pulse",
+      "sources": [
+        {
+          "path": "skills/decision-brief/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "skills/peer-pulse/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "skills/meeting-prep/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        }
+      ],
+      "pos": [
+        40,
+        380
+      ],
+      "size": [
+        156,
+        66
+      ],
+      "tag": "meeting prep"
+    },
+    {
+      "id": "res",
+      "type": "frontend",
+      "label": "Research skills",
+      "sublabel": "tool-watch \u00b7 tech-discovery",
+      "sources": [
+        {
+          "path": "skills/tool-watch/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "skills/tech-discovery/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        }
+      ],
+      "pos": [
+        560,
+        380
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "retro",
+      "type": "frontend",
+      "label": "Retro skill",
+      "sublabel": "weekly or joint",
+      "tag": "every bot",
+      "sources": [
+        {
+          "path": "skills/retro/SKILL.md",
+          "line": 1,
+          "end_line": 6
+        }
+      ],
+      "pos": [
+        1060,
+        380
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "secretary",
+      "type": "messagebus",
+      "label": "secretary",
+      "sublabel": "status and decisions",
+      "sources": [
+        {
+          "path": "agents/secretary/secretary.md",
+          "line": 1,
+          "end_line": 12
+        }
+      ],
+      "tag": "read-only",
+      "pos": [
+        40,
+        560
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "cm",
+      "type": "messagebus",
+      "label": "code-maintainer",
+      "sublabel": "implement and review",
+      "sources": [
+        {
+          "path": "agents/code-maintainer/code-maintainer.md",
+          "line": 1,
+          "end_line": 12
+        }
+      ],
+      "pos": [
+        400,
+        560
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "arch",
+      "type": "messagebus",
+      "label": "architect",
+      "sublabel": "designs and RFCs",
+      "sources": [
+        {
+          "path": "agents/architect/architect.md",
+          "line": 1,
+          "end_line": 12
+        }
+      ],
+      "pos": [
+        220,
+        560
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "ai",
+      "type": "messagebus",
+      "label": "anomaly-investigator",
+      "sublabel": "root cause, fix plan",
+      "sources": [
+        {
+          "path": "agents/anomaly-investigator/anomaly-investigator.md",
+          "line": 1,
+          "end_line": 12
+        }
+      ],
+      "tag": "never mitigates",
+      "pos": [
+        580,
+        560
+      ],
+      "size": [
+        168,
+        66
+      ]
+    },
+    {
+      "id": "scout",
+      "type": "messagebus",
+      "label": "tech-scout",
+      "sublabel": "watchlist and papers",
+      "sources": [
+        {
+          "path": "agents/tech-scout/tech-scout.md",
+          "line": 1,
+          "end_line": 12
+        }
+      ],
+      "pos": [
+        760,
+        560
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "agentmem",
+      "type": "database",
+      "label": "agent-memory",
+      "sublabel": "memory: user",
+      "sources": [
+        {
+          "path": "CLAUDE.md",
+          "line": 76,
+          "end_line": 77
+        }
+      ],
+      "pos": [
+        940,
+        560
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "install",
+      "type": "cloud",
+      "label": "install.py",
+      "sublabel": "links and renders into ~/.claude-work",
+      "sources": [
+        {
+          "path": "scripts/install.py",
+          "line": 1,
+          "end_line": 12
+        },
+        {
+          "path": "scripts/harness/adapters/work_home.py",
+          "line": 26,
+          "end_line": 44
+        }
+      ],
+      "pos": [
+        1060,
+        200
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "profile",
+      "type": "security",
+      "label": "profile/CLAUDE.md",
+      "sublabel": "rules for every session",
+      "sources": [
+        {
+          "path": "profile/CLAUDE.md",
+          "line": 1,
+          "end_line": 4
+        }
+      ],
+      "pos": [
+        820,
+        380
+      ],
+      "size": [
+        156,
+        66
+      ]
+    },
+    {
+      "id": "ci",
+      "type": "cloud",
+      "label": "check CI",
+      "sublabel": "scripts/check.py per PR",
+      "tag": "gates every merge",
+      "sources": [
+        {
+          "path": ".github/workflows/check.yml",
+          "line": 1,
+          "end_line": 9
+        },
+        {
+          "path": "scripts/check.py",
+          "line": 1,
+          "end_line": 7
+        }
+      ],
+      "pos": [
+        820,
+        40
+      ],
+      "size": [
+        156,
+        66
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Orca host",
+      "wraps": [
+        "breeze",
+        "umbrella",
+        "shizuku",
+        "botmem"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "~/.claude-work (CLAUDE_CONFIG_DIR)",
+      "wraps": [
+        "biz",
+        "eng",
+        "res",
+        "retro",
+        "secretary",
+        "arch",
+        "cm",
+        "ai",
+        "scout",
+        "agentmem",
+        "profile"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "breeze-umbrella",
+      "from": "breeze",
+      "to": "umbrella",
+      "label": "priority brief"
+    },
+    {
+      "id": "shizuku-umbrella",
+      "from": "shizuku",
+      "to": "umbrella",
+      "label": "proposals"
+    },
+    {
+      "id": "umbrella-eng",
+      "from": "umbrella",
+      "to": "eng",
+      "label": "/skill",
+      "variant": "emphasis"
+    },
+    {
+      "id": "breeze-biz",
+      "from": "breeze",
+      "to": "biz",
+      "label": "/skill",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shizuku-res",
+      "from": "shizuku",
+      "to": "res",
+      "label": "/skill",
+      "variant": "emphasis"
+    },
+    {
+      "id": "umbrella-retro",
+      "from": "umbrella",
+      "to": "retro",
+      "variant": "dashed"
+    },
+    {
+      "id": "breeze-retro",
+      "from": "breeze",
+      "to": "retro",
+      "variant": "dashed"
+    },
+    {
+      "id": "shizuku-retro",
+      "from": "shizuku",
+      "to": "retro",
+      "variant": "dashed"
+    },
+    {
+      "id": "eng-cm",
+      "from": "eng",
+      "to": "cm"
+    },
+    {
+      "id": "eng-arch",
+      "from": "eng",
+      "to": "arch"
+    },
+    {
+      "id": "eng-ai",
+      "from": "eng",
+      "to": "ai"
+    },
+    {
+      "id": "eng-scout",
+      "from": "eng",
+      "to": "scout",
+      "label": "dependencies, comparisons",
+      "variant": "dashed"
+    },
+    {
+      "id": "biz-secretary",
+      "from": "biz",
+      "to": "secretary"
+    },
+    {
+      "id": "biz-arch",
+      "from": "biz",
+      "to": "arch",
+      "label": "map mode",
+      "variant": "dashed"
+    },
+    {
+      "id": "res-scout",
+      "from": "res",
+      "to": "scout"
+    },
+    {
+      "id": "umbrella-owner",
+      "from": "umbrella",
+      "to": "owner",
+      "label": "escalations, drafts"
+    },
+    {
+      "id": "repo-breeze",
+      "from": "repo",
+      "to": "breeze",
+      "variant": "dashed"
+    },
+    {
+      "id": "repo-umbrella",
+      "from": "repo",
+      "to": "umbrella",
+      "label": "daily sync, one commit",
+      "variant": "dashed"
+    },
+    {
+      "id": "repo-shizuku",
+      "from": "repo",
+      "to": "shizuku",
+      "variant": "dashed"
+    },
+    {
+      "id": "umbrella-install",
+      "from": "umbrella",
+      "to": "install",
+      "label": "runs on sync",
+      "variant": "dashed"
+    },
+    {
+      "id": "install-profile",
+      "from": "install",
+      "to": "profile",
+      "label": "symlinks",
+      "variant": "dashed"
+    },
+    {
+      "id": "ci-repo",
+      "from": "ci",
+      "to": "repo",
+      "label": "gates PRs",
+      "variant": "dashed"
+    }
+  ]
+}
