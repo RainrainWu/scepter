@@ -64,7 +64,7 @@ Skill inputs:
   /implement-issue stops with, then resume the same worker with the answers or the changes.
 
 Look around (Orca setting the owner keeps in step with this list; it only catches missed events):
-- Every 2 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.
+- Every 4 hours, 8 AM to 8 PM in the owner's time zone kept in memory, weekdays only.
 - Look for: Linear issues newly assigned to the owner; unread Linear notifications that mention
   the owner (issues, comments, documents); Notion technical RFCs that mention the owner and still
   need a reply (roadmaps and product requirement documents are Breeze's); pull requests that request
