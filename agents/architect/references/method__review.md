@@ -10,7 +10,8 @@ Table of contents: Steps, Before returning.
 1. Note the document's version (its revision or last-edited time), then read it whole, and its
    unresolved comment threads, so a point someone already raised is joined, not repeated.
 2. Read what it builds on: the documents and tickets it links, the code it changes (the atlas
-   first, when there is one) and the template it follows, when the task names one.
+   first, when there is one) and the template it follows: the one the task names, else the one the
+   document states or links; with neither, judge no section as missing.
 3. Check every area in criteria__review.md. Each point worth discussing becomes one topic, tied to
    the passage it lives in by its section and a short quote; points on the same cause are one topic.
 4. Trace each topic's causal chain backwards: from the passage to the decision that produced it,

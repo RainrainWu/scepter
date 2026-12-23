@@ -200,7 +200,7 @@
     },
     "missing_sections": {
       "type": "array",
-      "description": "Against the template the document follows or the caller named; empty without one.",
+      "description": "Against the template the document states or links; empty without one.",
       "items": {
         "type": "string"
       }

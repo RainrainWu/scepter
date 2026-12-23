@@ -199,7 +199,7 @@
     "missing_sections": {
       "title": "Missing sections",
       "type": "array",
-      "description": "Against the named template only.",
+      "description": "Against the template the task names or the document states; empty without one.",
       "items": {
         "type": "string"
       }
