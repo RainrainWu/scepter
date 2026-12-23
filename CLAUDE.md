@@ -31,7 +31,9 @@ scepter/
 │   │                              # model is a strict, frozen Pydantic model
 │   └── tests/                     # pytest: rules on in-memory snapshots; adapters, command
 │                                  # lines and the installer on temporary folders
-├── profile/CLAUDE.md              # → ~/.claude-work/CLAUDE.md; rules for every session
+├── profile/
+│   ├── CLAUDE.md                  # → ~/.claude-work/CLAUDE.md; rules for every session
+│   └── output-specs.md            # → ~/.claude-work/output-specs.md; read when writing an output
 ├── skills/<skill-name>/
 │   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
 │   ├── references/                # <type>__<topic>.md: criteria, method, practice, communication
@@ -135,8 +137,8 @@ scepter/
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
   structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
   Instructions about it go in SKILL.md, the agent definition or references/. An agent's result is
-  `assets/<mode>.schema.json`, one per mode. A skill's main report is
-  `assets/report.schema.json`; profile/CLAUDE.md says how a session fills and renders a spec.
+  `assets/<mode>.schema.json`, one per mode. A skill's main report is `assets/report.schema.json`;
+  profile/output-specs.md says how a session fills and renders a spec.
 - Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
 - Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root
   README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates,
