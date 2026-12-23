@@ -15,7 +15,8 @@ Table of contents: Levels, Recurring findings, Suggested verdict.
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
 | nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. |
 
-A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings become concerns.
+A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings
+become concerns.
 
 Label a finding by its impact, never by its kind: the same kind of finding can take any level.
 Self mode is the one exception: references/practice__modes.md makes a convention break with a

@@ -57,7 +57,8 @@ class Document(Value):
     """A parsed file.
 
     frontmatter is None when the file has none, or it cannot be read, and problem then says why.
-    body is every line after the frontmatter, which spans body_start lines.
+    body is every line after the frontmatter, which spans body_start lines. verbatim holds the line
+    of every table row and every line of a code block or an HTML block, which keep their own length.
     """
 
     file: TextFile
@@ -70,6 +71,7 @@ class Document(Value):
     tables: tuple[int, ...]
     ordered_lists: tuple[int, ...]
     paragraphs: tuple[Block, ...] = ()
+    verbatim: tuple[int, ...] = ()
 
     @property
     def section_names(self) -> tuple[str, ...]:

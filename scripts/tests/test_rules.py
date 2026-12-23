@@ -18,6 +18,7 @@ from harness.entities.rules.agents import check_agents
 from harness.entities.rules.bots import check_souls
 from harness.entities.rules.diagrams import check_diagram_changes, check_diagrams
 from harness.entities.rules.layers import check_layers
+from harness.entities.rules.lines import check_line_length
 from harness.entities.rules.repository import check_work_content
 from harness.entities.rules.roster import check_roster
 from harness.entities.rules.skills import check_skills
@@ -553,3 +554,43 @@ class TestReferenceTypes:
         references["practice__image.md"] = None
         found = messages(check_skills(with_skill(snapshot, references=references)))
         assert "a reference must be UTF-8 text" in found
+
+
+LONG_PROSE = "A sentence that keeps going " * 5
+
+
+def line_findings(snapshot: RepositorySnapshot, text: str) -> list[tuple[str, int]]:
+    return places(check_line_length(with_skill_md(snapshot, text)))
+
+
+def test_a_long_prose_line_is_flagged_at_its_line(snapshot):
+    text = SKILL_MD.replace("A report the caller can act on.", LONG_PROSE.strip())
+    line = text.splitlines().index(LONG_PROSE.strip()) + 1
+    assert line_findings(snapshot, text) == [("skills/alpha/SKILL.md", line)]
+
+
+def test_a_long_list_item_is_flagged(snapshot):
+    text = SKILL_MD.replace("- Never post anything, because the caller decides.", "- " + LONG_PROSE.strip())
+    assert len(line_findings(snapshot, text)) == 1
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        "| a | b |\n|---|---|\n| " + LONG_PROSE + " | x |",
+        "```text\n" + LONG_PROSE + "\n```",
+        "    " + LONG_PROSE,
+        "<details>\n" + LONG_PROSE + "\n</details>",
+        "`" + LONG_PROSE.replace(" ", "-") + " " + "x" * 10 + "`",
+        "- [link](https://example.com/" + "a" * 120 + ")",
+    ],
+    ids=["table row", "fenced code", "indented code", "html block", "code span", "link destination"],
+)
+def test_a_line_that_cannot_or_need_not_wrap_is_not_flagged(snapshot, block):
+    text = SKILL_MD.replace("## Heuristics\n", "## Heuristics\n\n" + block + "\n\n")
+    assert line_findings(snapshot, text) == []
+
+
+def test_frontmatter_is_not_flagged(snapshot):
+    text = SKILL_MD.replace("effort: medium", "description: " + LONG_PROSE.strip() + "\neffort: medium")
+    assert line_findings(snapshot, text) == []

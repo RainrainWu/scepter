@@ -61,6 +61,9 @@ scepter/
 ## Rules
 - Always use full names; never abbreviate. Agent `name` uses lowercase letters
   and hyphens only.
+- Wrap Markdown at 100 characters a line. A table row, a code block, an HTML block and the
+  frontmatter may run longer, and so may a line that cannot break before its 100th character
+  outside a code span or a link.
 - This repo holds portable behavior only. Work content (how the company uses
   its tools, its specific products and environments, the overall system
   architecture, project state, people) never goes into this repo; it lives in
@@ -87,8 +90,8 @@ scepter/
   literal home folder: scripts/install.py renders it as this machine's expanded absolute path.
 - Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. Every skill sets
   `effort` in its frontmatter for its own steps, and every step that delegates to a sub-agent names
-  its effort ("one task at max effort"), which overrides the agent's default. Choose by the cost of a
-  wrong answer: max or xhigh for code, architecture and incident judgments, high for gathering and
+  its effort ("one task at max effort"), which overrides the agent's default. Choose by the cost of
+  a wrong answer: max or xhigh for code, architecture and incident judgments, high for gathering and
   routine reports, medium for lookups. Continuing an instance keeps the effort it started with.
 - SKILL.md holds, in this order: `## Goal` (at most 3 lines: the outcome, for whom, and which
   error is worse), `## Invariants` ("Never …, because …"), `## Contract` (paragraphs `Inputs`, an
@@ -122,8 +125,8 @@ scepter/
 - Name a reference by its type and topic (`criteria__severity.md`, `communication__handoff.md`),
   never with a `-guide` or `-template` suffix. Fold a short file of the same type, read at the same
   moment as another, into it. Keep a reference within 65 lines without its frontmatter; split a
-  longer one by topic or by the moment it is read, and link each part from where the whole was.
-  A reference with two sections or more ends its opening with `Table of contents: A, B (B1, B2), C.`,
+  longer one by topic or by the moment it is read, and link each part from where the whole was. A
+  reference with two sections or more ends its opening with `Table of contents: A, B (B1, B2), C.`,
   its level-two headings in order with their level-three headings, so its first lines show its
   outline; a heading holds no comma.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
@@ -133,17 +136,17 @@ scepter/
   `assets/report.schema.json`; profile/CLAUDE.md says how a session fills and renders a spec.
 - Maintaining this repo requires the Archify skill; docs/skills/README.md has the install command.
 - Every skill has an Archify workflow diagram per mode, shown in a collapsible section of the root
-  README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates, delegated
-  agents or outputs updates the diagram's JSON and regenerates its SVG in the same change; a new
-  skill or mode adds one. Skills never link to their diagrams.
+  README and following docs/skills/README.md. Any change to a skill's process, inputs, user gates,
+  delegated agents or outputs updates the diagram's JSON and regenerates its SVG in the same change;
+  a new skill or mode adds one. Skills never link to their diagrams.
 - Outside skills, reference other files by expanded absolute paths, never one that names a home
   folder: agent definitions use `{{CLAUDE_WORK_HOME}}`, and files installed unrendered (SOUL.md,
   collaboration.md) name the file instead, such as the work profile's CLAUDE.md.
-- Run `uv run scripts/check.py --base main` from the repository root before opening a pull
-  request, and fix every violation it prints. Set HARNESS_DENY_LIST to a file of company terms kept
-  outside this repository, so it also scans for work content. Every rule a tool can decide is checked
-  there; add a new check as a pure function in scripts/harness/entities/rules/ with a test in scripts/tests/,
-  never as a separate script. The rules it cannot check still rest on this file.
+- Run `uv run scripts/check.py --base main` from the repository root before opening a pull request,
+  and fix every violation it prints. Set HARNESS_DENY_LIST to a file of company terms kept outside
+  this repository, so it also scans for work content. Every rule a tool can decide is checked there;
+  add a new check as a pure function in scripts/harness/entities/rules/ with a test in
+  scripts/tests/, never as a separate script. The rules it cannot check still rest on this file.
 - Code under scripts/ passes `uv run pytest`, `uv run ruff check`, `uv run ruff format --check` and
   `uv run ty check` (every function annotated; tests need no annotations), from the repository root,
   as CI does. Every bug fix there comes with a test that fails without it.
@@ -164,13 +167,15 @@ scepter/
 ## Settled decisions
 - Sub-agents keeps area knowledge in its own memory: one topic file per area,
   with MEMORY.md as the index.
-- One sync, one commit: Umbrella fast-forwards the local clone, runs scripts/install.py and refreshes
-  agent memory; then every bot rebuilds its SOUL from that clone and refreshes its own memory. A
-  refresh rewrites memory into the current format and deletes what is no longer needed, keeping no
-  old version. The steps live in bots/_shared/collaboration.md; no sync scripts or git hooks.
+- One sync, one commit: Umbrella fast-forwards the local clone, runs scripts/install.py and
+  refreshes agent memory; then every bot rebuilds its SOUL from that clone and refreshes its own
+  memory. A refresh rewrites memory into the current format and deletes what is no longer needed,
+  keeping no old version. The steps live in bots/_shared/collaboration.md; no sync scripts or git
+  hooks.
 - CI runs the tests and scripts/check.py on every pull request and on main, as a required check. It
-  sets no deny list, and no deny list counts as an empty one, so its work-content scan finds nothing;
-  the real scan runs before a pull request is opened, with the deny list kept outside this repo.
+  sets no deny list, and no deny list counts as an empty one, so its work-content scan finds
+  nothing; the real scan runs before a pull request is opened, with the deny list kept outside this
+  repo.
 - secretary keeps a map of the issue tracker and current initiatives in its own memory, never
   observations about individuals.
 - peer-pulse keeps work-context notes about a person only in the caller's memory: work facts only,

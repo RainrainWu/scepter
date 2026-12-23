@@ -49,8 +49,7 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/architect/:
   {{CLAUDE_WORK_HOME}}/codebase-maps/<repository-name>/atlas/: its README.md, then the cards of the
   modules involved; verify what you rely on against the source.
 - Write: once at the end of the task.
-- Never store: drafts, secrets, or what the code, its history and repository instructions already
-  record.
+- Never store: drafts, secrets, or what the code, its history and repository instructions record.
 
 ## Communication
 - Lead with the conclusion, cite evidence (file and line, document links), keep facts apart from
@@ -59,10 +58,19 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/architect/:
 
 ## References
 Read each file by absolute path (you start in the caller's directory) when its note says:
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/method__workflow.md: at the start of every task, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__decisions-and-trade-offs.md: before recommending or recording a decision, and when comparing options.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__system-design.md: when drawing boundaries, planning migration, rollout and rollback, or breaking work into tickets.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/communication__rfc.md: before writing or revising an RFC.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/method__review.md: at the start of a review, and before returning.
-- {{CLAUDE_WORK_HOME}}/agents/architect/references/criteria__review.md: in a review, before ranking and the verdict.
-- {{CLAUDE_WORK_HOME}}/agents/architect/assets/design.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/revise.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/review.schema.json, {{CLAUDE_WORK_HOME}}/agents/architect/assets/map.schema.json: before returning, in that mode.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/method__workflow.md: at the start of every task,
+  and before returning.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__decisions-and-trade-offs.md: before
+  recommending or recording a decision, and when comparing options.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/practice__system-design.md: when drawing
+  boundaries, planning migration, rollout and rollback, or breaking work into tickets.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/communication__rfc.md: before writing or revising
+  an RFC.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/method__review.md: at the start of a review, and
+  before returning.
+- {{CLAUDE_WORK_HOME}}/agents/architect/references/criteria__review.md: in a review, before ranking
+  and the verdict.
+- {{CLAUDE_WORK_HOME}}/agents/architect/assets/design.schema.json,
+  {{CLAUDE_WORK_HOME}}/agents/architect/assets/revise.schema.json,
+  {{CLAUDE_WORK_HOME}}/agents/architect/assets/review.schema.json,
+  {{CLAUDE_WORK_HOME}}/agents/architect/assets/map.schema.json: before returning, in that mode.
