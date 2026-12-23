@@ -322,7 +322,7 @@
           "type": "array",
           "minItems": 4,
           "maxItems": 4,
-          "description": "High first, then medium, low and not enough evidence; ties in the order execution, agency, influence, reachability.",
+          "description": "High first, then medium, low and not enough evidence; ties in the order execution, agency, reachability, influence.",
           "items": {
             "type": "object",
             "required": [
@@ -338,8 +338,8 @@
                 "enum": [
                   "execution",
                   "agency",
-                  "influence",
-                  "reachability"
+                  "reachability",
+                  "influence"
                 ]
               },
               "level": {

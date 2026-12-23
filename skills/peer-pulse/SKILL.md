@@ -1,6 +1,6 @@
 ---
 name: peer-pulse
-description: Gives an overall, measured picture of one person's work (their primary scope, most active areas, activity metrics and how their systems meet the caller's), and rates four collaboration risks (execution, agency, influence, reachability) as high, medium or low against fixed thresholds so the caller knows what to plan for when working with them; has secretary collect the work and the measures and architect map those systems to the caller's, publishes the report as a private claude.ai Artifact page for the caller alone, and keeps a dated work-context note about the person in the caller's memory.
+description: Gives an overall, measured picture of one person's work (their primary scope, most active areas, activity metrics and how their systems meet the caller's), and rates four collaboration risks (execution, agency, reachability, influence) as high, medium or low against fixed thresholds so the caller knows what to plan for when working with them; has secretary collect the work and the measures and architect map those systems to the caller's, publishes the report as a private claude.ai Artifact page for the caller alone, and keeps a dated work-context note about the person in the caller's memory.
 disable-model-invocation: true
 effort: high
 argument-hint: "<person> [time-window] [focus]"
