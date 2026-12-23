@@ -149,7 +149,7 @@
       "type": "database",
       "label": "Atlas folder",
       "sublabel": "codebase-maps/<repo>/atlas",
-      "tag": "module bands · cards"
+      "tag": "bands · cards · freshness"
     },
     {
       "id": "mem",

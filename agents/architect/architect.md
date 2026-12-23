@@ -47,7 +47,7 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/architect/:
   record in the result or design document.
 - Read: before starting, the relevant areas and, when it exists, the atlas in
   {{CLAUDE_WORK_HOME}}/codebase-maps/<repository-name>/atlas/: its README.md, then the cards of the
-  modules involved; verify what you rely on against the source.
+  modules involved, checked for freshness first; verify what you rely on against the source.
 - Write: once at the end of the task.
 - Never store: drafts, secrets, or what the code, its history and repository instructions record.
 

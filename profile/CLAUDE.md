@@ -40,6 +40,22 @@ state) lives in memory, never here.
 - Surface API and tool errors as soon as they happen; never retry silently.
 - One sentence per takeaway, and each number shown once, so a report stays quick to scan.
 
+## Codebase atlas
+An atlas in ~/.claude-work/codebase-maps/<repository-name>/atlas/ opens each page with
+`_Last updated <date> at <commit>._`, the rating it was written from. Check it before relying on a
+module's band, because a band rated before a change can understate the risk:
+- Stale atlas: the root README.md's stamp is more than four weeks old. Treat the repository as
+  having no atlas.
+- Unmapped module: the atlas has no card for it, or its card's path no longer exists. Treat that
+  module as having no atlas.
+- Changed module: `git -C <repository> diff --name-only <commit> HEAD -- <card path>` lists a file,
+  or that commit is not in the local history. Keep its band, but never below Moderate, and name
+  the module and its changed files in the result.
+- Otherwise the band stands. Either way it only says where to look first; claims rest on the source.
+- A stamp more than eight days old, or any changed or unmapped module, adds one line to the result:
+  `Refresh the codebase atlas of <repository-name>.` Never refresh it yourself, because a refresh
+  takes long and runs on its own schedule.
+
 ## Output specs
 - A skill's or a sub-agent's output format is a JSON Schema at `assets/<artifact>.schema.json`.
   Read it only when writing that output, to keep context small. It holds structure only; the

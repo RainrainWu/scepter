@@ -13,9 +13,9 @@ Table of contents: Every mode, Self, Peer, Dependency, Infrastructure changes, L
 - Skip style that a configured linter or formatter already enforces.
 - Ask for every departure from what the repository already settled, each with its precedent; the
   label comes afterwards, from its impact (references/criteria__comments.md).
-- Set the effort by the atlas band of the riskiest module touched, because risky code needs a
-  deeper look: Critical or High, xhigh; Moderate, high; Low, medium; no atlas, high; dependency
-  mode, medium.
+- Set the effort by the atlas band of the riskiest module touched, after the freshness check in
+  the work profile's CLAUDE.md, because risky code needs a deeper look: Critical or High, xhigh;
+  Moderate, high; Low, medium; no atlas, high; dependency mode, medium.
 - Pass the touched modules' cards: their labels, untested functions and hot spots say where to look.
 
 ## Self
