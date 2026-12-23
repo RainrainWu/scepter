@@ -41,7 +41,7 @@ and the sub-tickets as drafts.
 User gates: before creating or editing any ticket, stop and return to the caller when
 - architect reports a blocking open question: return the questions;
 - a decision that shapes the breakdown needs a human call;
-- the draft sub-ticket list is ready, on every run: return it, with each one's size and risk, for
+- the draft sub-ticket list is ready, on every run: return it, with each one's size, for
   approval;
 - a sub-ticket's repository is not among the options in the team's issue template;
 - the working directory is not the relevant repository: recommend rerunning there, because a plan
@@ -51,7 +51,7 @@ User gates: before creating or editing any ticket, stop and return to the caller
 1. Send architect one task at max effort in design mode with the parent's existing sub-tickets to
    reuse and references/practice__breakdown.md: read the parent (its Prompt and References, per
    references/criteria__ticket-templates.md), its linked documents and conversations, and the code;
-   return the design spec, the breakdown with each sub-ticket's size and risk, the decisions that
+   return the design spec, the breakdown with each sub-ticket's size, the decisions that
    need a human call, the open questions marked blocking or not, and whether this is the relevant
    repository.
 2. Check every gate and return. Once the caller approves the list and answers the rest, continue the
@@ -66,7 +66,7 @@ User gates: before creating or editing any ticket, stop and return to the caller
 None of its own: references/practice__breakdown.md, references/criteria__ticket-templates.md.
 
 ## References
-- references/practice__breakdown.md: before the design task, sent with it. Splitting, size, risk.
+- references/practice__breakdown.md: before the design task, sent with it. Splitting, size.
 - references/criteria__ticket-templates.md: before the design task and writing tickets. Fields.
 - references/communication__sub-tickets.md: before writing sub-tickets. Layout and wording.
 - assets/sub-ticket.schema.json, assets/report.schema.json: before writing sub-tickets, the report.
