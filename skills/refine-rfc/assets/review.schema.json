@@ -1,52 +1,233 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "refine-rfc review",
-  "description": "The output of review mode: a verdict on someone else's design document, its concerns, and what it lacks.",
+  "description": "The output of review mode: the verdict on someone else's design document and one topic per point to discuss, each anchored, traced and ready to comment on.",
   "type": "object",
-  "required": ["overall_verdict", "concerns", "missing_sections_and_open_questions"],
+  "required": [
+    "document",
+    "overall_verdict",
+    "topics",
+    "smaller_points",
+    "missing_sections",
+    "open_questions"
+  ],
   "properties": {
-    "overall_verdict": {
-      "title": "Overall verdict",
+    "document": {
       "type": "object",
-      "required": ["verdict", "reason"],
+      "required": [
+        "title",
+        "link",
+        "version"
+      ],
       "properties": {
-        "verdict": { "title": "Verdict", "enum": ["approve", "approve with changes", "rework"] },
-        "reason": { "title": "Reason", "type": "string", "maxLength": 200, "description": "One line." }
-      }
-    },
-    "concerns": {
-      "title": "Concerns",
-      "type": "array",
-      "description": "Ranked: blocking first, then major, then minor.",
-      "items": {
-        "type": "object",
-        "required": ["severity", "concern", "rationale", "suggested_change"],
-        "properties": {
-          "severity": { "title": "Severity", "enum": ["blocking", "major", "minor"] },
-          "concern": { "title": "Concern", "type": "string" },
-          "rationale": { "title": "Rationale", "type": "string", "description": "Why it matters." },
-          "suggested_change": { "title": "Suggested change", "type": "string",
-                                "description": "What would resolve it." }
+        "link": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "description": "The revision or last-edited time reviewed."
         }
       }
     },
-    "missing_sections_and_open_questions": {
-      "title": "Missing sections and open questions",
+    "overall_verdict": {
       "type": "object",
-      "required": ["missing_sections", "open_questions"],
+      "required": [
+        "verdict",
+        "reason"
+      ],
       "properties": {
-        "missing_sections": {
-          "title": "Missing sections",
-          "type": "array",
-          "description": "Sections an RFC needs that the document lacks.",
-          "items": { "type": "string" }
+        "verdict": {
+          "enum": [
+            "approve",
+            "approve with changes",
+            "rework"
+          ]
         },
-        "open_questions": {
-          "title": "Open questions",
-          "type": "array",
-          "items": { "type": "string", "description": "The question, and who can answer it." }
+        "reason": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "One line."
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "description": "Blocking first, then major, then minor; at most 5 minor.",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "rank",
+          "area",
+          "passage",
+          "causal_chain",
+          "considerations",
+          "references",
+          "view",
+          "suggested_change",
+          "comment_draft"
+        ],
+        "properties": {
+          "rank": {
+            "enum": [
+              "blocking",
+              "major",
+              "minor"
+            ]
+          },
+          "area": {
+            "enum": [
+              "Problem",
+              "Options",
+              "Fit",
+              "Quality attributes and verification",
+              "Path",
+              "Breakdown",
+              "Decisions"
+            ]
+          },
+          "passage": {
+            "type": "object",
+            "required": [
+              "section",
+              "quote"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string",
+                "maxLength": 300,
+                "description": "A short excerpt that locates the passage."
+              },
+              "link": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "already_raised": {
+            "type": "string",
+            "format": "uri",
+            "description": "The thread that raised the same point; the comment draft adds to it."
+          },
+          "impact": {
+            "type": "string",
+            "description": "Where the design touches the caller's systems; left out when it does not or none were given."
+          },
+          "causal_chain": {
+            "type": "array",
+            "minItems": 1,
+            "description": "From the root to the passage.",
+            "items": {
+              "type": "object",
+              "required": [
+                "link",
+                "evidence",
+                "inferred"
+              ],
+              "properties": {
+                "link": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "inferred": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "considerations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "location"
+              ],
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "description": "A link, or a file path and line."
+                }
+              }
+            }
+          },
+          "view": {
+            "type": "string",
+            "description": "The caller's position to take, with its reason."
+          },
+          "suggested_change": {
+            "type": "string"
+          },
+          "comment_draft": {
+            "type": "string",
+            "description": "Ready to post on the passage."
+          }
+        }
+      }
+    },
+    "smaller_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "point"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "point": {
+            "type": "string",
+            "description": "One line."
+          }
+        }
+      }
+    },
+    "missing_sections": {
+      "type": "array",
+      "description": "Against the template the document states or links; empty without one.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "role",
+          "blocking"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "description": "Who can answer it, as a role, never a person."
+          },
+          "blocking": {
+            "type": "boolean"
+          }
         }
       }
     }
-  }
+  },
+  "x-render": "# Review: {{#document}}[{{title}}]({{link}}), version {{version}}{{/document}}\n\n{{#overall_verdict}}**Verdict:** {{verdict}}. {{reason}}{{/overall_verdict}}\n\n## Topics\n\n{{#topics}}### {{title}}\n\n- **Rank:** {{rank}} · **Area:** {{area}}\n{{#passage}}- **Passage:** {{section}}: \"{{quote}}\"{{#link}} ({{link}}){{/link}}\n{{/passage}}{{#already_raised}}- **Already raised:** {{already_raised}}\n{{/already_raised}}{{#impact}}- **Impact on your systems:** {{impact}}\n{{/impact}}\n\n**Causal chain**\n\n{{#causal_chain}}1. {{link}} ({{evidence}}){{#inferred}} *inferred*{{/inferred}}\n{{/causal_chain}}\n\n**Considerations**\n\n{{#considerations}}- {{.}}\n{{/considerations}}\n\n**References**\n\n{{#references}}- {{title}}: {{location}}\n{{/references}}\n**View:** {{view}}\n\n**Suggestion:** {{suggested_change}}\n\n**Comment draft**\n\n```text\n{{comment_draft}}\n```\n\n{{/topics}}{{^topics}}none\n\n{{/topics}}## Smaller points\n\n{{#smaller_points}}- {{section}}: {{point}}\n{{/smaller_points}}{{^smaller_points}}none\n{{/smaller_points}}\n\n## Missing sections\n\n{{#missing_sections}}- {{.}}\n{{/missing_sections}}{{^missing_sections}}none\n{{/missing_sections}}\n\n## Open questions\n\n{{#open_questions}}- {{question}} ({{role}}{{#blocking}}, blocking{{/blocking}})\n{{/open_questions}}{{^open_questions}}none\n{{/open_questions}}"
 }

@@ -19,7 +19,7 @@ Table of contents: Steps, Before returning.
      analysis.
    - Revise: answer every comment and update the spec first, then the RFC
      (communication__rfc.md).
-   - Review: judge the document with criteria__review.md; do not rewrite it.
+   - Review: follow method__review.md, judging with criteria__review.md; do not rewrite it.
    - Map: establish how the given systems relate, each relationship with its evidence and inferred
      ones marked; do not design.
 5. Go through Before returning, fill your mode's schema, and update memory once.

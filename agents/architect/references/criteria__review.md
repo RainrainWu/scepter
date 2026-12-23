@@ -1,6 +1,6 @@
 # Review
 
-Read before a review verdict.
+Read at step 3 of method__review.md, and before ranking and the verdict.
 
 | Area | What to check |
 |---|---|
@@ -12,4 +12,14 @@ Read before a review verdict.
 | Breakdown | Is the work split into shippable slices with acceptance criteria and an order? |
 | Decisions | Are one-way doors flagged for a human call, and are assumptions and open questions listed? |
 
-Rank each concern as blocking (must change before approval), major (should change) or minor.
+| Rank | When |
+|---|---|
+| Blocking | Must change before approval: the design fails a goal, breaks a boundary, or cannot ship or roll back safely |
+| Major | Should change: a real risk or cost the document does not address |
+| Minor | Would improve clarity or fit, with no risk if left |
+
+| Verdict | When |
+|---|---|
+| Rework | Any topic is blocking |
+| Approve with changes | The worst topic is major |
+| Approve | Every topic is minor, or there are none |
