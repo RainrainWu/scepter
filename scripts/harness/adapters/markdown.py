@@ -13,6 +13,7 @@ from harness.entities.files import Block, Document, Section, TextFile
 
 PARSER = MarkdownIt("commonmark").enable("table")
 FENCE = "---"
+VERBATIM_BLOCKS = ("table_open", "fence", "code_block", "html_block")
 
 
 class MarkdownReader:
@@ -73,6 +74,12 @@ def parse(file: TextFile) -> Document:
         tables=tuple(line(token) for token in tokens if token.type == "table_open"),
         ordered_lists=tuple(line(token) for token in tokens if token.type == "ordered_list_open"),
         paragraphs=paragraphs,
+        verbatim=tuple(
+            body_start + number + 1
+            for token in tokens
+            if token.type in VERBATIM_BLOCKS and token.map
+            for number in range(token.map[0], token.map[1])
+        ),
     )
 
 

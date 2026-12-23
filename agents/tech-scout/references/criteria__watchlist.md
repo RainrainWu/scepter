@@ -37,9 +37,9 @@ Source tiers are defined in criteria__evaluating-tools.md.
 - Watching to Worth a trial: the hard constraints pass, and a tier 3 source or better supports the
   claim under conditions close to the given workload.
 - Record rejected alternatives too, with why not now and the trigger that would reopen them.
-- Give every item a re-check-by date. Defaults: one month for Evaluate replacement and Worth a trial,
-  three months for Watch alternatives and Watching, and six months for Keep and Not now; sooner for
-  fast-moving items and near an end-of-support date.
+- Give every item a re-check-by date. Defaults: one month for Evaluate replacement and Worth a
+  trial, three months for Watch alternatives and Watching, and six months for Keep and Not now;
+  sooner for fast-moving items and near an end-of-support date.
 - A status describes fit with the given stack, not general quality.
 
 How the three vocabularies match (verdict from method__assessment.md, next step in the watch

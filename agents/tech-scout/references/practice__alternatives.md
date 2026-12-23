@@ -17,7 +17,8 @@ Table of contents: Proposing alternatives, Reading momentum, Pitfalls.
 - Momentum is trajectory, not quality. Weigh release cadence, maintainer activity, production
   reports beyond the authors, and migration stories in either direction.
 - Popularity never shows that an alternative works for this stack.
-- Chasing novelty: never rate a new item above a proven incumbent without a problem it solves better.
+- Chasing novelty: never rate a new item above a proven incumbent without a problem it solves
+  better.
 
 ## Pitfalls
 

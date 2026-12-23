@@ -30,8 +30,8 @@ concrete fact.
   large for one cycle. The same item carried over again and again points to one of these; say which.
 - Scope change: items added, removed or re-estimated after the cycle started. High churn makes
   completion rates meaningless.
-- Velocity misleads when used alone: estimates differ between teams and drift over time, and counting
-  closed items rewards splitting work. Compare a team only with its own history.
+- Velocity misleads when used alone: estimates differ between teams and drift over time, and
+  counting closed items rewards splitting work. Compare a team only with its own history.
 - Never rank people or teams by raw counts, because counts reward gaming and misdescribe people's
   work.
 - Give completion with its denominator: committed, added, completed and carried over.
