@@ -85,7 +85,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "status mode \u00b7 high",
+      "sublabel": "status mode \u00b7 high \u00b7 Sonnet",
       "tag": "cycle numbers \u00b7 carryover causes"
     },
     {
@@ -103,7 +103,7 @@
       "col": 3,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "trace mode \u00b7 high",
+      "sublabel": "trace mode \u00b7 high \u00b7 Sonnet",
       "tag": "causes as chains of events"
     },
     {

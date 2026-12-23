@@ -7,7 +7,7 @@ mcpServers:
   - github
   - sentry
   - notion
-model: claude-opus-5-5
+model: claude-sonnet-5-6
 effort: high
 memory: user
 ---

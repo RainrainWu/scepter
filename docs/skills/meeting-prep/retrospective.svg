@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1224 786" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" style="--flow-cycle: 16.056s; width: 1224px; height: 786px; min-width: 0px;" width="1224" height="786" xmlns="http://www.w3.org/2000/svg" data-theme="dark"><style>
+<svg viewBox="0 0 1224 786" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" style="--flow-cycle: 16.017s; width: 1224px; height: 786px; min-width: 0px;" width="1224" height="786" xmlns="http://www.w3.org/2000/svg" data-theme="dark"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -561,234 +561,234 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-ripple { 
   0% { r: 2px; opacity: var(--flow-peak, 0.6); }
-  8.493%, 100% { r: 20px; opacity: 0; }
+  8.513%, 100% { r: 20px; opacity: 0; }
 }
 @keyframes archify-relay-comet-0 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  16.967% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.779%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  17.008% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.824%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-0 { 
-  0%, 5.09% { opacity: 0; }
-  16.967% { opacity: var(--flow-peak, 0.3); }
-  27.158%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 5.102% { opacity: 0; }
+  17.008% { opacity: var(--flow-peak, 0.3); }
+  27.224%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-1 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  9.523% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  11.335%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  9.546% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  11.363%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-1 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  9.523% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  19.715%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  9.546% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  19.762%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-2 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  0.951% { opacity: var(--flow-peak, 0.9); }
-  4.756% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  6.568%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  0.954% { opacity: var(--flow-peak, 0.9); }
+  4.768% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.584%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-2 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  4.756% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  14.947%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.768% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  14.984%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-3 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  16.986% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.797%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  17.027% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.843%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-3 { 
-  0%, 5.096% { opacity: 0; }
-  16.986% { opacity: var(--flow-peak, 0.3); }
-  27.177%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 5.108% { opacity: 0; }
+  17.027% { opacity: var(--flow-peak, 0.3); }
+  27.243%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-4 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  7.765% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  9.577%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  7.784% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  9.6%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-4 { 
-  0%, 2.329% { opacity: 0; }
-  7.765% { opacity: var(--flow-peak, 0.3); }
-  17.956%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 2.335% { opacity: 0; }
+  7.784% { opacity: var(--flow-peak, 0.3); }
+  18%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-5 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  16.377% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.189%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  16.417% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.233%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-5 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  16.377% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  26.569%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  16.417% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  26.633%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-6 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  0.951% { opacity: var(--flow-peak, 0.9); }
-  4.756% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  6.568%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  0.954% { opacity: var(--flow-peak, 0.9); }
+  4.768% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.584%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-6 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  4.756% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  14.947%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.768% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  14.984%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-7 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  0.951% { opacity: var(--flow-peak, 0.9); }
-  4.756% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  6.568%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  0.954% { opacity: var(--flow-peak, 0.9); }
+  4.768% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.584%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-7 { 
-  0%, 1.427% { opacity: 0; }
-  4.756% { opacity: var(--flow-peak, 0.3); }
-  14.947%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 1.43% { opacity: 0; }
+  4.768% { opacity: var(--flow-peak, 0.3); }
+  14.984%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-8 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  7.178% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  8.989%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  7.195% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  9.011%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-8 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  7.178% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  17.369%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  7.195% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  17.411%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-9 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  8.31% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  10.122%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  8.087% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  9.903%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-9 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  8.31% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  18.501%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  8.087% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  18.303%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-10 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  7.765% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  9.577%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  7.784% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  9.6%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-10 { 
-  0%, 2.329% { opacity: 0; }
-  7.765% { opacity: var(--flow-peak, 0.3); }
-  17.956%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 2.335% { opacity: 0; }
+  7.784% { opacity: var(--flow-peak, 0.3); }
+  18%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-11 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  0.951% { opacity: var(--flow-peak, 0.9); }
-  4.756% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  6.568%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  0.954% { opacity: var(--flow-peak, 0.9); }
+  4.768% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  6.584%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-11 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  4.756% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  14.947%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  4.768% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  14.984%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-12 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.359% { opacity: var(--flow-peak, 0.9); }
-  16.261% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.073%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.362% { opacity: var(--flow-peak, 0.9); }
+  16.301% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.117%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-12 { 
-  0%, 4.878% { opacity: 0; }
-  16.261% { opacity: var(--flow-peak, 0.3); }
-  26.453%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  0%, 4.89% { opacity: 0; }
+  16.301% { opacity: var(--flow-peak, 0.3); }
+  26.517%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-node-0 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   0% { filter: var(--ambient-node-base-filter, none); }
-  1.359%, 4.756% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  13.588% { filter: var(--ambient-node-base-filter, none); }
+  1.362%, 4.768% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  13.622% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-1 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   0% { filter: var(--ambient-node-base-filter, none); }
-  1.359%, 4.756% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  13.588% { filter: var(--ambient-node-base-filter, none); }
+  1.362%, 4.768% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  13.622% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-2 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  16.967% { filter: var(--ambient-node-base-filter, none); }
-  18.326%, 21.723% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  30.555% { filter: var(--ambient-node-base-filter, none); }
+  17.008% { filter: var(--ambient-node-base-filter, none); }
+  18.37%, 21.776% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  30.63% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-3 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  9.523% { filter: var(--ambient-node-base-filter, none); }
-  10.882%, 14.279% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  23.112% { filter: var(--ambient-node-base-filter, none); }
+  9.546% { filter: var(--ambient-node-base-filter, none); }
+  10.909%, 14.314% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  23.168% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-4 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  18.42% { filter: var(--ambient-node-base-filter, none); }
-  19.779%, 23.176% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  32.009% { filter: var(--ambient-node-base-filter, none); }
+  18.465% { filter: var(--ambient-node-base-filter, none); }
+  19.827%, 23.233% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  32.087% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-5 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  27.033% { filter: var(--ambient-node-base-filter, none); }
-  28.392%, 31.789% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  40.621% { filter: var(--ambient-node-base-filter, none); }
+  27.099% { filter: var(--ambient-node-base-filter, none); }
+  28.461%, 31.866% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  40.72% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-6 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  32.921% { filter: var(--ambient-node-base-filter, none); }
-  34.28%, 37.677% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  46.51% { filter: var(--ambient-node-base-filter, none); }
+  33.001% { filter: var(--ambient-node-base-filter, none); }
+  34.363%, 37.769% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  46.623% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-7 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  35.343% { filter: var(--ambient-node-base-filter, none); }
-  36.702%, 40.099% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  48.931% { filter: var(--ambient-node-base-filter, none); }
+  35.429% { filter: var(--ambient-node-base-filter, none); }
+  36.791%, 40.196% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  49.05% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-8 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  41.231% { filter: var(--ambient-node-base-filter, none); }
-  42.59%, 45.987% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  54.82% { filter: var(--ambient-node-base-filter, none); }
+  41.331% { filter: var(--ambient-node-base-filter, none); }
+  42.694%, 46.099% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  54.953% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-9 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  50.673% { filter: var(--ambient-node-base-filter, none); }
-  52.032%, 55.429% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  64.262% { filter: var(--ambient-node-base-filter, none); }
+  50.553% { filter: var(--ambient-node-base-filter, none); }
+  51.916%, 55.321% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  64.175% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-10 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  56.562% { filter: var(--ambient-node-base-filter, none); }
-  57.921%, 61.318% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  70.15% { filter: var(--ambient-node-base-filter, none); }
+  56.456% { filter: var(--ambient-node-base-filter, none); }
+  57.818%, 61.224% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  70.078% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-11 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  65.459% { filter: var(--ambient-node-base-filter, none); }
-  66.818%, 70.215% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  79.047% { filter: var(--ambient-node-base-filter, none); }
+  65.375% { filter: var(--ambient-node-base-filter, none); }
+  66.737%, 70.142% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  78.996% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-12 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  62.45% { filter: var(--ambient-node-base-filter, none); }
-  63.809%, 67.206% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  76.039% { filter: var(--ambient-node-base-filter, none); }
+  62.359% { filter: var(--ambient-node-base-filter, none); }
+  63.721%, 67.126% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  75.98% { filter: var(--ambient-node-base-filter, none); }
 }
 @keyframes archify-relay-node-13 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  73.955% { filter: var(--ambient-node-base-filter, none); }
-  75.314%, 78.711% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  87.544% { filter: var(--ambient-node-base-filter, none); }
+  73.892% { filter: var(--ambient-node-base-filter, none); }
+  75.254%, 78.66% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  87.514% { filter: var(--ambient-node-base-filter, none); }
 }
 svg[data-node-ui] [data-node-id] &gt; rect:not(.c-mask) { stroke-width: 1.25px; }
 :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
@@ -1278,7 +1278,7 @@ opened. The complete license is preserved in
         <path data-edge-from="sort" data-edge-to="write" data-edge-key="6" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="1012,246;1044,246" d="M 1012 246 L 1044 246" class="a-default" data-animate="edge" style="--step: 5;" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         <path data-edge-from="status" data-edge-to="g_gap" data-edge-key="7" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="554,406;554,472" d="M 554 406 L 554 472" class="a-security" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="status" data-edge-to="pick" data-edge-label="items + causes" data-edge-key="8" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="578,338;578,246;668,246" d="M 578 338 L 578 258 Q 578 246 590 246 L 668 246" class="a-default" data-animate="edge" style="--step: 2;" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="trace" data-edge-to="sort" data-edge-label="chains of events" data-edge-key="9" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="814,372;932,372;932,280" d="M 814 372 L 920 372 Q 932 372 932 360 L 932 280" class="a-default" data-animate="edge" style="--step: 4;" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="trace" data-edge-to="sort" data-edge-label="chains of events" data-edge-key="9" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="820,372;932,372;932,280" d="M 820 372 L 920 372 Q 932 372 932 360 L 932 280" class="a-default" data-animate="edge" style="--step: 4;" stroke-width="1.4" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
         <path data-edge-from="write" data-edge-to="g_art" data-edge-key="10" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="1118,280;1118,472" d="M 1118 280 L 1118 472" class="a-security" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
         <path data-edge-from="write" data-edge-to="out" data-edge-key="11" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="1118,212;1118,154" d="M 1118 212 L 1118 154" class="a-emphasis" data-animate="edge" style="--step: 6;" stroke-width="1.8" marker-start="url(#edge-port-emphasis)" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="write" data-edge-to="save" data-edge-key="12" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="1044,264;1028,264;1028,624;1060,624" d="M 1044 264 L 1035.68 264 Q 1028 264 1028 271.68 L 1028 616 Q 1028 624 1036 624 L 1060 624" class="a-dashed" data-animate="edge" style="--step: 12;" stroke-width="1.4" marker-start="url(#edge-port-dashed)" marker-end="url(#arrowhead-dashed)"/>
@@ -1358,8 +1358,8 @@ opened. The complete license is preserved in
           <text x="1050" y="264" class="t-backend" font-size="7" text-anchor="start" data-card-width="136">communication__brief.md</text>
         </g>
 
-        <g id="node-status" data-node-id="status" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, status mode · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="status mode · high" data-node-tag="cycle numbers · carryover causes" data-node-context="Sub-agents" data-node-card="">
-          <title>secretary · status mode · high · Sub-agents · cycle numbers · carryover causes</title>
+        <g id="node-status" data-node-id="status" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, status mode · high · Sonnet, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="status mode · high · Sonnet" data-node-tag="cycle numbers · carryover causes" data-node-context="Sub-agents" data-node-card="">
+          <title>secretary · status mode · high · Sonnet · Sub-agents · cycle numbers · carryover causes</title>
           <rect x="472" y="338" width="164" height="68" rx="8" class="c-mask"/>
           <rect x="472" y="338" width="164" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(481 350) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -1369,23 +1369,23 @@ opened. The complete license is preserved in
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g></g>
           <text data-node-label="" x="501" y="360" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="129">secretary</text>
-          <text x="478" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="152">status mode · high</text>
+          <text x="478" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="152">status mode · high · Sonnet</text>
           <text x="478" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="152">cycle numbers · carryover causes</text>
         </g>
 
-        <g id="node-trace" data-node-id="trace" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, trace mode · high, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="trace mode · high" data-node-tag="causes as chains of events" data-node-context="Sub-agents" data-node-card="">
-          <title>secretary · trace mode · high · Sub-agents · causes as chains of events</title>
-          <rect x="674" y="338" width="140" height="68" rx="8" class="c-mask"/>
-          <rect x="674" y="338" width="140" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
-          <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(683 350) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
+        <g id="node-trace" data-node-id="trace" data-node-label="secretary" tabindex="0" role="button" aria-label="Focus secretary, trace mode · high · Sonnet, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="trace mode · high · Sonnet" data-node-tag="causes as chains of events" data-node-context="Sub-agents" data-node-card="">
+          <title>secretary · trace mode · high · Sonnet · Sub-agents · causes as chains of events</title>
+          <rect x="668" y="338" width="152" height="68" rx="8" class="c-mask"/>
+          <rect x="668" y="338" width="152" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
+          <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(677 350) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g></g>
-          <text data-node-label="" x="703" y="360" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="105">secretary</text>
-          <text x="680" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="128">trace mode · high</text>
-          <text x="680" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="128">causes as chains of events</text>
+          <text data-node-label="" x="697" y="360" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="117">secretary</text>
+          <text x="674" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="140">trace mode · high · Sonnet</text>
+          <text x="674" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="140">causes as chains of events</text>
         </g>
 
         <g id="node-g_event" data-node-id="g_event" data-node-label="Event unreadable" tabindex="0" role="button" aria-label="Focus Event unreadable, list the candidates, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="list the candidates" data-node-context="User gates" data-node-card="">
@@ -1480,8 +1480,8 @@ opened. The complete license is preserved in
           <text x="623" y="236" class="t-muted" font-size="8" text-anchor="middle">items + causes</text>
         </g>
         <g data-edge-from="trace" data-edge-to="sort" data-edge-label="chains of events" data-edge-key="9">
-          <rect x="829.6" y="352" width="86.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
-          <text x="873" y="362" class="t-muted" font-size="8" text-anchor="middle">chains of events</text>
+          <rect x="832.6" y="352" width="86.8" height="14" rx="7" class="c-mask c-pill c-pill-default"/>
+          <text x="876" y="362" class="t-muted" font-size="8" text-anchor="middle">chains of events</text>
         </g>
 
 

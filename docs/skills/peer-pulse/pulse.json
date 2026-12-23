@@ -82,7 +82,7 @@
       "col": 1,
       "type": "messagebus",
       "label": "secretary",
-      "sublabel": "work mode \u00b7 high",
+      "sublabel": "work mode \u00b7 high \u00b7 Sonnet",
       "tag": "identity \u00b7 counts \u00b7 measures"
     },
     {
@@ -91,7 +91,7 @@
       "col": 2,
       "type": "messagebus",
       "label": "architect",
-      "sublabel": "map mode \u00b7 medium",
+      "sublabel": "map mode \u00b7 medium \u00b7 Sonnet",
       "tag": "practice__relationship-mapping.md"
     },
     {

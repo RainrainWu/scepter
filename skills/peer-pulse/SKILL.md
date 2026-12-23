@@ -51,8 +51,8 @@ User gates: stop and return to the caller when
    channels, with the person, the window as start and end dates, the focus, the note's accounts
    and open questions, the caller's identity for shared work, and references/criteria__activity.md
    and references/criteria__collaboration-risks.md for what to collect.
-3. With the caller's systems, send architect one task at medium effort in map mode with theirs and
-   secretary's, asking for the mapping in references/practice__relationship-mapping.md.
+3. With the caller's systems, send architect one task at medium effort on Sonnet in map mode with
+   theirs and secretary's, asking for the mapping in references/practice__relationship-mapping.md.
 4. Rate each risk with references/criteria__collaboration-risks.md, apply
    references/communication__fair-description.md to all returned, then write and publish the page.
 5. Save the note and apply its expiry rule, then invite follow-up questions.

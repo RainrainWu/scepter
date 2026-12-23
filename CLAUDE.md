@@ -91,14 +91,18 @@ scepter/
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/assets/<mode>.schema.json`.
   Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a
   literal home folder: scripts/install.py renders it as this machine's expanded absolute path.
-- Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. Every skill sets
-  `effort` in its frontmatter for its own steps, and every step that delegates to a sub-agent names
-  its effort ("one task at max effort"), or the reference that sets it, which overrides the agent's
-  default. Choose by the cost of a wrong answer: max for incident judgments, xhigh for architecture
-  judgments and replacing a core tool; for code written or reviewed, the effort the codebase atlas
-  band of the riskiest module touched sets, through the skill's reference, never below medium; high
-  for gathering, rating, sizing an upgrade, evaluating a new item and routine reports; medium for
-  lookups. Continuing an instance keeps the effort it started with.
+- Every agent sets `model: claude-opus-5-5` and `effort: high` as its default, except secretary,
+  which only gathers and reports in every mode and sets `model: claude-sonnet-5-6`. A step that
+  sends another agent work that only gathers, lists or looks up, for a reader who checks the sourced
+  result before acting, names Sonnet ("one task at high effort on Sonnet"); steps that assess, size,
+  design, review, triage or write code keep the agent's model. Every skill sets `effort` in its
+  frontmatter for its own steps, and every step that delegates to a sub-agent names its effort ("one
+  task at max effort"), or the reference that sets it, which overrides the agent's default. Choose
+  by the cost of a wrong answer: max for incident judgments, xhigh for architecture judgments and
+  replacing a core tool; for code written or reviewed, the effort the codebase atlas band of the
+  riskiest module touched sets, through the skill's reference, never below medium; high for
+  gathering, rating, sizing an upgrade, evaluating a new item and routine reports; medium for
+  lookups. Continuing an instance keeps the effort and model it started with.
 - SKILL.md holds, in this order: `## Goal` (at most 3 lines: the outcome, for whom, and which
   error is worse), `## Invariants` ("Never …, because …"), `## Contract` (paragraphs `Inputs`, an
   optional `Scope` for what is in or out, `Output` and `User gates`, covering every mode),
