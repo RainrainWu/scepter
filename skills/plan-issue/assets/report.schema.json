@@ -20,12 +20,11 @@
           {
             "title": "new",
             "type": "object",
-            "required": ["title", "link", "size", "risk"],
+            "required": ["title", "link", "size"],
             "properties": {
               "title": { "title": "Title", "type": "string" },
               "link": { "title": "Link", "type": "string", "description": "The ticket link, or \"draft\"." },
-              "size": { "title": "Size", "enum": ["small", "medium", "large"] },
-              "risk": { "title": "Risk", "enum": ["high", "medium", "low"] }
+              "size": { "title": "Size", "enum": ["small", "medium", "large"] }
             }
           },
           {
