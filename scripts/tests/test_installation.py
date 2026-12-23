@@ -36,6 +36,7 @@ class TestPlan:
         assert fresh.allowed
         assert [(link.link, link.target) for link in fresh.links] == [
             ("CLAUDE.md", "/repository/profile/CLAUDE.md"),
+            ("output-specs.md", "/repository/profile/output-specs.md"),
             ("skills", "/repository/skills"),
         ]
         agent = fresh.agents[0]

@@ -28,6 +28,7 @@ def minimal_repository(root: Path) -> Path:
     write(root / "README.md", "")
     write(root / "CLAUDE.md", "## Roster\n- Bots (created):\n- Skills (created):\n- Sub-agents (created):\n")
     write(root / "profile" / "CLAUDE.md", "")
+    write(root / "profile" / "output-specs.md", "")
     return root
 
 

@@ -26,12 +26,13 @@ from harness.use_cases.ports import RepositorySource, WorkHomeTarget
 def link_targets(repository_root: str) -> tuple[Link, ...]:
     return (
         Link(link="CLAUDE.md", target=f"{repository_root}/profile/CLAUDE.md"),
+        Link(link="output-specs.md", target=f"{repository_root}/profile/output-specs.md"),
         Link(link="skills", target=f"{repository_root}/skills"),
     )
 
 
 def inspected_paths(snapshot: RepositorySnapshot) -> tuple[str, ...]:
-    paths = ["CLAUDE.md", "skills", AGENTS]
+    paths = ["CLAUDE.md", "output-specs.md", "skills", AGENTS]
     for name in snapshot.agent_names:
         paths += [f"{AGENTS}/{name}", f"{AGENTS}/{name}.md"]
     return tuple(paths)
@@ -42,7 +43,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     warnings: list[str] = []
 
     links = link_targets(repository_root)
-    for relative in ("CLAUDE.md", "skills", AGENTS):
+    for relative in (*(link.link for link in links), AGENTS):
         existing = state.entry(relative)
         if isinstance(existing, Symlink) and not _inside(existing.target, repository_root):
             problems.append(

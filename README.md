@@ -13,9 +13,9 @@ project state, people) never lives here; it stays in the work profile's memory.
 
 <img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, build their SOUL.md from one local clone of this repo that Umbrella syncs daily, and send /skill-name messages to their engineering, business and research skills, and each to the shared retro skill. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; Umbrella runs scripts/install.py on each sync, which creates the ~/.claude-work symlinks and renders the agents. A CI check runs scripts/check.py on every pull request to this repo, which the owner reviews." width="100%">
 
-- **Install:** `uv run scripts/install.py` symlinks `profile/CLAUDE.md` and `skills` into
-  `~/.claude-work` and renders each agent definition there with this machine's home folder, linking
-  its references and assets back to the repo.
+- **Install:** `uv run scripts/install.py` symlinks `profile/CLAUDE.md`, `profile/output-specs.md`
+  and `skills` into `~/.claude-work` and renders each agent definition there with this machine's
+  home folder, linking its references and assets back to the repo.
   - Re-run it after pulling a change to an agent definition.
   - It replaces only the agents it installed, so other agents in `~/.claude-work/agents` stay.
   - When it would overwrite anything else, it installs nothing.
