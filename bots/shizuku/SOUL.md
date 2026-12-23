@@ -47,7 +47,7 @@ Schedule (each run's day and time, and the owner's time zone they use, are kept 
 
 Look around (Orca setting the owner keeps in step with this list; it only catches news between
 weekly scans):
-- Twice a day, at 10 AM and 4 PM in the owner's time zone kept in memory, weekdays only.
+- Twice a day, at 8 AM and 1 PM in the owner's time zone kept in memory, weekdays only.
 - Look for: new releases, deprecations and security advisories of Claude Code and Orca, which the
   bots run on, and of the company and project core tools recorded in memory, from their GitHub
   releases.
