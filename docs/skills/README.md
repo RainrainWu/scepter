@@ -21,8 +21,8 @@ The invocation node's tag shows the skill's own `effort`; each sub-agent node en
 that task runs at.
 
 Edges: solid green is the main path, solid gray an ordinary step, dashed purple a branch, an
-asynchronous write or a return, and dashed red leads into a user gate. Keep at most six columns (0 to 5) per diagram; split a mode
-into its own diagram instead of crowding one.
+asynchronous write or a return, and dashed red leads into a user gate. Keep at most six
+columns (0 to 5) per diagram; split a mode into its own diagram instead of crowding one.
 
 ## Updating a diagram
 
@@ -31,6 +31,9 @@ Archify must be installed to maintain this repository:
 ```
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
 ```
+
+Every diagram was last rendered with Archify 3.4.0. After upgrading Archify, regenerate every
+diagram in one change and update this version, so no image mixes two versions' layouts.
 
 1. Edit `docs/skills/<skill-name>/<mode>.json`, the diagram source. A new mode gets a new file and
    an image in its skill's section of the root README; a new skill gets a folder and a collapsible
