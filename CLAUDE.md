@@ -24,7 +24,8 @@ scepter/
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
 │   ├── install.py                 # Entry point: links profile and skills into ~/.claude-work,
-│   │                              # renders agents; run with uv from the repository root
+│   │                              # renders agents; --link-into <folder> also links each skill and
+│   │                              # agent there; run with uv from the repository root
 │   ├── harness/                   # Clean Architecture's rings: entities (rules/ holds pure
 │   │                              # functions), use_cases, adapters, entrypoints; imports point
 │   │                              # inward and are absolute (harness.<layer>.<module>); every

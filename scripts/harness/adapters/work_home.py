@@ -1,5 +1,6 @@
-"""Reads and writes the work configuration folder for an install."""
+"""Reads and writes the folders an install touches: the work configuration folder, and one that links into it."""
 
+import json
 import os
 import shutil
 import tempfile
@@ -11,6 +12,8 @@ from harness.entities.installation import (
     Entry,
     Folder,
     InstallPlan,
+    LinkFolderState,
+    LinkPlan,
     Missing,
     RegularFile,
     Symlink,
@@ -21,6 +24,8 @@ from harness.entities.installation import (
 MARKER = ".managed-by-install"
 # The shell installer's marker: an install it made is still recognized, and the next install replaces it.
 LEGACY_MARKER = ".managed-by-install-sh"
+# A folder an install linked into holds this file: a JSON object of each link and the target it wrote.
+LINK_RECORD = ".linked-by-scepter-install.json"
 
 
 class FilesystemWorkHome:
@@ -81,9 +86,51 @@ class FilesystemWorkHome:
         return None
 
 
+class FilesystemLinkFolder:
+    """Implements LinkFolderTarget on a folder on disk."""
+
+    def __init__(self, root: Path) -> None:
+        self._root = root
+
+    def inspect(self, paths: Sequence[str]) -> LinkFolderState:
+        recorded = self._recorded()
+        return LinkFolderState(
+            root=str(self._root),
+            entries={path: _entry(self._root / path) for path in (*paths, *recorded)},
+            recorded=recorded,
+        )
+
+    def apply(self, plan: LinkPlan) -> None:
+        self._root.mkdir(parents=True, exist_ok=True)
+        for path in plan.remove:
+            (self._root / path).unlink()
+        for link in plan.links:
+            path = self._root / link.link
+            path.parent.mkdir(exist_ok=True)
+            _replace_symlink(path, link.target)
+        record = self._root / LINK_RECORD
+        temporary = record.with_name(f"{record.name}.installing")
+        temporary.write_text(json.dumps({link.link: link.target for link in plan.links}, indent=2) + "\n", "utf-8")
+        os.replace(temporary, record)
+
+    def _recorded(self) -> dict[str, str]:
+        """The last install's record; one that is missing or unreadable claims no link, so none is removed."""
+        record = self._root / LINK_RECORD
+        if not isinstance(_entry(record), RegularFile):
+            return {}
+        try:
+            links = json.loads(record.read_text(encoding="utf-8"))
+        except ValueError:
+            return {}
+        if not isinstance(links, dict):
+            return {}
+        return {path: target for path, target in links.items() if isinstance(target, str)}
+
+
 def _entry(path: Path) -> Entry:
     if path.is_symlink():
-        return Symlink(target=os.path.realpath(path))
+        written = os.path.normpath(os.path.join(path.parent, os.readlink(path)))
+        return Symlink(target=os.path.realpath(path), written=written)
     if path.is_dir():
         return Folder()
     if path.exists():

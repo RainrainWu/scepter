@@ -5,13 +5,23 @@ references by absolute path, which depends on this machine's home folder, so the
 that path as a placeholder. Each rendered agent links its references and assets back to the
 repository. Real files and folders are never overwritten, and in the agents folder only the agents an
 earlier install put there are replaced. Every refusal is decided before anything is written.
+
+An install can also link each skill and agent into another configuration folder, such as the
+~/.claude a cloud session reads. That folder is the user's: only links an earlier install recorded
+there, and that still hold what it wrote, are replaced or removed.
 """
+
+import re
 
 from harness.entities.installation import (
     AGENTS,
+    SKILLS,
+    Entry,
     Folder,
     InstallPlan,
     Link,
+    LinkFolderState,
+    LinkPlan,
     Missing,
     RegularFile,
     RenderedAgent,
@@ -20,7 +30,7 @@ from harness.entities.installation import (
 )
 from harness.entities.model import RepositorySnapshot
 from harness.entities.policy import HOME_PLACEHOLDER
-from harness.use_cases.ports import RepositorySource, WorkHomeTarget
+from harness.use_cases.ports import LinkFolderTarget, RepositorySource, WorkHomeTarget
 
 
 def link_targets(repository_root: str) -> tuple[Link, ...]:
@@ -98,6 +108,70 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     )
 
 
+def folder_links(snapshot: RepositorySnapshot, work_home: str) -> tuple[Link, ...]:
+    """The link for each skill and agent. They go through the work home, where the agents are rendered."""
+    skills = [skill.name for skill in snapshot.skills if skill.skill_md is not None]
+    agents = [agent.name for agent in snapshot.agents if agent.definition is not None]
+    return (
+        *(Link(link=f"{SKILLS}/{name}", target=f"{work_home}/{SKILLS}/{name}") for name in skills),
+        *(Link(link=f"{AGENTS}/{name}.md", target=f"{work_home}/{AGENTS}/{name}/{name}.md") for name in agents),
+    )
+
+
+def inspected_link_paths(snapshot: RepositorySnapshot, work_home: str) -> tuple[str, ...]:
+    return (".", SKILLS, AGENTS, *(link.link for link in folder_links(snapshot, work_home)))
+
+
+def plan_linking(snapshot: RepositorySnapshot, state: LinkFolderState, work_home: str) -> LinkPlan:
+    if state.root == work_home:
+        return LinkPlan(root=state.root, problems=(f"{state.root} is the work configuration folder itself",))
+    if isinstance(state.entry("."), RegularFile):
+        return LinkPlan(root=state.root, problems=(f"{state.root} is a file, not a folder",))
+
+    warnings: list[str] = []
+    # A linked skills or agents folder leads somewhere else, perhaps into the repository, so nothing is written there.
+    closed = tuple(group for group in (SKILLS, AGENTS) if not isinstance(state.entry(group), (Folder, Missing)))
+    for group in closed:
+        warnings.append(
+            f"{state.root}/{group} is not a real folder, so it was left as it is and nothing linked into it"
+        )
+
+    wanted = [link for link in folder_links(snapshot, work_home) if _group(link.link) not in closed]
+    links: list[Link] = []
+    for link in wanted:
+        existing = state.entry(link.link)
+        if isinstance(existing, Missing) or _is_own_link(state, link.link, existing, link.target):
+            links.append(link)
+        elif isinstance(existing, Symlink):
+            warnings.append(f"{state.root}/{link.link} links to {existing.written}, so it was left as it is")
+        else:
+            warnings.append(f"{state.root}/{link.link} is not a link, so it was left as it is")
+
+    current = {link.link for link in wanted}
+    stale = tuple(
+        path
+        for path in state.recorded
+        if path not in current
+        and FOLDER_LINK.fullmatch(path)
+        and _group(path) not in closed
+        and _is_own_link(state, path, state.entry(path))
+    )
+    return LinkPlan(root=state.root, links=tuple(links), remove=stale, warnings=tuple(warnings))
+
+
+# The only paths an install links in another folder; a record that names any other is ignored.
+FOLDER_LINK = re.compile(rf"{SKILLS}/[^/.][^/]*|{AGENTS}/[^/.][^/]*\.md")
+
+
+def _group(path: str) -> str:
+    return path.split("/", 1)[0]
+
+
+def _is_own_link(state: LinkFolderState, path: str, existing: Entry, target: str | None = None) -> bool:
+    """Whether the link holds exactly what the last install recorded writing, or already what this one would write."""
+    return isinstance(existing, Symlink) and existing.written in (state.recorded.get(path), target)
+
+
 def _inside(path: str, folder: str) -> bool:
     return path == folder or path.startswith(folder.rstrip("/") + "/")
 
@@ -107,16 +181,28 @@ def _is_plain_folder_name(name: str) -> bool:
 
 
 class InstallService:
-    def __init__(self, repository: RepositorySource, work_home: WorkHomeTarget, repository_root: str) -> None:
+    def __init__(
+        self,
+        repository: RepositorySource,
+        work_home: WorkHomeTarget,
+        repository_root: str,
+        link_folder: LinkFolderTarget | None = None,
+    ) -> None:
         self._repository = repository
         self._work_home = work_home
         self._repository_root = repository_root
+        self._link_folder = link_folder
 
     def run(self) -> InstallPlan:
         snapshot = self._repository.snapshot()
         targets = [link.target for link in link_targets(self._repository_root)]
         state = self._work_home.inspect(inspected_paths(snapshot), targets)
         plan = plan_installation(snapshot, state, self._repository_root)
+        if self._link_folder is not None:
+            link_state = self._link_folder.inspect(inspected_link_paths(snapshot, state.root))
+            plan = plan.replace(linking=plan_linking(snapshot, link_state, state.root))
         if plan.allowed:
             self._work_home.apply(plan)
+            if self._link_folder is not None and plan.linking is not None:
+                self._link_folder.apply(plan.linking)
         return plan

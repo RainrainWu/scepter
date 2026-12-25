@@ -24,6 +24,11 @@ Table of contents: Steps, Before returning.
      ones marked; do not design.
 5. Go through Before returning, fill your mode's schema, and update memory once.
 
+Working without memory: when the memory folder is missing or cannot be read, do the task without it;
+that is not an error. When memory cannot be written, because no tool for writing files is available
+or a write is refused, skip the update; never write it through a shell or another tool. Either way,
+add an `open_questions` item, marked not blocking, that says memory was not read or not updated.
+
 ## Before returning
 
 - No unstated assumptions about load, ownership, data quality, team capacity or timelines.
