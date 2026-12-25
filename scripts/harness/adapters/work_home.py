@@ -1,5 +1,6 @@
-"""Reads and writes the work configuration folder for an install."""
+"""Reads and writes the folders an install touches."""
 
+import json
 import os
 import shutil
 import tempfile
@@ -11,6 +12,8 @@ from harness.entities.installation import (
     Entry,
     Folder,
     InstallPlan,
+    LinkFolderState,
+    LinkPlan,
     Missing,
     RegularFile,
     Symlink,
@@ -21,6 +24,8 @@ from harness.entities.installation import (
 MARKER = ".managed-by-install"
 # The shell installer's marker: an install it made is still recognized, and the next install replaces it.
 LEGACY_MARKER = ".managed-by-install-sh"
+# A folder an install linked into holds this file: a JSON object of each link and the target it wrote.
+LINK_RECORD = ".linked-by-scepter-install.json"
 
 
 class FilesystemWorkHome:
@@ -30,10 +35,10 @@ class FilesystemWorkHome:
         self._root = root
 
     def inspect(self, paths: Sequence[str], targets: Sequence[str]) -> WorkHomeState:
-        marker = self._marker()
+        marker = find_marker(self._root)
         return WorkHomeState(
             root=str(self._root),
-            entries={path: _entry(self._root / path) for path in paths},
+            entries={path: read_entry(self._root / path) for path in paths},
             agents_managed=marker is not None,
             managed_agents=()
             if marker is None
@@ -44,7 +49,7 @@ class FilesystemWorkHome:
     def apply(self, plan: InstallPlan) -> None:
         self._root.mkdir(parents=True, exist_ok=True)
         for link in plan.links:
-            _replace_symlink(self._root / link.link, link.target)
+            replace_symlink(self._root / link.link, link.target)
         # Everything is rendered before the installed agents are touched, so a failed render leaves them as they were.
         staging = Path(tempfile.mkdtemp(prefix=".agents-staging.", dir=self._root))
         try:
@@ -59,7 +64,7 @@ class FilesystemWorkHome:
                 agents.unlink()
             agents.mkdir(exist_ok=True)
             for name in plan.remove_agents:
-                _remove(agents / name)
+                remove_agent(agents / name)
             marker = agents / MARKER
             marker.write_text("", encoding="utf-8")
             (agents / LEGACY_MARKER).unlink(missing_ok=True)
@@ -70,20 +75,64 @@ class FilesystemWorkHome:
         finally:
             shutil.rmtree(staging, ignore_errors=True)
 
-    def _marker(self) -> Path | None:
-        """An earlier install's marker, when the agents folder is a real folder that holds one as a real file."""
-        if not isinstance(_entry(self._root / AGENTS), Folder):
-            return None
-        for name in (MARKER, LEGACY_MARKER):
-            marker = self._root / AGENTS / name
-            if isinstance(_entry(marker), RegularFile):
-                return marker
+
+class FilesystemLinkFolder:
+    """Implements LinkFolderTarget on a folder on disk."""
+
+    def __init__(self, root: Path) -> None:
+        self._root = root
+
+    def inspect(self, paths: Sequence[str]) -> LinkFolderState:
+        recorded = read_record(self._root)
+        return LinkFolderState(
+            root=str(self._root),
+            entries={path: read_entry(self._root / path) for path in (*paths, *recorded)},
+            recorded=recorded,
+        )
+
+    def apply(self, plan: LinkPlan) -> None:
+        self._root.mkdir(parents=True, exist_ok=True)
+        for path in plan.remove:
+            (self._root / path).unlink()
+        for link in plan.links:
+            path = self._root / link.link
+            path.parent.mkdir(exist_ok=True)
+            replace_symlink(path, link.target)
+        record = self._root / LINK_RECORD
+        temporary = record.with_name(f"{record.name}.installing")
+        temporary.write_text(json.dumps({link.link: link.target for link in plan.links}, indent=2) + "\n", "utf-8")
+        os.replace(temporary, record)
+
+
+def find_marker(root: Path) -> Path | None:
+    """An earlier install's marker, unless the agents folder or the marker is a symlink."""
+    if not isinstance(read_entry(root / AGENTS), Folder):
         return None
+    for name in (MARKER, LEGACY_MARKER):
+        marker = root / AGENTS / name
+        if isinstance(read_entry(marker), RegularFile):
+            return marker
+    return None
 
 
-def _entry(path: Path) -> Entry:
+def read_record(root: Path) -> dict[str, str]:
+    """The links the last install wrote; none when the record is missing or unreadable."""
+    record = root / LINK_RECORD
+    if not isinstance(read_entry(record), RegularFile):
+        return {}
+    try:
+        links = json.loads(record.read_text(encoding="utf-8"))
+    except ValueError:
+        return {}
+    if not isinstance(links, dict):
+        return {}
+    return {path: target for path, target in links.items() if isinstance(target, str)}
+
+
+def read_entry(path: Path) -> Entry:
     if path.is_symlink():
-        return Symlink(target=os.path.realpath(path))
+        written = os.path.normpath(os.path.join(path.parent, os.readlink(path)))
+        return Symlink(target=os.path.realpath(path), written=written)
     if path.is_dir():
         return Folder()
     if path.exists():
@@ -91,7 +140,7 @@ def _entry(path: Path) -> Entry:
     return Missing()
 
 
-def _replace_symlink(link: Path, target: str) -> None:
+def replace_symlink(link: Path, target: str) -> None:
     """Point link at target in one rename, so the link never goes missing on the way."""
     temporary = link.with_name(f".{link.name}.installing")
     temporary.unlink(missing_ok=True)
@@ -99,7 +148,7 @@ def _replace_symlink(link: Path, target: str) -> None:
     os.replace(temporary, link)
 
 
-def _remove(path: Path) -> None:
+def remove_agent(path: Path) -> None:
     """Remove an installed agent; symlinks inside it are removed, never followed."""
     if path.is_symlink() or path.is_file():
         path.unlink()

@@ -1,8 +1,4 @@
-"""Files as the rules read them: their text, and the Markdown documents and output specs parsed from them.
-
-The adapters do the parsing; the rules never parse anything themselves. Every line number is the
-file's, counted from 1.
-"""
+"""Files as the rules read them, already parsed by the adapters; line numbers are the file's, from 1."""
 
 from collections.abc import Mapping
 
@@ -42,8 +38,7 @@ class Block(Value):
 
 
 class Section(Value):
-    """A level-two heading, the lines up to the next one, and the list items, top-level paragraphs and
-    level-three headings in them."""
+    """A level-two heading and everything up to the next one."""
 
     name: str
     line: int
@@ -54,24 +49,19 @@ class Section(Value):
 
 
 class Document(Value):
-    """A parsed file.
-
-    frontmatter is None when the file has none, or it cannot be read, and problem then says why.
-    body is every line after the frontmatter, which spans body_start lines. verbatim holds the line
-    of every table row and every line of a code block or an HTML block, which keep their own length.
-    """
+    """A parsed Markdown file."""
 
     file: TextFile
     frontmatter: Mapping[str, object] | None
-    problem: str
-    body_start: int
+    problem: str  # why frontmatter is None, when the file has one
+    body_start: int  # how many lines the frontmatter spans
     body: tuple[str, ...]
     sections: tuple[Section, ...]
     items: tuple[Block, ...]
     tables: tuple[int, ...]
     ordered_lists: tuple[int, ...]
     paragraphs: tuple[Block, ...] = ()
-    verbatim: tuple[int, ...] = ()
+    verbatim: tuple[int, ...] = ()  # lines of table rows, code blocks and HTML blocks
 
     @property
     def section_names(self) -> tuple[str, ...]:
@@ -86,11 +76,7 @@ class Document(Value):
 
 
 class Spec(Value):
-    """An output spec as read.
-
-    value is the parsed JSON, or None when it is not valid JSON; json_problem then holds the line
-    and the reason. schema_problem says why a JSON object is not a valid JSON Schema, or is empty.
-    """
+    """An output spec as read; a problem field says why it is not valid."""
 
     value: object = None
     json_problem: tuple[int, str] | None = None

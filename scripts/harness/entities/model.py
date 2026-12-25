@@ -84,6 +84,7 @@ class RepositorySnapshot(Value):
     diagrams: dict[str, DiagramFolder]
     readme: TextFile
     claude_md: TextFile
+    shared_agent_rules: TextFile | None = None
     top_level_entries: tuple[str, ...] = ()
     tracked_text_files: tuple[TextFile, ...] = ()
     changes: ChangeSet | None = None
@@ -92,10 +93,7 @@ class RepositorySnapshot(Value):
     specs: Mapping[str, Spec] = Field(default_factory=dict)
 
     def markdown_files(self) -> Iterator[TextFile]:
-        """Every file the rules read as Markdown.
-
-        That is each SKILL.md, agent definition and SOUL.md, the skills' and agents' references, and CLAUDE.md.
-        """
+        """Every file the rules read as Markdown."""
         for skill in self.skills:
             yield from (
                 (skill.skill_md, *text_files(skill.references)) if skill.skill_md else text_files(skill.references)
@@ -104,6 +102,8 @@ class RepositorySnapshot(Value):
             yield from (
                 (agent.definition, *text_files(agent.references)) if agent.definition else text_files(agent.references)
             )
+        if self.shared_agent_rules:
+            yield self.shared_agent_rules
         yield from (bot.soul for bot in self.bots if bot.soul)
         yield self.claude_md
 

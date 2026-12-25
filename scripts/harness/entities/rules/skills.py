@@ -19,18 +19,18 @@ SKILL_LINK = re.compile(r"\b((?:references|assets)/[a-z0-9_-]+(?:\.[a-z]+)+)\b")
 
 def check_skills(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for skill in snapshot.skills:
-        yield from _check_skill(snapshot, skill)
+        yield from check_skill(snapshot, skill)
 
 
-def _check_skill(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[Finding]:
+def check_skill(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[Finding]:
     if skill.skill_md is None:
         yield error(skill.path, 1, "missing SKILL.md")
         return
     document = snapshot.document(skill.skill_md)
-    yield from _check_frontmatter(skill, document)
+    yield from check_frontmatter(skill, document)
     yield from check_body(document, "SKILL.md", SKILL_SECTIONS)
     if document.section_names == SKILL_SECTIONS:
-        yield from _check_sections(document)
+        yield from check_sections(document)
         yield from check_rule_forms(document)
     yield from check_links(
         document,
@@ -39,14 +39,14 @@ def _check_skill(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[F
         folder_files(skill.references, skill.assets),
         lambda file: "",
     )
-    yield from _check_reference_names(snapshot, skill)
+    yield from check_reference_names(snapshot, skill)
     yield from check_specs(snapshot, skill.path, skill.assets, "artifact")
     for file in (skill.skill_md, *text_files(skill.references)):
-        yield from _check_delegation_effort(snapshot.document(file), snapshot.agent_names)
-    yield from _check_no_own_diagram_link(skill, skill.skill_md)
+        yield from check_delegation_effort(snapshot.document(file), snapshot.agent_names)
+    yield from check_no_own_diagram_link(skill, skill.skill_md)
 
 
-def _check_frontmatter(skill: SkillFolder, document: Document) -> Iterator[Finding]:
+def check_frontmatter(skill: SkillFolder, document: Document) -> Iterator[Finding]:
     path, fields = document.file.path, document.fields
     if fields.get("name") != skill.name:
         yield error(path, 2, f"name must be {skill.name}")
@@ -56,7 +56,7 @@ def _check_frontmatter(skill: SkillFolder, document: Document) -> Iterator[Findi
         yield error(path, 1, f"frontmatter must set effort to one of {', '.join(sorted(EFFORTS))}")
 
 
-def _check_sections(document: Document) -> Iterator[Finding]:
+def check_sections(document: Document) -> Iterator[Finding]:
     """The Goal's length, the number of heuristics, and the Contract's paragraphs in order."""
     path = document.file.path
     goal = document.section("Goal")
@@ -79,7 +79,7 @@ def _check_sections(document: Document) -> Iterator[Finding]:
         )
 
 
-def _check_reference_names(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[Finding]:
+def check_reference_names(snapshot: RepositorySnapshot, skill: SkillFolder) -> Iterator[Finding]:
     for name in sorted(skill.references):
         reference = skill.references[name]
         yield from check_reference(
@@ -87,7 +87,7 @@ def _check_reference_names(snapshot: RepositorySnapshot, skill: SkillFolder) -> 
         )
 
 
-def _check_delegation_effort(document: Document, agents: Sequence[str]) -> Iterator[Finding]:
+def check_delegation_effort(document: Document, agents: Sequence[str]) -> Iterator[Finding]:
     """Every step that delegates to a sub-agent names its effort."""
     if not agents:
         return
@@ -100,7 +100,7 @@ def _check_delegation_effort(document: Document, agents: Sequence[str]) -> Itera
             yield error(document.file.path, item.line, "a step that delegates to a sub-agent must name its effort")
 
 
-def _check_no_own_diagram_link(skill: SkillFolder, skill_md: TextFile) -> Iterator[Finding]:
+def check_no_own_diagram_link(skill: SkillFolder, skill_md: TextFile) -> Iterator[Finding]:
     own = f"docs/skills/{skill.name}/"
     for file in (skill_md, *text_files(skill.references), *text_files(skill.assets)):
         if own in file.text:

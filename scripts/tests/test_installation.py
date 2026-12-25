@@ -1,22 +1,37 @@
 """Tests for the installer: the plan on in-memory state, and the work home adapter on a temporary folder."""
 
+import json
 import os
 from collections.abc import Iterable
 from pathlib import Path
 
 import pytest
 
-from harness.adapters.work_home import LEGACY_MARKER, MARKER, FilesystemWorkHome
-from harness.entities.installation import Entry, Folder, InstallPlan, Missing, RegularFile, Symlink, WorkHomeState
-from harness.entities.model import AgentFolder
+from harness.adapters.work_home import LEGACY_MARKER, LINK_RECORD, MARKER, FilesystemLinkFolder, FilesystemWorkHome
+from harness.entities.files import TextFile
+from harness.entities.installation import (
+    Entry,
+    Folder,
+    InstallPlan,
+    LinkFolderState,
+    LinkPlan,
+    Missing,
+    RegularFile,
+    Symlink,
+    WorkHomeState,
+)
+from harness.entities.model import AgentFolder, RepositorySnapshot
 from harness.entities.policy import HOME_PLACEHOLDER
-from harness.use_cases.install import InstallService, inspected_paths, plan_installation
+from harness.use_cases.install import InstallService, inspected_paths, plan_installation, plan_linking
 from tests.samples import StaticRepository, valid_snapshot
 
 REPOSITORY = "/repository"
 WORK_HOME = "/work & home"
 OWN_SYMLINK = Symlink(target="/repository/agents")
 FOREIGN_SYMLINK = Symlink(target="/elsewhere/agents")
+LINK_FOLDER = "/other"
+SKILL_LINK = ("skills/alpha", f"{WORK_HOME}/skills/alpha")
+AGENT_LINK = ("agents/worker.md", f"{WORK_HOME}/agents/worker/worker.md")
 
 
 def state(entries: dict[str, Entry] | None = None, managed: Iterable[str] | None = None) -> WorkHomeState:
@@ -46,6 +61,11 @@ class TestPlan:
             "/repository/agents/worker/references",
             "/repository/agents/worker/assets",
         ]
+
+    def test_appends_the_shared_rules_to_every_agent(self):
+        rules = TextFile(path="agents/_shared/working-rules.md", text=f"## Shared rules\n{HOME_PLACEHOLDER}\n")
+        shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY)
+        assert shared.agents[0].definition == plan(state()).agents[0].definition + f"\n## Shared rules\n{WORK_HOME}\n"
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
         refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))
@@ -82,6 +102,72 @@ class TestPlan:
         skipped = plan_installation(snapshot, state(), REPOSITORY)
         assert skipped.agents == ()
         assert "which has no empty.md" in skipped.warnings[0]
+
+
+def linking(entries: dict[str, Entry] | None = None, recorded: dict[str, str] | None = None) -> LinkPlan:
+    folder = LinkFolderState(root=LINK_FOLDER, entries=entries or {}, recorded=recorded or {})
+    return plan_linking(valid_snapshot(), folder, WORK_HOME)
+
+
+def pairs(plan: LinkPlan) -> list[tuple[str, str]]:
+    return [(link.link, link.target) for link in plan.links]
+
+
+class TestLinkPlan:
+    def test_links_each_skill_and_agent_and_nothing_from_the_profile(self):
+        fresh = linking()
+        assert pairs(fresh) == [SKILL_LINK, AGENT_LINK]
+        assert (fresh.remove, fresh.problems, fresh.warnings) == ((), (), ())
+
+    def test_refuses_the_work_home_itself_and_a_file(self):
+        same = plan_linking(valid_snapshot(), LinkFolderState(root=WORK_HOME), WORK_HOME)
+        assert same.links == () and "is the work configuration folder itself" in same.problems[0]
+        file = linking({".": RegularFile()})
+        assert file.links == () and "is a file" in file.problems[0]
+
+    @pytest.mark.parametrize("existing", [RegularFile(), Folder(), Symlink(target="/mine", written="/mine")])
+    def test_keeps_what_the_user_has_under_the_same_name_and_goes_on(self, existing):
+        kept = linking({"skills/alpha": existing})
+        assert pairs(kept) == [AGENT_LINK]
+        assert len(kept.warnings) == 1 and "/other/skills/alpha" in kept.warnings[0]
+
+    def test_judges_a_link_by_the_path_it_holds_not_where_that_leads(self):
+        resolved = "/repository/skills/alpha"
+        own = Symlink(target=resolved, written=SKILL_LINK[1])
+        assert SKILL_LINK in pairs(linking({"skills/alpha": own}))
+        straight_to_the_repository = Symlink(target=resolved, written=resolved)
+        assert SKILL_LINK not in pairs(linking({"skills/alpha": straight_to_the_repository}))
+
+    def test_moves_its_own_link_when_the_work_home_moved(self):
+        before = "/old work/skills/alpha"
+        moved = linking({"skills/alpha": Symlink(target=before, written=before)}, {"skills/alpha": before})
+        assert SKILL_LINK in pairs(moved) and moved.warnings == ()
+
+    def test_removes_only_links_it_recorded_and_that_are_unchanged(self):
+        def link(path: str) -> Symlink:
+            return Symlink(target=path, written=path)
+
+        gone = f"{WORK_HOME}/skills/gone"
+        entries: dict[str, Entry] = {
+            "skills/gone": link(gone),
+            "skills/changed": link("/mine"),
+            "skills/replaced": Folder(),
+            "skills/unrecorded": link(f"{WORK_HOME}/skills/unrecorded"),
+            "settings": link(gone),
+            "skills/../settings": link(gone),
+        }
+        recorded = dict.fromkeys([path for path in entries if path != "skills/unrecorded"], gone)
+        assert linking(entries, recorded).remove == ("skills/gone",)
+
+    def test_leaves_a_linked_skills_or_agents_folder_alone(self):
+        recorded = {"skills/gone": "/x"}
+        entries: dict[str, Entry] = {
+            "skills": Symlink(target="/repository/skills", written="/repository/skills"),
+            "skills/gone": Symlink(target="/x", written="/x"),
+        }
+        kept = linking(entries, recorded)
+        assert pairs(kept) == [AGENT_LINK] and kept.remove == ()
+        assert "/other/skills is not a real folder" in kept.warnings[0]
 
 
 class Disk:
@@ -187,3 +273,110 @@ class TestWorkHomeOnDisk:
         inspected = FilesystemWorkHome(disk.work_home).inspect(paths, [str(disk.base / "missing")])
         assert inspected.missing_targets == (str(disk.base / "missing"),)
         assert inspected.entry("agents") == Missing()
+
+
+class LinkedDisk(Disk):
+    """A Disk whose installs also link into another folder."""
+
+    def __init__(self, base: Path):
+        super().__init__(base)
+        (self.repository / "skills" / "alpha").mkdir()
+        self.folder = base / "claude"
+        self.skill = self.folder / "skills" / "alpha"
+        self.agent = self.folder / "agents" / "worker.md"
+
+    def link(self, snapshot: RepositorySnapshot | None = None, folder: Path | None = None) -> InstallPlan:
+        return InstallService(
+            StaticRepository(snapshot or valid_snapshot()),
+            FilesystemWorkHome(self.work_home),
+            str(self.repository),
+            FilesystemLinkFolder(folder or self.folder),
+        ).run()
+
+
+@pytest.fixture
+def linked(base: Path) -> LinkedDisk:
+    return LinkedDisk(base)
+
+
+def tree(folder: Path) -> dict[str, str]:
+    """Every path under the folder, with a link's target or a file's text."""
+    return {
+        str(path.relative_to(folder)): os.readlink(path)
+        if path.is_symlink()
+        else ("" if path.is_dir() else path.read_text())
+        for path in folder.rglob("*")
+    }
+
+
+class TestLinkFolderOnDisk:
+    def test_creates_the_folder_and_installs_repeatedly_with_the_same_result(self, linked):
+        assert linked.link().allowed
+        first = tree(linked.folder)
+        assert set(first) == {"skills", "skills/alpha", "agents", "agents/worker.md", LINK_RECORD}, (
+            "CLAUDE.md and output-specs.md are not linked"
+        )
+        assert first["skills/alpha"] == str(linked.work_home / "skills" / "alpha") and linked.skill.is_dir()
+        assert first["agents/worker.md"] == str(linked.agents / "worker" / "worker.md")
+        assert "agent-memory/worker" in linked.agent.read_text(), "the link leads to the rendered definition"
+        again = linked.link().linking
+        assert again is not None and again.warnings == ()
+        assert tree(linked.folder) == first
+
+    def test_leaves_everything_else_in_the_folder_alone(self, linked):
+        (linked.folder / "skills" / "mine").mkdir(parents=True)
+        (linked.folder / "agents").mkdir()
+        (linked.folder / "agents" / "mine.md").write_text("the user's own agent")
+        (linked.folder / "skills" / "dangling").symlink_to(linked.base / "nowhere")
+        before = tree(linked.folder)
+        linked.link()
+        assert before.items() <= tree(linked.folder).items()
+
+    def test_keeps_a_same_name_file_and_a_foreign_link(self, linked):
+        (linked.folder / "skills").mkdir(parents=True)
+        (linked.folder / "agents").mkdir()
+        linked.agent.write_text("the user's own agent")
+        linked.skill.symlink_to(linked.base / "nowhere")
+        for _ in range(2):
+            plan = linked.link().linking
+            assert plan is not None and len(plan.warnings) == 2 and plan.links == ()
+        assert linked.agent.read_text() == "the user's own agent"
+        assert os.readlink(linked.skill) == str(linked.base / "nowhere")
+
+    def test_removes_the_links_of_a_dropped_skill_and_agent_though_they_are_broken(self, linked):
+        linked.link()
+        (linked.repository / "skills" / "alpha").rmdir()
+        assert linked.link(valid_snapshot().replace(skills=(), agents=())).allowed
+        assert not linked.skill.is_symlink() and not linked.agent.is_symlink()
+        assert json.loads((linked.folder / LINK_RECORD).read_text()) == {}
+
+    def test_keeps_a_dropped_skills_link_the_user_changed(self, linked):
+        linked.link()
+        linked.skill.unlink()
+        linked.skill.symlink_to(linked.base / "mine")
+        linked.link(valid_snapshot().replace(skills=()))
+        assert os.readlink(linked.skill) == str(linked.base / "mine")
+
+    @pytest.mark.parametrize("record", ["not json", "[]", '{"skills/alpha": 1}'])
+    def test_an_unreadable_record_removes_nothing(self, linked, record):
+        linked.link()
+        (linked.folder / LINK_RECORD).write_text(record)
+        linked.link(valid_snapshot().replace(skills=()))
+        assert linked.skill.is_symlink()
+
+    def test_refuses_the_work_home_and_writes_nothing(self, linked):
+        assert not linked.link(folder=linked.work_home).allowed
+        assert not linked.work_home.exists()
+
+    def test_a_refused_install_links_nothing(self, linked):
+        linked.work_home.mkdir()
+        (linked.work_home / "CLAUDE.md").write_text("the user's own profile")
+        assert not linked.link().allowed
+        assert not linked.folder.exists()
+
+    def test_the_work_home_is_the_same_with_and_without_linking(self, linked):
+        plan = linked.install()
+        before = tree(linked.work_home)
+        assert plan.linking is None and not linked.folder.exists()
+        linked.link()
+        assert tree(linked.work_home) == before

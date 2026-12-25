@@ -1,7 +1,4 @@
-"""Parses Markdown into Documents: the frontmatter as YAML, the body as CommonMark with tables.
-
-Headings, list items and tables inside code blocks are therefore never mistaken for structure.
-"""
+"""Parses Markdown into Documents: the frontmatter as YAML, the body as CommonMark with tables."""
 
 from collections.abc import Mapping
 
@@ -24,7 +21,7 @@ class MarkdownReader:
 
 
 def parse(file: TextFile) -> Document:
-    frontmatter, problem, body_start = _frontmatter(file.lines)
+    frontmatter, problem, body_start = read_frontmatter(file.lines)
     body = file.lines[body_start:]
     tokens = PARSER.parse("\n".join(body) + "\n")
 
@@ -32,22 +29,22 @@ def parse(file: TextFile) -> Document:
         return body_start + (token.map[0] if token.map else 0) + 1
 
     items = tuple(
-        Block(line=line(token), text=_first_text(tokens, index))
+        Block(line=line(token), text=first_text(tokens, index))
         for index, token in enumerate(tokens)
         if token.type == "list_item_open"
     )
     paragraphs = tuple(
-        Block(line=line(token), text=_first_text(tokens, index))
+        Block(line=line(token), text=first_text(tokens, index))
         for index, token in enumerate(tokens)
         if token.type == "paragraph_open" and token.level == 0
     )
     headings = [
-        (line(token), _first_text(tokens, index))
+        (line(token), first_text(tokens, index))
         for index, token in enumerate(tokens)
         if token.type == "heading_open" and token.markup == "##" and token.level == 0
     ]
     subheadings = [
-        (line(token), _first_text(tokens, index))
+        (line(token), first_text(tokens, index))
         for index, token in enumerate(tokens)
         if token.type == "heading_open" and token.markup == "###" and token.level == 0
     ]
@@ -83,7 +80,7 @@ def parse(file: TextFile) -> Document:
     )
 
 
-def _frontmatter(lines: tuple[str, ...]) -> tuple[Mapping[str, object] | None, str, int]:
+def read_frontmatter(lines: tuple[str, ...]) -> tuple[Mapping[str, object] | None, str, int]:
     """The frontmatter's fields, why they cannot be read, and how many lines they span with their fences."""
     if not lines or lines[0] != FENCE:
         return None, "missing frontmatter", 0
@@ -99,10 +96,7 @@ def _frontmatter(lines: tuple[str, ...]) -> tuple[Mapping[str, object] | None, s
     return fields, "", end + 1
 
 
-def _first_text(tokens: list[Token], start: int) -> str:
-    """The text of the block opened at start: a heading's or paragraph's, or a list item's own first paragraph.
-
-    markdown-it puts that text in the token right after the opening one, or one further for a list item.
-    """
+def first_text(tokens: list[Token], start: int) -> str:
+    """The text of the block opened at start, which is one token further on for a list item."""
     inline = next((token for token in tokens[start + 1 : start + 3] if token.type == "inline"), None)
     return " ".join(part.strip() for part in inline.content.split("\n")) if inline else ""

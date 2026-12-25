@@ -1,11 +1,4 @@
-"""Rules for every reference, a skill's or an agent's: its type in its name, and the form that type allows.
-
-A reference is one type: Criteria judges or looks up with a table, Method lists ordered steps, Practice groups
-items with their reasons, and Communication says how the output's text reaches its reader. Only a Criteria
-reference uses tables and only a Method reference lists ordered steps, so every procedure a skill or agent
-follows can be found by name. A reference with two sections or more lists them, and their subsections, in a
-table of contents before the first one, so its first lines show its whole outline.
-"""
+"""Rules for every reference, a skill's or an agent's: its name, its type's form and its length."""
 
 import re
 from collections.abc import Iterator
@@ -29,8 +22,7 @@ def contents_line(document: Document) -> str:
 
 
 def check_reference(path: str, name: str, document: Document | None) -> Iterator[Finding]:
-    """A reference's name is <type>__<topic>.md, its content has the form its type allows, a long one warns,
-    and one with several sections lists them in a table of contents."""
+    """A reference's name, form, length and table of contents follow its type."""
     match = REFERENCE_NAME.fullmatch(name)
     if match is None:
         yield error(

@@ -1,13 +1,10 @@
-"""Rules for agents/<name>/: frontmatter, length, sections, modes, links, output specs and isolation.
-
-The links are to the agent's references and assets.
-"""
+"""Rules for agents/<name>/ and the rules every agent shares."""
 
 import re
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from re import Pattern
 
-from harness.entities.files import Document, text_files
+from harness.entities.files import Document, TextFile, text_files
 from harness.entities.findings import Finding, error
 from harness.entities.model import AgentFolder, RepositorySnapshot
 from harness.entities.policy import (
@@ -25,12 +22,13 @@ from harness.entities.rules.specs import check_specs
 def check_agents(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for agent in snapshot.agents:
         others = [name for name in snapshot.agent_names if name != agent.name]
-        yield from _check_agent(
-            snapshot, agent, _forbidden_names(others + list(snapshot.skill_names), snapshot.bot_names)
-        )
+        yield from check_agent(snapshot, agent, name_pattern(others + list(snapshot.skill_names), snapshot.bot_names))
+    if snapshot.shared_agent_rules is not None:
+        every_name = name_pattern((*snapshot.agent_names, *snapshot.skill_names), snapshot.bot_names)
+        yield from check_names((snapshot.shared_agent_rules,), every_name)
 
 
-def _forbidden_names(lowercase_names: Sequence[str], bot_names: Sequence[str]) -> Pattern[str] | None:
+def name_pattern(lowercase_names: Sequence[str], bot_names: Sequence[str]) -> Pattern[str] | None:
     """Skill and agent names as written; bot names in any case, since prose capitalizes them or not."""
     alternatives = [re.escape(name) for name in lowercase_names]
     alternatives += [f"(?i:{re.escape(name)})" for name in bot_names]
@@ -39,7 +37,7 @@ def _forbidden_names(lowercase_names: Sequence[str], bot_names: Sequence[str]) -
     return re.compile(r"(?<![\w-])(" + "|".join(alternatives) + r")(?![\w-])")
 
 
-def _check_agent(
+def check_agent(
     snapshot: RepositorySnapshot, agent: AgentFolder, forbidden_names: Pattern[str] | None
 ) -> Iterator[Finding]:
     if agent.definition is None:
@@ -47,11 +45,11 @@ def _check_agent(
         return
     definition = agent.definition
     document = snapshot.document(definition)
-    yield from _check_frontmatter(agent, document)
+    yield from check_frontmatter(agent, document)
     yield from check_body(document, "agent definition", AGENT_SECTIONS)
     if document.section_names == AGENT_SECTIONS:
         yield from check_rule_forms(document)
-        yield from _check_modes(agent, document)
+        yield from check_modes(agent, document)
 
     prefix = f"{AGENT_LINK_PREFIX}{agent.name}/"
     linked = {
@@ -70,18 +68,21 @@ def _check_agent(
             f"{agent.path}/references/{name}", name, None if reference is None else snapshot.document(reference)
         )
 
-    if forbidden_names is not None:
-        for file in (definition, *text_files(agent.references), *text_files(agent.assets)):
-            for number, line in enumerate(file.lines, 1):
-                for match in forbidden_names.finditer(line):
-                    yield error(
-                        file.path,
-                        number,
-                        f"names {match.group(1)}; sub-agent files never name a bot, skill or other agent",
-                    )
+    yield from check_names((definition, *text_files(agent.references), *text_files(agent.assets)), forbidden_names)
 
 
-def _check_frontmatter(agent: AgentFolder, document: Document) -> Iterator[Finding]:
+def check_names(files: Iterable[TextFile], forbidden_names: Pattern[str] | None) -> Iterator[Finding]:
+    if forbidden_names is None:
+        return
+    for file in files:
+        for number, line in enumerate(file.lines, 1):
+            for match in forbidden_names.finditer(line):
+                yield error(
+                    file.path, number, f"names {match.group(1)}; sub-agent files never name a bot, skill or other agent"
+                )
+
+
+def check_frontmatter(agent: AgentFolder, document: Document) -> Iterator[Finding]:
     path, fields = document.file.path, document.fields
     name = fields.get("name")
     if name != agent.name:
@@ -99,7 +100,7 @@ def _check_frontmatter(agent: AgentFolder, document: Document) -> Iterator[Findi
 MODE_ITEM = re.compile(r"([A-Z][a-z]+(?: [a-z]+)*): ")
 
 
-def _check_modes(agent: AgentFolder, document: Document) -> Iterator[Finding]:
+def check_modes(agent: AgentFolder, document: Document) -> Iterator[Finding]:
     """One assets/<mode>.schema.json for each "- <Mode>: …" item in Responsibilities, and no other."""
     modes: dict[str, int] = {}
     for item in document.section("Responsibilities").items:

@@ -19,6 +19,7 @@ from harness.entities.rules.bots import check_souls
 from harness.entities.rules.diagrams import check_diagram_changes, check_diagrams
 from harness.entities.rules.layers import check_layers
 from harness.entities.rules.lines import check_line_length
+from harness.entities.rules.python_code import check_python_code
 from harness.entities.rules.repository import check_work_content
 from harness.entities.rules.roster import check_roster
 from harness.entities.rules.skills import check_skills
@@ -594,3 +595,39 @@ def test_a_line_that_cannot_or_need_not_wrap_is_not_flagged(snapshot, block):
 def test_frontmatter_is_not_flagged(snapshot):
     text = SKILL_MD.replace("effort: medium", "description: " + LONG_PROSE.strip() + "\neffort: medium")
     assert line_findings(snapshot, text) == []
+
+
+class TestPythonCode:
+    @staticmethod
+    def python_findings(snapshot, text, path="scripts/harness/a.py"):
+        file = TextFile(path=path, text=text)
+        return places(check_python_code(snapshot.replace(tracked_text_files=(file,))))
+
+    def test_plain_names_dunder_methods_and_one_line_docstrings_pass(self, snapshot):
+        text = '"""One line."""\nclass A:\n    def __init__(self):\n        """One."""\n        self._b = 1\n'
+        assert self.python_findings(snapshot, text) == []
+
+    @pytest.mark.parametrize(
+        ("text", "line"),
+        [
+            ("def _a(): ...\n", 1),
+            ("class A:\n    def _a(self): ...\n", 2),
+            ('"""One.\n\nTwo."""\n', 1),
+            ('def a():\n    """One.\n    Two."""\n', 2),
+            ("def a(:\n", 1),
+        ],
+    )
+    def test_underscore_functions_long_docstrings_and_broken_files_are_flagged(self, snapshot, text, line):
+        assert self.python_findings(snapshot, text) == [("scripts/harness/a.py", line)]
+
+    def test_python_outside_scripts_is_not_read(self, snapshot):
+        assert self.python_findings(snapshot, "def _a(): ...\n", "docs/a.py") == []
+
+
+class TestSharedAgentRules:
+    def test_may_name_no_agent_and_follow_the_same_path_and_length_rules(self, snapshot):
+        text = "Ask worker, then alpha.\nSee ~/.claude-work/x.\n" + "word " * 30 + "\n"
+        modified = changed(snapshot, shared_agent_rules=TextFile(path="agents/_shared/working-rules.md", text=text))
+        assert [finding.line for finding in check_agents(modified)] == [1, 1]
+        assert [finding.line for finding in check_work_home_paths(modified)] == [2]
+        assert [finding.line for finding in check_line_length(modified)] == [3]

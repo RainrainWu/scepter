@@ -1,7 +1,4 @@
-"""Reads the work-content deny list named by an environment variable, kept outside the repository.
-
-When the variable is not set, there is no deny list, which counts as one with no terms.
-"""
+"""Reads the deny list an environment variable names; when it is not set, the list has no terms."""
 
 from collections.abc import Mapping
 from pathlib import Path

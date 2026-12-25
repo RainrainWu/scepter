@@ -121,3 +121,18 @@ class TestCommandLines:
         write(work / "CLAUDE.md", "the user's own profile")
         assert install.main(["--work-home", str(work)], root=repository) == 1
         assert sorted(path.name for path in work.iterdir()) == ["CLAUDE.md"]
+
+    def test_install_links_into_a_folder_and_says_what_it_did_not_link(self, base, monkeypatch, capsys):
+        repository, home = minimal_repository(base / "repository"), base / "home"
+        monkeypatch.setenv("HOME", str(home))
+        assert install.main(["--work-home=~/work", "--link-into=~/other"], root=repository) == 0
+        assert (home / "other").is_dir()
+        assert "CLAUDE.md and output-specs.md were not linked" in capsys.readouterr().out.splitlines()[-1]
+
+    def test_install_refuses_to_link_into_the_work_home_under_another_name(self, base, capsys):
+        repository, work, alias = minimal_repository(base / "repository"), base / "work", base / "alias"
+        work.mkdir()
+        alias.symlink_to(work)
+        assert install.main(["--work-home", str(work), "--link-into", str(alias)], root=repository) == 1
+        assert "is the work configuration folder itself" in capsys.readouterr().err
+        assert list(work.iterdir()) == []

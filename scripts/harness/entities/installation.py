@@ -1,10 +1,11 @@
-"""What installing into the work configuration folder looks at, and what it plans to do there."""
+"""What an install looks at, and what it plans to do."""
 
 from pydantic import Field
 
 from harness.entities.value import Value
 
 AGENTS = "agents"
+SKILLS = "skills"
 
 
 class Missing(Value):
@@ -20,26 +21,21 @@ class Folder(Value):
 
 
 class Symlink(Value):
-    """A symlink, broken or not, and the absolute path it resolves to."""
+    """A symlink, broken or not."""
 
-    target: str
+    target: str  # every link on the way followed
+    written: str = ""  # the path the link itself holds, made absolute
 
 
 Entry = Missing | RegularFile | Folder | Symlink
 
 
 class WorkHomeState(Value):
-    """The work configuration folder as it is now.
-
-    entries holds every path the plan asks about, relative to root; a path left out holds nothing.
-    agents_managed says the agents folder is a real folder an earlier install created, and
-    managed_agents lists the agents that install put there.
-    missing_targets lists the link targets in the repository that do not exist yet.
-    """
+    """The work configuration folder as it is now; a path left out of entries holds nothing."""
 
     root: str
     entries: dict[str, Entry] = Field(default_factory=dict)
-    agents_managed: bool = False
+    agents_managed: bool = False  # an earlier install created the agents folder
     managed_agents: tuple[str, ...] = ()
     missing_targets: tuple[str, ...] = ()
 
@@ -62,19 +58,38 @@ class RenderedAgent(Value):
     folders: tuple[Link, ...] = ()
 
 
-class InstallPlan(Value):
-    """Everything an install does, decided before anything is written.
+class LinkFolderState(Value):
+    """Another configuration folder, such as ~/.claude, as it is now."""
 
-    problems are refusals: when there is one, nothing is written. warnings never stop the install.
-    """
+    root: str
+    entries: dict[str, Entry] = Field(default_factory=dict)
+    recorded: dict[str, str] = Field(default_factory=dict)  # each link the last install wrote, and its target
+
+    def entry(self, relative: str) -> Entry:
+        return self.entries.get(relative, Missing())
+
+
+class LinkPlan(Value):
+    """What an install links into another configuration folder, and which stale links it removes."""
+
+    root: str
+    links: tuple[Link, ...] = ()
+    remove: tuple[str, ...] = ()
+    problems: tuple[str, ...] = ()
+    warnings: tuple[str, ...] = ()
+
+
+class InstallPlan(Value):
+    """Everything an install does, decided before anything is written; any problem refuses it all."""
 
     links: tuple[Link, ...] = ()
     agents: tuple[RenderedAgent, ...] = ()
     remove_agents: tuple[str, ...] = ()
     replace_agents_symlink: bool = False
+    linking: LinkPlan | None = None
     problems: tuple[str, ...] = ()
     warnings: tuple[str, ...] = ()
 
     @property
     def allowed(self) -> bool:
-        return not self.problems
+        return not self.problems and not (self.linking and self.linking.problems)
