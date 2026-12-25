@@ -1,4 +1,4 @@
-"""What installing looks at and plans to do, in the work configuration folder and in a folder that links into it."""
+"""What an install looks at, and what it plans to do."""
 
 from pydantic import Field
 
@@ -21,32 +21,21 @@ class Folder(Value):
 
 
 class Symlink(Value):
-    """A symlink, broken or not.
+    """A symlink, broken or not."""
 
-    target is the absolute path it resolves to, every link on the way followed. written is the path the
-    link itself holds, made absolute but not followed: resolving a link into the work configuration
-    folder leads on to the repository, so only the written path says where the link was pointed.
-    """
-
-    target: str
-    written: str = ""
+    target: str  # every link on the way followed
+    written: str = ""  # the path the link itself holds, made absolute
 
 
 Entry = Missing | RegularFile | Folder | Symlink
 
 
 class WorkHomeState(Value):
-    """The work configuration folder as it is now.
-
-    entries holds every path the plan asks about, relative to root; a path left out holds nothing.
-    agents_managed says the agents folder is a real folder an earlier install created, and
-    managed_agents lists the agents that install put there.
-    missing_targets lists the link targets in the repository that do not exist yet.
-    """
+    """The work configuration folder as it is now; a path left out of entries holds nothing."""
 
     root: str
     entries: dict[str, Entry] = Field(default_factory=dict)
-    agents_managed: bool = False
+    agents_managed: bool = False  # an earlier install created the agents folder
     managed_agents: tuple[str, ...] = ()
     missing_targets: tuple[str, ...] = ()
 
@@ -70,22 +59,18 @@ class RenderedAgent(Value):
 
 
 class LinkFolderState(Value):
-    """Another configuration folder, such as ~/.claude, as it is now.
-
-    entries holds every path the plan asks about and every recorded one, relative to root. recorded is
-    what the last install linked there: each link and the target it wrote.
-    """
+    """Another configuration folder, such as ~/.claude, as it is now."""
 
     root: str
     entries: dict[str, Entry] = Field(default_factory=dict)
-    recorded: dict[str, str] = Field(default_factory=dict)
+    recorded: dict[str, str] = Field(default_factory=dict)  # each link the last install wrote, and its target
 
     def entry(self, relative: str) -> Entry:
         return self.entries.get(relative, Missing())
 
 
 class LinkPlan(Value):
-    """What an install links into another configuration folder: links to create or replace, and stale ones to remove."""
+    """What an install links into another configuration folder, and which stale links it removes."""
 
     root: str
     links: tuple[Link, ...] = ()
@@ -95,11 +80,7 @@ class LinkPlan(Value):
 
 
 class InstallPlan(Value):
-    """Everything an install does, decided before anything is written.
-
-    problems are refusals: when there is one, nothing is written. warnings never stop the install.
-    linking is set only when the install also links into another configuration folder.
-    """
+    """Everything an install does, decided before anything is written; any problem refuses it all."""
 
     links: tuple[Link, ...] = ()
     agents: tuple[RenderedAgent, ...] = ()

@@ -1,10 +1,4 @@
-"""The dependency rule for scripts/harness/: Clean Architecture's four rings, imports pointing inward.
-
-entities hold the model and the rules, use_cases run them through ports, adapters implement those
-ports, and entrypoints parse arguments and wire everything together. A layer imports only its own
-ring and the ones inside it; only adapters import third-party packages, except Pydantic, which every
-ring's models are built on, and imports are absolute.
-"""
+"""The dependency rule for scripts/harness/: imports are absolute and point inward."""
 
 import ast
 import sys
@@ -27,10 +21,9 @@ def check_layers(snapshot: RepositorySnapshot) -> Iterator[Finding]:
             continue
         try:
             tree = ast.parse(file.text)
-        except SyntaxError as failure:
-            yield error(file.path, failure.lineno or 1, "not valid Python")
-            continue
-        for line, module, relative_import in _imports(tree):
+        except SyntaxError:
+            continue  # check_python_code reports it
+        for line, module, relative_import in imports(tree):
             if relative_import:
                 yield error(file.path, line, "imports relatively; write harness.<layer>.<module>")
                 continue
@@ -49,7 +42,7 @@ def check_layers(snapshot: RepositorySnapshot) -> Iterator[Finding]:
                 yield error(file.path, line, f"imports {top}, a third-party package; only {THIRD_PARTY_LAYER}/ may")
 
 
-def _imports(tree: ast.AST) -> Iterator[tuple[int, str, bool]]:
+def imports(tree: ast.AST) -> Iterator[tuple[int, str, bool]]:
     """Each import's line, module, and whether it is relative."""
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):

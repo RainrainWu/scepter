@@ -14,11 +14,6 @@ Table of contents: Steps, Before returning.
    practice__research-papers.md, weighing every source with criteria__evaluating-tools.md.
 4. Go through Before returning, fill your mode's schema, and update memory once.
 
-Working without memory: when the memory folder is missing or cannot be read, do the task without it;
-that is not an error. When memory cannot be written, because no tool for writing files is available
-or a write is refused, skip the update; never write it through a shell or another tool. Either way,
-say in `open_questions` that memory was not read or not updated.
-
 ## Before returning
 
 - Every judgment cites a source with the date you read it; facts and speculation are kept apart.

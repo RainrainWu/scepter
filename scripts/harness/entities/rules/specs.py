@@ -13,10 +13,7 @@ SPEC_NAME = re.compile(r"[a-z0-9-]+\.schema\.json")
 
 
 def check_specs(snapshot: RepositorySnapshot, folder: str, assets: FolderFiles, named_by: str) -> Iterator[Finding]:
-    """Every asset is an output spec named <named_by>.schema.json, and a valid JSON Schema.
-
-    Each spec also declares its dialect, title and object type, and titles what it renders.
-    """
+    """Every asset is a valid, titled output spec named <named_by>.schema.json."""
     for name in sorted(assets):
         if not SPEC_NAME.fullmatch(name):
             yield error(
@@ -42,14 +39,14 @@ def check_specs(snapshot: RepositorySnapshot, folder: str, assets: FolderFiles, 
             yield error(file.path, 1, "a spec needs a title")
         if spec.get("type") != "object":
             yield error(file.path, 1, "a spec's top level must have type object")
-        if "x-render" in spec and _has_nested_title(spec.get("properties", {})):
+        if "x-render" in spec and has_nested_title(spec.get("properties", {})):
             nested = file.text.find('"title"', file.text.find('"properties"'))
             yield error(
                 file.path,
                 file.text.count("\n", 0, max(nested, 0)) + 1,
                 "a spec with x-render renders by its template; drop the unused property titles",
             )
-        for name in sorted(set(_untitled(spec))):
+        for name in sorted(set(untitled(spec))):
             yield error(
                 file.path,
                 line_of(file.text, f'"{name}":'),
@@ -57,7 +54,7 @@ def check_specs(snapshot: RepositorySnapshot, folder: str, assets: FolderFiles, 
             )
 
 
-def _untitled(schema: object) -> Iterator[str]:
+def untitled(schema: object) -> Iterator[str]:
     """Names of properties rendered by default, so by their title, that have none."""
     if not isinstance(schema, dict) or "x-render" in schema:
         return
@@ -67,18 +64,18 @@ def _untitled(schema: object) -> Iterator[str]:
     for name, child in schema.get("properties", {}).items():
         if isinstance(child, dict) and not isinstance(child.get("title"), str):
             yield name
-        yield from _untitled(child)
+        yield from untitled(child)
     if isinstance(schema.get("items"), dict):
-        yield from _untitled(schema["items"])
+        yield from untitled(schema["items"])
     for branch in schema.get("oneOf", []) + schema.get("anyOf", []) + schema.get("allOf", []):
-        yield from _untitled(branch)
+        yield from untitled(branch)
 
 
-def _has_nested_title(node: object) -> bool:
+def has_nested_title(node: object) -> bool:
     if isinstance(node, dict):
         if isinstance(node.get("title"), str):
             return True
-        return any(_has_nested_title(value) for key, value in node.items() if key not in ("examples", "enum", "const"))
+        return any(has_nested_title(value) for key, value in node.items() if key not in ("examples", "enum", "const"))
     if isinstance(node, list):
-        return any(_has_nested_title(item) for item in node)
+        return any(has_nested_title(item) for item in node)
     return False

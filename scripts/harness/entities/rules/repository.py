@@ -19,10 +19,7 @@ BASE64_DATA = re.compile(r"data:[\w.+/-]+;base64,[A-Za-z0-9+/=]+")
 
 
 def check_work_content(snapshot: RepositorySnapshot) -> Iterator[Finding]:
-    """Fail on any deny-listed term; the message never repeats the term, so logs stay clean.
-
-    No deny list means no terms, so the scan finds nothing.
-    """
+    """Fail on any deny-listed term; the message never repeats it, so logs stay clean."""
     deny_list = snapshot.deny_list
     if isinstance(deny_list, DenyListUnusable):
         yield error(".", 1, deny_list.reason)

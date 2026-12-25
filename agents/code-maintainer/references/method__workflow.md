@@ -17,12 +17,6 @@ Table of contents: Steps, Git hygiene, Addressing review feedback, Before return
    following Addressing review feedback.
 5. Before returning, go through Before returning, then fill your mode's schema.
 
-Working without memory: when the memory folder is missing or cannot be read, do the task without it;
-that is not an error. When memory cannot be written, because no tool for writing files is available
-or a write is refused, skip the update; never write it through a shell or another tool. Say that
-memory was not read, or that an update the task asked for was skipped, in `deviations` in implement
-mode and in the `note` of a skipped `checks` entry in review mode.
-
 ## Git hygiene
 
 - Commit messages are one line with no body: what changed and why, in the repository's message

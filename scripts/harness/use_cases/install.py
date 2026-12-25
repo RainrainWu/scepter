@@ -1,15 +1,4 @@
-"""Plans an install into the work configuration folder, then has the work home port carry it out.
-
-The profile and the skills are symlinked. Agent definitions are rendered instead: they link their
-references by absolute path, which depends on this machine's home folder, so the repository writes
-that path as a placeholder. Each rendered agent links its references and assets back to the
-repository. Real files and folders are never overwritten, and in the agents folder only the agents an
-earlier install put there are replaced. Every refusal is decided before anything is written.
-
-An install can also link each skill and agent into another configuration folder, such as the
-~/.claude a cloud session reads. That folder is the user's: only links an earlier install recorded
-there, and that still hold what it wrote, are replaced or removed.
-"""
+"""Plans an install into the work configuration folder and, on request, links into another one."""
 
 import re
 
@@ -55,7 +44,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     links = link_targets(repository_root)
     for relative in (*(link.link for link in links), AGENTS):
         existing = state.entry(relative)
-        if isinstance(existing, Symlink) and not _inside(existing.target, repository_root):
+        if isinstance(existing, Symlink) and not is_inside(existing.target, repository_root):
             problems.append(
                 f"{state.root}/{relative} links outside this repository, so it is not one this installer "
                 "made; move it aside and re-run"
@@ -66,6 +55,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         if link.target in state.missing_targets:
             warnings.append(f"{link.target} does not exist yet; the link will resolve once it does")
 
+    shared = "" if snapshot.shared_agent_rules is None else f"\n{snapshot.shared_agent_rules.text}"
     agents: list[RenderedAgent] = []
     for agent in snapshot.agents:
         source = f"{repository_root}/{agent.path}"
@@ -77,7 +67,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
             for folder, files in (("references", agent.references), ("assets", agent.assets))
             if files
         )
-        definition = agent.definition.text.replace(HOME_PLACEHOLDER, state.root)
+        definition = (agent.definition.text + shared).replace(HOME_PLACEHOLDER, state.root)
         agents.append(RenderedAgent(name=agent.name, definition=definition, folders=folders))
 
     agents_folder = state.entry(AGENTS)
@@ -100,7 +90,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
     return InstallPlan(
         links=links,
         agents=tuple(agents),
-        remove_agents=tuple(name for name in state.managed_agents if _is_plain_folder_name(name)) if managed else (),
+        remove_agents=tuple(name for name in state.managed_agents if is_plain_folder_name(name)) if managed else (),
         # Earlier versions linked the whole agents folder; that link is replaced by a real folder.
         replace_agents_symlink=isinstance(agents_folder, Symlink),
         problems=tuple(problems),
@@ -109,7 +99,7 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
 
 
 def folder_links(snapshot: RepositorySnapshot, work_home: str) -> tuple[Link, ...]:
-    """The link for each skill and agent. They go through the work home, where the agents are rendered."""
+    """The link for each skill and agent, through the work home, where the agents are rendered."""
     skills = [skill.name for skill in snapshot.skills if skill.skill_md is not None]
     agents = [agent.name for agent in snapshot.agents if agent.definition is not None]
     return (
@@ -136,11 +126,11 @@ def plan_linking(snapshot: RepositorySnapshot, state: LinkFolderState, work_home
             f"{state.root}/{group} is not a real folder, so it was left as it is and nothing linked into it"
         )
 
-    wanted = [link for link in folder_links(snapshot, work_home) if _group(link.link) not in closed]
+    wanted = [link for link in folder_links(snapshot, work_home) if link.link.split("/")[0] not in closed]
     links: list[Link] = []
     for link in wanted:
         existing = state.entry(link.link)
-        if isinstance(existing, Missing) or _is_own_link(state, link.link, existing, link.target):
+        if isinstance(existing, Missing) or is_own_link(state, link.link, existing, link.target):
             links.append(link)
         elif isinstance(existing, Symlink):
             warnings.append(f"{state.root}/{link.link} links to {existing.written}, so it was left as it is")
@@ -153,8 +143,8 @@ def plan_linking(snapshot: RepositorySnapshot, state: LinkFolderState, work_home
         for path in state.recorded
         if path not in current
         and FOLDER_LINK.fullmatch(path)
-        and _group(path) not in closed
-        and _is_own_link(state, path, state.entry(path))
+        and path.split("/")[0] not in closed
+        and is_own_link(state, path, state.entry(path))
     )
     return LinkPlan(root=state.root, links=tuple(links), remove=stale, warnings=tuple(warnings))
 
@@ -163,20 +153,16 @@ def plan_linking(snapshot: RepositorySnapshot, state: LinkFolderState, work_home
 FOLDER_LINK = re.compile(rf"{SKILLS}/[^/.][^/]*|{AGENTS}/[^/.][^/]*\.md")
 
 
-def _group(path: str) -> str:
-    return path.split("/", 1)[0]
-
-
-def _is_own_link(state: LinkFolderState, path: str, existing: Entry, target: str | None = None) -> bool:
-    """Whether the link holds exactly what the last install recorded writing, or already what this one would write."""
+def is_own_link(state: LinkFolderState, path: str, existing: Entry, target: str | None = None) -> bool:
+    """Whether the link still holds what the last install wrote, or already what this one would."""
     return isinstance(existing, Symlink) and existing.written in (state.recorded.get(path), target)
 
 
-def _inside(path: str, folder: str) -> bool:
+def is_inside(path: str, folder: str) -> bool:
     return path == folder or path.startswith(folder.rstrip("/") + "/")
 
 
-def _is_plain_folder_name(name: str) -> bool:
+def is_plain_folder_name(name: str) -> bool:
     return bool(name) and "/" not in name and not name.startswith(".")
 
 

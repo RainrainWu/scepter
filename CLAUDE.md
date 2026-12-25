@@ -39,11 +39,13 @@ scepter/
 │   ├── SKILL.md                   # Goal, invariants, contract, process, heuristics, references
 │   ├── references/                # <type>__<topic>.md: criteria, method, practice, communication
 │   └── assets/                    # Output specs: <artifact>.schema.json
-├── agents/<agent-name>/
-│   ├── <agent-name>.md            # Responsibilities, invariants, heuristics,
-│   │                              # memories, communication, references
-│   ├── references/                # <type>__<topic>.md; no `name` field
-│   └── assets/                    # Output specs: <mode>.schema.json
+├── agents/
+│   ├── _shared/working-rules.md   # Rules every agent shares, appended to each on install
+│   └── <agent-name>/
+│       ├── <agent-name>.md        # Responsibilities, invariants, heuristics,
+│       │                          # memories, communication, references
+│       ├── references/            # <type>__<topic>.md; no `name` field
+│       └── assets/                # Output specs: <mode>.schema.json
 └── bots/
     ├── _shared/collaboration.md   # Shared bot rules, appended to every SOUL.md
     └── <bot-name>/                # SOUL.md, retro-log.md
@@ -159,10 +161,13 @@ scepter/
   scripts/tests/, never as a separate script. The rules it cannot check still rest on this file.
 - Code under scripts/ passes `uv run pytest`, `uv run ruff check`, `uv run ruff format --check` and
   `uv run ty check` (every function annotated; tests need no annotations), from the repository root,
-  as CI does. Every bug fix there comes with a test that fails without it.
+  as CI does. Every bug fix there comes with a test that fails without it. Functions and methods
+  never start with an underscore, and a docstring is one line.
   Prefer a mainstream package to hand-written parsing; add it with `uv add`, so uv.lock pins it.
   Only adapters/ may import one, except Pydantic, which every layer's models use; the layer check
   enforces it.
+- Write an instruction once, at the level that covers everything it applies to: a rule for several
+  agents in agents/_shared/working-rules.md, one for a single agent or skill in its own files.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or
   a gotcha that fails silently; when that is still not enough, flag it.

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from harness.adapters.work_home import LEGACY_MARKER, LINK_RECORD, MARKER, FilesystemLinkFolder, FilesystemWorkHome
+from harness.entities.files import TextFile
 from harness.entities.installation import (
     Entry,
     Folder,
@@ -60,6 +61,11 @@ class TestPlan:
             "/repository/agents/worker/references",
             "/repository/agents/worker/assets",
         ]
+
+    def test_appends_the_shared_rules_to_every_agent(self):
+        rules = TextFile(path="agents/_shared/working-rules.md", text=f"## Shared rules\n{HOME_PLACEHOLDER}\n")
+        shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY)
+        assert shared.agents[0].definition == plan(state()).agents[0].definition + f"\n## Shared rules\n{WORK_HOME}\n"
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
         refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))

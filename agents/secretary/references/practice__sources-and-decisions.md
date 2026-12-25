@@ -17,9 +17,6 @@ Table of contents: Reconciling sources, Decision records, Keeping the workspace 
 - Report each piece of work once, with all its links, so nothing is counted twice.
 - Note what is missing: an unreachable source, a channel you cannot read, a stretch of the window
   with no data.
-- Without a dedicated tool for meeting notes, search Notion by the meeting's title, topic and date,
-  then open each page and read it, because a search result shows only a fragment. Say in the data
-  gaps that a search can miss some notes.
 - An empty result is unknown, not clean: report "none observed in <source> over <window>", where
   you looked, and whether a limit or pagination cut the results off. A source you could not read is
   unknown, never quiet.

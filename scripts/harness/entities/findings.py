@@ -11,12 +11,7 @@ class Severity(Enum):
 
 
 class Finding(Value):
-    """One problem: a path relative to the repository root, a line, and a message.
-
-    An error fails the run; a warning is printed and never fails it. A finding about the
-    repository as a whole uses the path "." and the line 1; a warning without a place leaves
-    both empty.
-    """
+    """One problem and its place; one about the whole repository is at line 1 of '.'."""
 
     message: str
     path: str = ""

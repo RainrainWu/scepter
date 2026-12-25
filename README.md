@@ -19,20 +19,16 @@ project state, people) never lives here; it stays in the work profile's memory.
   - Re-run it after pulling a change to an agent definition.
   - It replaces only the agents it installed, so other agents in `~/.claude-work/agents` stay.
   - When it would overwrite anything else, it installs nothing.
-- **Cloud sessions:** a Claude Code cloud session reads `~/.claude`, so link the skills and agents
-  there too. Clone this repo to `~/.scepter` in the environment's setup script, then run:
+- **Cloud sessions:** they read `~/.claude`, so in the environment's setup script clone this repo to
+  `~/.scepter` and link the skills and agents there:
 
   ```bash
   uv run --no-dev --project ~/.scepter ~/.scepter/scripts/install.py --link-into ~/.claude
   ```
 
-  - What you already have in `~/.claude` stays, with a warning for each name already taken. The
-    profile's `CLAUDE.md` and `output-specs.md` are not linked, because they would change how every
-    session there behaves.
   - Reinstalling during a session takes effect from the next user message.
   - The setup script's result is [cached for roughly two
-    days](https://code.claude.com/docs/en/cloud-environments), so a change here can take that long
-    to reach new sessions.
+    days](https://code.claude.com/docs/en/cloud-environments).
 - **Run:** start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
 - **Sync:** Umbrella syncs one local clone daily (fast-forward, `scripts/install.py`, agent memory
   refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from that

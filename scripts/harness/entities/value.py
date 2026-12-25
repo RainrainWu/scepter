@@ -1,8 +1,4 @@
-"""The base of every model in harness: immutable, strict and closed.
-
-strict means a value of the wrong type is an error, never converted: the string "true" stays a
-string. extra="forbid" means a misspelt field name is an error, never ignored.
-"""
+"""The base of every model: immutable, never converting a value's type, never accepting an unknown field."""
 
 from typing import TypeVar
 

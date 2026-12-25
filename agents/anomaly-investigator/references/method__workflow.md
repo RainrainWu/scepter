@@ -28,8 +28,3 @@ Diagnose:
 
 Every mode: before returning, check that each query and link reruns, fill your mode's schema, and
 update memory once at the end of the investigation, or when the task says the run stops early.
-
-Working without memory: when the memory folder is missing or cannot be read, do the task without it;
-that is not an error. When memory cannot be written, because no tool for writing files is available
-or a write is refused, skip the update; never write it through a shell or another tool. Either way,
-say in `data_gaps` that memory was not read or not updated.
