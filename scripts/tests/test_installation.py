@@ -63,9 +63,9 @@ class TestPlan:
         ]
 
     def test_appends_the_shared_rules_to_every_agent(self):
-        rules = TextFile(path="agents/_shared/working-rules.md", text=f"## Shared rules\n{HOME_PLACEHOLDER}\n")
+        rules = TextFile(path="agents/_shared/working-rules.md", text=f"See {HOME_PLACEHOLDER}.\n")
         shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY)
-        assert shared.agents[0].definition == plan(state()).agents[0].definition + f"\n## Shared rules\n{WORK_HOME}\n"
+        assert shared.agents[0].definition.endswith(f"when returning.\n\nSee {WORK_HOME}.\n")
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
         refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))

@@ -84,12 +84,11 @@ scepter/
   Keep it under 100 lines.
 - An agent definition holds, in this order: `## Responsibilities` (the role, then one
   "- <Mode>: …" item per mode), `## Invariants` ("Never …, because …"), `## Heuristics`
-  ("Prefer …, unless …", or "None of its own:" naming the reference), `## Memories` (where, the
-  index, topic files, when to read and write, what never to store), `## Communication` (ending with
-  returning the result in its mode's schema) and `## References` (each file with when to read it),
-  at most 65 lines. Invariants and heuristics pass the same tests as a skill's. Everything else
-  goes in references/, and each mode's output in assets/<mode>.schema.json, one per mode, linked
-  from the definition as
+  ("Prefer …, unless …", or "None of its own:" naming the reference), `## Memories` (where, topic
+  files, what to read and write, what never to store), `## Communication` (what is particular to its
+  result) and `## References` (each file with when to read it), at most 65 lines. Invariants and
+  heuristics pass the same tests as a skill's. Everything else goes in references/, and each mode's
+  output in assets/<mode>.schema.json, one per mode, linked from the definition as
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/references/<file>.md` and
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/assets/<mode>.schema.json`.
   Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a

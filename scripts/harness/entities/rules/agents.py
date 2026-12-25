@@ -23,9 +23,8 @@ def check_agents(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for agent in snapshot.agents:
         others = [name for name in snapshot.agent_names if name != agent.name]
         yield from check_agent(snapshot, agent, name_pattern(others + list(snapshot.skill_names), snapshot.bot_names))
-    if snapshot.shared_agent_rules is not None:
-        every_name = name_pattern((*snapshot.agent_names, *snapshot.skill_names), snapshot.bot_names)
-        yield from check_names((snapshot.shared_agent_rules,), every_name)
+    every_name = name_pattern((*snapshot.agent_names, *snapshot.skill_names), snapshot.bot_names)
+    yield from check_names((snapshot.shared_agent_rules,), every_name)
 
 
 def name_pattern(lowercase_names: Sequence[str], bot_names: Sequence[str]) -> Pattern[str] | None:

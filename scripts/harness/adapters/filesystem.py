@@ -22,7 +22,7 @@ class FilesystemRepository:
             diagrams={name: self.diagrams(name) for name in self.folders("docs/skills")},
             readme=self.text("README.md"),
             claude_md=self.text("CLAUDE.md"),
-            shared_agent_rules=self.optional_text("agents/_shared/working-rules.md"),
+            shared_agent_rules=self.text("agents/_shared/working-rules.md"),
             top_level_entries=tuple(sorted(entry.name for entry in self._root.iterdir())),
             tracked_text_files=tuple(self.tracked_text_files()),
         )

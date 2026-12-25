@@ -22,11 +22,12 @@ def write(path: Path, text: str) -> None:
 
 
 def minimal_repository(root: Path) -> Path:
-    """The smallest tree both command lines can read: the folders they walk, the README and CLAUDE.md."""
+    """The smallest tree both command lines can read."""
     for folder in ("skills", "agents", "bots", "profile"):
         (root / folder).mkdir(parents=True, exist_ok=True)
     write(root / "README.md", "")
     write(root / "CLAUDE.md", "## Roster\n- Bots (created):\n- Skills (created):\n- Sub-agents (created):\n")
+    write(root / "agents" / "_shared" / "working-rules.md", "")
     write(root / "profile" / "CLAUDE.md", "")
     write(root / "profile" / "output-specs.md", "")
     return root
