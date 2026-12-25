@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash, WebFetch, Write, mcp__linear__list_issues, mcp__l
 mcpServers:
   - linear
   - notion
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 memory: user
 ---

@@ -91,7 +91,7 @@ scepter/
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/assets/<mode>.schema.json`.
   Write every path under ~/.claude-work in a definition with `{{CLAUDE_WORK_HOME}}`, never a
   literal home folder: scripts/install.py renders it as this machine's expanded absolute path.
-- Every agent sets `model: claude-opus-5-5` and `effort: high` as its default. A step that sends an
+- Every agent sets `model: claude-opus-5-6` and `effort: high` as its default. A step that sends an
   agent work that only gathers, lists or looks up, for a reader who checks the sourced result before
   acting, names Sonnet ("one task at high effort on Sonnet"); steps that trace causes or decisions,
   assess, size, design, review, triage or write code keep the agent's model. Every skill sets

@@ -4,7 +4,7 @@ description: Implements or reviews changes in a codebase to one shared standard,
 tools: Read, Grep, Glob, Edit, Write, Bash, mcp__github__pull_request_read, mcp__github__list_pull_requests, mcp__github__search_pull_requests
 mcpServers:
   - github
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 memory: user
 ---
