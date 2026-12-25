@@ -84,7 +84,7 @@ class RepositorySnapshot(Value):
     diagrams: dict[str, DiagramFolder]
     readme: TextFile
     claude_md: TextFile
-    shared_agent_rules: TextFile | None = None
+    shared_agent_rules: TextFile
     top_level_entries: tuple[str, ...] = ()
     tracked_text_files: tuple[TextFile, ...] = ()
     changes: ChangeSet | None = None
@@ -102,8 +102,7 @@ class RepositorySnapshot(Value):
             yield from (
                 (agent.definition, *text_files(agent.references)) if agent.definition else text_files(agent.references)
             )
-        if self.shared_agent_rules:
-            yield self.shared_agent_rules
+        yield self.shared_agent_rules
         yield from (bot.soul for bot in self.bots if bot.soul)
         yield self.claude_md
 

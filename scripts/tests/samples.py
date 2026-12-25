@@ -127,6 +127,7 @@ def valid_snapshot() -> RepositorySnapshot:
             diagrams={"alpha": diagram},
             readme=readme,
             claude_md=TextFile(path="CLAUDE.md", text=CLAUDE_MD),
+            shared_agent_rules=TextFile(path="agents/_shared/working-rules.md", text="## Shared rules\n"),
         )
     )
 

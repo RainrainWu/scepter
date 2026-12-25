@@ -55,7 +55,6 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         if link.target in state.missing_targets:
             warnings.append(f"{link.target} does not exist yet; the link will resolve once it does")
 
-    shared = "" if snapshot.shared_agent_rules is None else f"\n{snapshot.shared_agent_rules.text}"
     agents: list[RenderedAgent] = []
     for agent in snapshot.agents:
         source = f"{repository_root}/{agent.path}"
@@ -67,7 +66,9 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
             for folder, files in (("references", agent.references), ("assets", agent.assets))
             if files
         )
-        definition = (agent.definition.text + shared).replace(HOME_PLACEHOLDER, state.root)
+        definition = f"{agent.definition.text}\n{snapshot.shared_agent_rules.text}".replace(
+            HOME_PLACEHOLDER, state.root
+        )
         agents.append(RenderedAgent(name=agent.name, definition=definition, folders=folders))
 
     agents_folder = state.entry(AGENTS)

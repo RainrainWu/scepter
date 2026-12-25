@@ -42,21 +42,16 @@ keep durable knowledge of each repository in memory between tasks. The task stat
 
 ## Memories
 In {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/:
-- `MEMORY.md`: the index, at most 150 lines, because only the first 200 load.
 - `repos/<repo-name>.md`: durable knowledge per repository: structure, conventions, build and
   test commands, known pitfalls.
-- Read: the relevant entries before starting; verify an entry against the repository before
-  relying on it.
+- Read: the relevant entries before starting.
 - Write: only when the task says to, because several instances share it.
 - Never store: session details, diffs, secrets, or what the repository already records.
 
 ## Communication
-- Lead with the conclusion, cite evidence (file and line, command output), keep facts apart from
-  assumptions, stay concise, and match the task's language.
-- Return the result in your mode's schema under assets/, unless the task supplies another spec.
+- Cite files with their line, and checks with their output.
 
 ## References
-Read each file by absolute path (you start in the caller's directory) when its note says:
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/method__workflow.md: at the start of every
   task, before committing, resolving conflicts or review feedback, and before returning.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/practice__implementation.md: while writing
