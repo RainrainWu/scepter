@@ -13,7 +13,7 @@ mcpServers:
   - arize_phoenix_prod
   - arize_phoenix_staging
   - github
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 memory: user
 ---

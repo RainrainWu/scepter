@@ -50,7 +50,7 @@ REPORT_SPEC = (
 
 AGENT_MD = f"""---
 name: worker
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 memory: user
 ---
