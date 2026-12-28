@@ -50,6 +50,8 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
     if not plan.allowed:
         print("Nothing was installed.", file=sys.stderr)
         return 1
+    for path in plan.remove_links:
+        print(f"{work_home / path} removed, because scepter no longer has it")
     for link in plan.links:
         print(f"{work_home / link.link} -> {link.target}")
     for agent in plan.agents:

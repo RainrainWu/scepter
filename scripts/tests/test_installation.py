@@ -54,7 +54,7 @@ class TestPlan:
         assert [(link.link, link.target) for link in fresh.links] == [
             ("CLAUDE.md", "/repository/profile/CLAUDE.md"),
             ("output-specs.md", "/repository/profile/output-specs.md"),
-            ("skills", "/repository/skills"),
+            ("skills/alpha", "/repository/skills/alpha"),
         ]
         agent = fresh.agents[0]
         assert HOME_PLACEHOLDER not in agent.definition
@@ -99,10 +99,32 @@ class TestPlan:
         assert len(refused.problems) == 2
         assert "links outside this repository" in refused.problems[0]
 
+    def test_replaces_the_skills_symlink_of_earlier_versions(self):
+        seen_through_it: dict[str, Entry] = {"skills": Symlink(target="/repository/skills"), "skills/alpha": Folder()}
+        replaced = plan(state(seen_through_it))
+        assert replaced.allowed and replaced.replace_skills_symlink
+
+    @pytest.mark.parametrize("existing", [RegularFile(), Folder(), FOREIGN_SYMLINK])
+    def test_never_replaces_a_users_own_skill_of_the_same_name(self, existing):
+        refused = plan(state({"skills": Folder(), "skills/alpha": existing}))
+        assert len(refused.problems) == 1 and "/skills/alpha" in refused.problems[0]
+
+    def test_removes_only_its_own_links_to_skills_the_repository_dropped(self):
+        entries: dict[str, Entry] = {
+            "skills": Folder(),
+            "skills/gone": Symlink(target="/repository/skills/gone"),
+            "skills/renamed": Symlink(target="/repository/skills/alpha"),
+            "skills/mine": Symlink(target="/elsewhere/mine"),
+            "skills/synced": Folder(),
+        }
+        assert plan(state(entries)).remove_links == ("skills/gone",)
+
     def test_warns_about_a_missing_link_target(self):
-        warned = plan(WorkHomeState(root=WORK_HOME, missing_targets=("/repository/skills",)))
+        warned = plan(WorkHomeState(root=WORK_HOME, missing_targets=("/repository/profile/CLAUDE.md",)))
         assert warned.allowed
-        assert warned.warnings == ("/repository/skills does not exist yet; the link will resolve once it does",)
+        assert warned.warnings == (
+            "/repository/profile/CLAUDE.md does not exist yet; the link will resolve once it does",
+        )
 
     def test_skips_an_agent_without_a_definition(self):
         snapshot = valid_snapshot().replace(agents=(AgentFolder(name="empty", definition=None),))
@@ -208,7 +230,7 @@ class TestWorkHomeOnDisk:
         for _ in range(2):
             assert disk.install().allowed
         assert (disk.agents / MARKER).read_text() == "worker\n"
-        assert (disk.work_home / "skills").is_symlink()
+        assert os.readlink(disk.work_home / "skills" / "alpha") == str(disk.repository / "skills" / "alpha")
         assert (disk.agents / "worker" / "references").is_symlink()
         assert f"{disk.work_home}/agent-memory/worker/" in (disk.agents / "worker" / "worker.md").read_text()
         assert [path.name for path in disk.work_home.iterdir() if path.name.startswith(".")] == [], (
@@ -258,6 +280,19 @@ class TestWorkHomeOnDisk:
         assert disk.install().allowed
         assert not (disk.agents / "dropped").exists()
         assert (disk.repository / "agents" / "worker").is_dir(), "the repository is never touched"
+
+    def test_moves_what_claude_code_wrote_out_of_the_repository_and_drops_removed_skills(self, disk):
+        disk.work_home.mkdir()
+        skills = disk.work_home / "skills"
+        skills.symlink_to(disk.repository / "skills")
+        for name in ("synced", ".trash"):
+            (skills / name / "account").mkdir(parents=True)
+        assert disk.install().allowed
+        assert sorted(path.name for path in skills.iterdir()) == [".trash", "alpha", "synced"]
+        assert (skills / "synced" / "account").is_dir()
+        assert list((disk.repository / "skills").iterdir()) == []
+        disk.install(valid_snapshot().replace(skills=()))
+        assert sorted(path.name for path in skills.iterdir()) == [".trash", "synced"]
 
     def test_refuses_a_symlink_the_user_made(self, disk):
         mine = disk.base / "mine"

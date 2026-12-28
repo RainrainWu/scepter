@@ -22,16 +22,21 @@ from harness.entities.policy import AGENT_LINK_PREFIX, CRITERIA_FILE, CRITERIA_N
 from harness.use_cases.ports import CriteriaSource, LinkFolderTarget, RepositorySource, WorkHomeTarget
 
 
-def link_targets(repository_root: str) -> tuple[Link, ...]:
+def link_targets(snapshot: RepositorySnapshot, repository_root: str) -> tuple[Link, ...]:
+    """Skills are linked one by one, so what Claude Code writes in its skills folder stays out of the repository."""
     return (
         Link(link="CLAUDE.md", target=f"{repository_root}/profile/CLAUDE.md"),
         Link(link="output-specs.md", target=f"{repository_root}/profile/output-specs.md"),
-        Link(link="skills", target=f"{repository_root}/skills"),
+        *(Link(link=path, target=f"{repository_root}/{path}") for path in skill_paths(snapshot)),
     )
 
 
+def skill_paths(snapshot: RepositorySnapshot) -> tuple[str, ...]:
+    return tuple(f"{SKILLS}/{skill.name}" for skill in snapshot.skills if skill.skill_md is not None)
+
+
 def inspected_paths(snapshot: RepositorySnapshot) -> tuple[str, ...]:
-    paths = ["CLAUDE.md", "output-specs.md", "skills", AGENTS]
+    paths = ["CLAUDE.md", "output-specs.md", SKILLS, *skill_paths(snapshot), AGENTS]
     for name in snapshot.agent_names:
         paths += [f"{AGENTS}/{name}", f"{AGENTS}/{name}.md"]
     return tuple(paths)
@@ -43,17 +48,23 @@ def plan_installation(
     problems: list[str] = []
     warnings: list[str] = []
 
-    links = link_targets(repository_root)
-    for relative in (*(link.link for link in links), AGENTS):
+    links = link_targets(snapshot, repository_root)
+    # Earlier versions linked the whole skills folder; a path seen through that link is the repository's own.
+    replace_skills_symlink = isinstance(state.entry(SKILLS), Symlink)
+    checked = [link for link in links if not (replace_skills_symlink and link.link.startswith(f"{SKILLS}/"))]
+    for relative in (*(link.link for link in checked), SKILLS, AGENTS):
         existing = state.entry(relative)
         if isinstance(existing, Symlink) and not is_inside(existing.target, repository_root):
             problems.append(
                 f"{state.root}/{relative} links outside this repository, so it is not one this installer "
                 "made; move it aside and re-run"
             )
-    for link in links:
+    if isinstance(state.entry(SKILLS), RegularFile):
+        problems.append(f"{state.root}/{SKILLS} exists and is not a folder; move it aside and re-run")
+    for link in checked:
         if isinstance(state.entry(link.link), (RegularFile, Folder)):
             problems.append(f"{state.root}/{link.link} exists and is not a symlink; move it aside and re-run")
+    for link in links:
         if link.target in state.missing_targets:
             warnings.append(f"{link.target} does not exist yet; the link will resolve once it does")
 
@@ -98,12 +109,22 @@ def plan_installation(
                         f"has an agent named {rendered.name}; move it aside and re-run"
                     )
 
+    current = {link.link for link in links}
     return InstallPlan(
         links=links,
+        remove_links=tuple(
+            path
+            for path, entry in state.entries.items()
+            if path.startswith(f"{SKILLS}/")
+            and path not in current
+            and isinstance(entry, Symlink)
+            and entry.target == f"{repository_root}/{path}"
+        ),
         agents=tuple(agents),
         remove_agents=tuple(name for name in state.managed_agents if is_plain_folder_name(name)) if managed else (),
         # Earlier versions linked the whole agents folder; that link is replaced by a real folder.
         replace_agents_symlink=isinstance(agents_folder, Symlink),
+        replace_skills_symlink=replace_skills_symlink,
         problems=tuple(problems),
         warnings=tuple(warnings),
     )
@@ -111,10 +132,9 @@ def plan_installation(
 
 def folder_links(snapshot: RepositorySnapshot, work_home: str) -> tuple[Link, ...]:
     """The link for each skill and agent, through the work home, where the agents are rendered."""
-    skills = [skill.name for skill in snapshot.skills if skill.skill_md is not None]
     agents = [agent.name for agent in snapshot.agents if agent.definition is not None]
     return (
-        *(Link(link=f"{SKILLS}/{name}", target=f"{work_home}/{SKILLS}/{name}") for name in skills),
+        *(Link(link=path, target=f"{work_home}/{path}") for path in skill_paths(snapshot)),
         *(Link(link=f"{AGENTS}/{name}.md", target=f"{work_home}/{AGENTS}/{name}/{name}.md") for name in agents),
     )
 
@@ -194,7 +214,7 @@ class InstallService:
 
     def run(self) -> InstallPlan:
         snapshot = self._repository.snapshot()
-        targets = [link.target for link in link_targets(self._repository_root)]
+        targets = [link.target for link in link_targets(snapshot, self._repository_root)]
         state = self._work_home.inspect(inspected_paths(snapshot), targets)
         plan = plan_installation(snapshot, state, self._repository_root, self._criteria.criteria(CRITERIA_NAMES))
         if self._link_folder is not None:
