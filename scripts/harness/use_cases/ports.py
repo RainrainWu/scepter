@@ -13,6 +13,11 @@ class RepositorySource(Protocol):
         """Read the repository into a snapshot, without changes or a deny list."""
 
 
+class CriteriaSource(Protocol):
+    def criteria(self, names: Sequence[str]) -> str:
+        """Write the review criteria these bundles and rules name as one document."""
+
+
 class ChangeSource(Protocol):
     def changed_since(self, base: str) -> ChangeSet:
         """List the files changed since base, or say why that failed."""

@@ -51,10 +51,11 @@ class Link(Value):
 
 
 class RenderedAgent(Value):
-    """An agent definition with its placeholder replaced, and the repository folders its install links to by name."""
+    """An agent definition with its placeholder replaced, what its install links to by name, and imported criteria."""
 
     name: str
     definition: str
+    criteria: str | None = None
     folders: tuple[Link, ...] = ()
 
 

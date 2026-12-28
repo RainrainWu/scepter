@@ -4,12 +4,13 @@
 [project]
 name = "scepter"
 version = "0"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     "jsonschema>=4.26",
     "markdown-it-py>=4.3",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
+    "touchstone",
 ]
 
 [dependency-groups]
@@ -23,6 +24,10 @@ dev = [
 
 [tool.uv]
 package = false
+
+# The review criteria; uv.lock pins the commit, and `uv lock --upgrade-package touchstone` moves it.
+[tool.uv.sources]
+touchstone = { git = "https://github.com/RainrainWu/touchstone" }
 
 [tool.pytest.ini_options]
 pythonpath = ["scripts"]

@@ -252,6 +252,13 @@ class TestAgents:
             check_agents(with_agent(snapshot, assets={}))
         )
 
+    def test_linking_a_file_beside_the_definition_that_no_install_writes(self, snapshot):
+        def link(name: str) -> str:
+            return f"{AGENT_MD}- {HOME_PLACEHOLDER}/agents/worker/{name}: before a verdict.\n"
+
+        assert agent_findings(snapshot, link("review-criteria.md")) == []
+        assert "links criteria.md, which does not exist" in agent_findings(snapshot, link("criteria.md"))
+
     def test_wrong_effort_and_memory(self, snapshot):
         found = agent_findings(
             snapshot, AGENT_MD.replace("effort: high", "effort: max").replace("memory: user", "memory: project")

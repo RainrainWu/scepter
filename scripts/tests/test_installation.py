@@ -21,15 +21,17 @@ from harness.entities.installation import (
     WorkHomeState,
 )
 from harness.entities.model import AgentFolder, RepositorySnapshot
-from harness.entities.policy import HOME_PLACEHOLDER
+from harness.entities.policy import CRITERIA_FILE, CRITERIA_NAMES, HOME_PLACEHOLDER
 from harness.use_cases.install import InstallService, inspected_paths, plan_installation, plan_linking
-from tests.samples import StaticRepository, valid_snapshot
+from tests.samples import AGENT_MD, StaticCriteria, StaticRepository, valid_snapshot, with_agent_md
 
 REPOSITORY = "/repository"
 WORK_HOME = "/work & home"
 OWN_SYMLINK = Symlink(target="/repository/agents")
 FOREIGN_SYMLINK = Symlink(target="/elsewhere/agents")
 LINK_FOLDER = "/other"
+CRITERIA = "# Review criteria\n"
+IMPORTING_AGENT_MD = f"{AGENT_MD}- {HOME_PLACEHOLDER}/agents/worker/{CRITERIA_FILE}: before a verdict.\n"
 SKILL_LINK = ("skills/alpha", f"{WORK_HOME}/skills/alpha")
 AGENT_LINK = ("agents/worker.md", f"{WORK_HOME}/agents/worker/worker.md")
 
@@ -42,7 +44,7 @@ def state(entries: dict[str, Entry] | None = None, managed: Iterable[str] | None
 
 
 def plan(work_home: WorkHomeState) -> InstallPlan:
-    return plan_installation(valid_snapshot(), work_home, REPOSITORY)
+    return plan_installation(valid_snapshot(), work_home, REPOSITORY, CRITERIA)
 
 
 class TestPlan:
@@ -64,8 +66,13 @@ class TestPlan:
 
     def test_appends_the_shared_rules_to_every_agent(self):
         rules = TextFile(path="agents/_shared/working-rules.md", text=f"See {HOME_PLACEHOLDER}.\n")
-        shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY)
+        shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY, CRITERIA)
         assert shared.agents[0].definition.endswith(f"when returning.\n\nSee {WORK_HOME}.\n")
+
+    def test_gives_the_criteria_only_to_an_agent_that_links_them(self):
+        importing = with_agent_md(valid_snapshot(), IMPORTING_AGENT_MD)
+        assert plan_installation(importing, state(), REPOSITORY, CRITERIA).agents[0].criteria == CRITERIA
+        assert plan(state()).agents[0].criteria is None
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
         refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))
@@ -99,7 +106,7 @@ class TestPlan:
 
     def test_skips_an_agent_without_a_definition(self):
         snapshot = valid_snapshot().replace(agents=(AgentFolder(name="empty", definition=None),))
-        skipped = plan_installation(snapshot, state(), REPOSITORY)
+        skipped = plan_installation(snapshot, state(), REPOSITORY, CRITERIA)
         assert skipped.agents == ()
         assert "which has no empty.md" in skipped.warnings[0]
 
@@ -181,9 +188,12 @@ class Disk:
         self.work_home = base / "work"
         self.agents = self.work_home / "agents"
 
-    def install(self) -> InstallPlan:
+    def install(self, snapshot: RepositorySnapshot | None = None) -> InstallPlan:
         service = InstallService(
-            StaticRepository(valid_snapshot()), FilesystemWorkHome(self.work_home), str(self.repository)
+            StaticRepository(snapshot or valid_snapshot()),
+            StaticCriteria(),
+            FilesystemWorkHome(self.work_home),
+            str(self.repository),
         )
         return service.run()
 
@@ -204,6 +214,13 @@ class TestWorkHomeOnDisk:
         assert [path.name for path in disk.work_home.iterdir() if path.name.startswith(".")] == [], (
             "no staging folder or temporary link is left behind"
         )
+
+    def test_writes_the_criteria_and_removes_them_when_no_longer_linked(self, disk):
+        criteria = disk.agents / "worker" / CRITERIA_FILE
+        disk.install(with_agent_md(valid_snapshot(), IMPORTING_AGENT_MD))
+        assert criteria.read_text() == " ".join(CRITERIA_NAMES)
+        disk.install()
+        assert not criteria.exists()
 
     def test_takes_over_a_shell_install_and_keeps_other_agents(self, disk):
         (disk.agents / "worker").mkdir(parents=True)
@@ -288,6 +305,7 @@ class LinkedDisk(Disk):
     def link(self, snapshot: RepositorySnapshot | None = None, folder: Path | None = None) -> InstallPlan:
         return InstallService(
             StaticRepository(snapshot or valid_snapshot()),
+            StaticCriteria(),
             FilesystemWorkHome(self.work_home),
             str(self.repository),
             FilesystemLinkFolder(folder or self.folder),

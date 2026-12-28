@@ -18,8 +18,8 @@ from harness.entities.installation import (
     WorkHomeState,
 )
 from harness.entities.model import RepositorySnapshot
-from harness.entities.policy import HOME_PLACEHOLDER
-from harness.use_cases.ports import LinkFolderTarget, RepositorySource, WorkHomeTarget
+from harness.entities.policy import AGENT_LINK_PREFIX, CRITERIA_FILE, CRITERIA_NAMES, HOME_PLACEHOLDER
+from harness.use_cases.ports import CriteriaSource, LinkFolderTarget, RepositorySource, WorkHomeTarget
 
 
 def link_targets(repository_root: str) -> tuple[Link, ...]:
@@ -37,7 +37,9 @@ def inspected_paths(snapshot: RepositorySnapshot) -> tuple[str, ...]:
     return tuple(paths)
 
 
-def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, repository_root: str) -> InstallPlan:
+def plan_installation(
+    snapshot: RepositorySnapshot, state: WorkHomeState, repository_root: str, criteria: str
+) -> InstallPlan:
     problems: list[str] = []
     warnings: list[str] = []
 
@@ -69,7 +71,15 @@ def plan_installation(snapshot: RepositorySnapshot, state: WorkHomeState, reposi
         definition = f"{agent.definition.text}\n{snapshot.shared_agent_rules.text}".replace(
             HOME_PLACEHOLDER, state.root
         )
-        agents.append(RenderedAgent(name=agent.name, definition=definition, folders=folders))
+        imports_criteria = f"{AGENT_LINK_PREFIX}{agent.name}/{CRITERIA_FILE}" in agent.definition.text
+        agents.append(
+            RenderedAgent(
+                name=agent.name,
+                definition=definition,
+                criteria=criteria if imports_criteria else None,
+                folders=folders,
+            )
+        )
 
     agents_folder = state.entry(AGENTS)
     managed = state.agents_managed
@@ -171,11 +181,13 @@ class InstallService:
     def __init__(
         self,
         repository: RepositorySource,
+        criteria: CriteriaSource,
         work_home: WorkHomeTarget,
         repository_root: str,
         link_folder: LinkFolderTarget | None = None,
     ) -> None:
         self._repository = repository
+        self._criteria = criteria
         self._work_home = work_home
         self._repository_root = repository_root
         self._link_folder = link_folder
@@ -184,7 +196,7 @@ class InstallService:
         snapshot = self._repository.snapshot()
         targets = [link.target for link in link_targets(self._repository_root)]
         state = self._work_home.inspect(inspected_paths(snapshot), targets)
-        plan = plan_installation(snapshot, state, self._repository_root)
+        plan = plan_installation(snapshot, state, self._repository_root, self._criteria.criteria(CRITERIA_NAMES))
         if self._link_folder is not None:
             link_state = self._link_folder.inspect(inspected_link_paths(snapshot, state.root))
             plan = plan.replace(linking=plan_linking(snapshot, link_state, state.root))

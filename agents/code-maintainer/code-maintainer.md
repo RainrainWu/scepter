@@ -60,9 +60,10 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/:
   shaping a change, and before changing a dependency.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/method__verification.md: before running the
   project's checks or tests, and when judging their results.
-- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__violations.md,
-  {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__quality.md: before a review
-  verdict and readiness, and before adding a dependency, type, helper or module.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/review-criteria.md: before a review verdict, and
+  before adding a dependency, type, helper or module.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__readiness.md: with it, to
+  review.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/assets/implement.schema.json,
   {{CLAUDE_WORK_HOME}}/agents/code-maintainer/assets/review.schema.json: before returning, in that
   mode.
