@@ -13,6 +13,7 @@ from harness.entities.policy import (
     AGENT_MEMORY,
     AGENT_MODEL,
     AGENT_SECTIONS,
+    CRITERIA_FILE,
 )
 from harness.entities.rules.references import check_reference
 from harness.entities.rules.sections import check_body, check_links, check_rule_forms, folder_files
@@ -57,9 +58,12 @@ def check_agent(
     linked |= {
         f"assets/{name}" for name in re.findall(re.escape(prefix) + r"assets/([\w-]+(?:\.[a-z]+)+)", definition.text)
     }
-    yield from check_links(
-        document, agent.path, linked, folder_files(agent.references, agent.assets), lambda file: f" as {prefix}{file}"
-    )
+    present = folder_files(agent.references, agent.assets)
+    # A file beside the definition exists only once installed, and the installer writes no other than the criteria.
+    beside = set(re.findall(re.escape(prefix) + r"([\w-]+\.md)", definition.text))
+    linked |= beside
+    present |= beside & {CRITERIA_FILE}
+    yield from check_links(document, agent.path, linked, present, lambda file: f" as {prefix}{file}")
     yield from check_specs(snapshot, agent.path, agent.assets, "mode")
     for name in sorted(agent.references):
         reference = agent.references[name]

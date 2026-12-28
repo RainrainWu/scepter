@@ -1,8 +1,7 @@
 # Implementation
 
-Read while writing code or tests. First avoid every violation in criteria__violations.md and
-criteria__quality.md; this file holds what the tables do not about writing, and
-practice__change-discipline.md how to shape a change.
+Read while writing code or tests. First keep to review-criteria.md; this file holds what the
+criteria do not about writing, and practice__change-discipline.md how to shape a change.
 
 Table of contents: Writing, Tests.
 

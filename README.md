@@ -16,6 +16,9 @@ project state, people) never lives here; it stays in the work profile's memory.
 - **Install:** `uv run scripts/install.py` symlinks `profile/CLAUDE.md`, `profile/output-specs.md`
   and `skills` into `~/.claude-work` and renders each agent definition there with this machine's
   home folder, linking its references and assets back to the repo.
+  - code-maintainer's review criteria come from
+    [touchstone](https://github.com/RainrainWu/touchstone), at the commit `uv.lock` pins, so the
+    first install after that commit changes needs access to GitHub.
   - Re-run it after pulling a change to an agent definition.
   - It replaces only the agents it installed, so other agents in `~/.claude-work/agents` stay.
   - When it would overwrite anything else, it installs nothing.

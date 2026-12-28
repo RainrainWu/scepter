@@ -1,6 +1,6 @@
 """A valid repository in memory, and helpers to change one part of it, shared by the tests."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 
 from harness.adapters.json_schema import JsonSchemaReader
 from harness.adapters.markdown import MarkdownReader
@@ -159,6 +159,13 @@ def messages(findings: Iterable[Finding]) -> list[str]:
 
 def places(findings: Iterable[Finding]) -> list[tuple[str, int]]:
     return [(finding.path, finding.line) for finding in findings]
+
+
+class StaticCriteria:
+    """A criteria source that writes the names it is asked for."""
+
+    def criteria(self, names: Sequence[str]) -> str:
+        return " ".join(names)
 
 
 class StaticRepository:

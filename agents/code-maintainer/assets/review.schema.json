@@ -70,7 +70,8 @@
   },
   "$defs": {
     "category": {
-      "enum": ["Consistency", "Security", "Function", "Practice", "Verification", "Interface", "Utility"]
+      "enum": ["Consistency", "Security", "Function", "Practice", "Verification", "Interface", "Observability", "Data",
+               "Infrastructure"]
     },
     "finding": {
       "type": "object",
@@ -80,6 +81,11 @@
       ],
       "properties": {
         "category": { "title": "Category", "$ref": "#/$defs/category" },
+        "rule": {
+          "title": "Rule",
+          "type": "string",
+          "description": "Its name in the criteria, such as function/regression; left out when no rule names it."
+        },
         "change": { "title": "Change", "type": "string", "description": "With several changes." },
         "file": { "title": "File", "type": "string" },
         "line": { "title": "Line", "type": "integer", "minimum": 1 },

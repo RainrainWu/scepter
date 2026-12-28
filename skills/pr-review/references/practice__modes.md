@@ -30,7 +30,7 @@ The caller's own pull request, before asking for reviewers.
 
 ## Peer
 
-Someone else's pull request. code-maintainer applies its own violation tables; the focus is:
+Someone else's pull request. code-maintainer applies its own review criteria; the focus is:
 - Correctness against what the description and ticket say, and the risks that block a merge:
   security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
@@ -45,11 +45,8 @@ An automated version bump. tech-scout analyzes the versions; the focus for code-
 
 ## Infrastructure changes
 
-In any mode, when the change touches infrastructure code or workflow definitions:
-- Every module source and action reference is pinned to a reference that exists.
-- Every input passed is one the source accepts at that pinned reference.
-- A change to one environment comes with the same change to its counterparts, or says why not.
-  Read the repository's environment layout from memory.
+In any mode, when the change touches infrastructure code or workflow definitions, read the
+repository's environment layout from memory, and pass it with the review task.
 
 ## Large pull requests
 

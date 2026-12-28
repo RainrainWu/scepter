@@ -1,8 +1,8 @@
 # Change discipline
 
-Read before shaping a change and before changing a dependency. First avoid every violation in
-criteria__violations.md and criteria__quality.md; this file holds what the tables do not about how
-to change code and its dependencies.
+Read before shaping a change and before changing a dependency. First keep to
+review-criteria.md; this file holds what the criteria do not about how to change code and its
+dependencies.
 
 Table of contents: Change discipline, Dependency changes.
 

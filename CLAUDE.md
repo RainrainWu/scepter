@@ -24,8 +24,9 @@ scepter/
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
 │   ├── install.py                 # Entry point: links profile and skills into ~/.claude-work,
-│   │                              # renders agents; --link-into <folder> also links each skill and
-│   │                              # agent there; run with uv from the repository root
+│   │                              # renders agents, writes touchstone's review criteria;
+│   │                              # --link-into <folder> also links each skill and agent there;
+│   │                              # run with uv from the repository root
 │   ├── harness/                   # Clean Architecture's rings: entities (rules/ holds pure
 │   │                              # functions), use_cases, adapters, entrypoints; imports point
 │   │                              # inward and are absolute (harness.<layer>.<module>); every
@@ -140,6 +141,11 @@ scepter/
   reference with two sections or more ends its opening with `Table of contents: A, B (B1, B2), C.`,
   its level-two headings in order with their level-three headings, so its first lines show its
   outline; a heading holds no comma.
+- Review criteria live in touchstone (https://github.com/RainrainWu/touchstone), never here: change
+  a rule there, then run `uv lock --upgrade-package touchstone`. The installer writes the bundles
+  scripts/harness/entities/policy.py names beside the definition of each agent that links
+  `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/review-criteria.md`. The review specs of code-maintainer
+  and pr-review list touchstone's categories.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
   structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
   Instructions about it go in SKILL.md, the agent definition or references/. An agent's result is
