@@ -1,7 +1,5 @@
 .claude/settings.local.json
 .DS_Store
-# Claude Code syncs the account's own skills here through the ~/.claude-work/skills link.
-/skills/synced/
 # Added by code-review-graph
 .code-review-graph/
 .archify/

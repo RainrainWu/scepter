@@ -23,7 +23,7 @@ scepter/
 │       └── <skill-name>/<mode>.json, <mode>.svg  # Archify source and its dark export
 ├── scripts/
 │   ├── check.py                   # Entry point: checks the rules below that a tool can decide
-│   ├── install.py                 # Entry point: links profile and skills into ~/.claude-work,
+│   ├── install.py                 # Entry point: links profile and each skill to ~/.claude-work,
 │   │                              # renders agents, writes touchstone's review criteria;
 │   │                              # --link-into <folder> also links each skill and agent there;
 │   │                              # run with uv from the repository root

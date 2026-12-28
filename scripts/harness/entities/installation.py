@@ -84,9 +84,11 @@ class InstallPlan(Value):
     """Everything an install does, decided before anything is written; any problem refuses it all."""
 
     links: tuple[Link, ...] = ()
+    remove_links: tuple[str, ...] = ()
     agents: tuple[RenderedAgent, ...] = ()
     remove_agents: tuple[str, ...] = ()
     replace_agents_symlink: bool = False
+    replace_skills_symlink: bool = False
     linking: LinkPlan | None = None
     problems: tuple[str, ...] = ()
     warnings: tuple[str, ...] = ()

@@ -91,12 +91,6 @@ class TestFilesystem:
         assert list(agent.references) == ["notes.txt"]
         assert agent.assets == {"logo.png": None}
 
-    def test_leaves_out_the_skills_claude_code_syncs(self, base):
-        minimal_repository(base)
-        write(base / "skills" / "alpha" / "SKILL.md", "")
-        write(base / "skills" / "synced" / "account" / "other" / "SKILL.md", "")
-        assert FilesystemRepository(base, lambda: ()).snapshot().skill_names == ("alpha",)
-
     def test_reads_every_diagram_folder_with_or_without_a_skill(self, base):
         minimal_repository(base)
         (base / "skills" / "alpha").mkdir()

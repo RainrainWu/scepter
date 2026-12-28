@@ -6,9 +6,6 @@ from pathlib import Path
 from harness.entities.files import FolderFiles, TextFile
 from harness.entities.model import AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder
 
-# Claude Code syncs the account's own skills into this folder; .gitignore keeps it out of the repository.
-SYNCED_SKILLS = "synced"
-
 
 class FilesystemRepository:
     """Implements RepositorySource. tracked_paths lists the files git tracks, for the work-content scan."""
@@ -19,7 +16,7 @@ class FilesystemRepository:
 
     def snapshot(self) -> RepositorySnapshot:
         return RepositorySnapshot(
-            skills=tuple(self.skill(name) for name in self.folders("skills") if name != SYNCED_SKILLS),
+            skills=tuple(self.skill(name) for name in self.folders("skills")),
             agents=tuple(self.agent(name) for name in self.folders("agents")),
             bots=tuple(self.bot(name) for name in self.folders("bots")),
             diagrams={name: self.diagrams(name) for name in self.folders("docs/skills")},

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from harness.entities.installation import (
     AGENTS,
+    SKILLS,
     Entry,
     Folder,
     InstallPlan,
@@ -27,6 +28,8 @@ MARKER = ".managed-by-install"
 LEGACY_MARKER = ".managed-by-install-sh"
 # A folder an install linked into holds this file: a JSON object of each link and the target it wrote.
 LINK_RECORD = ".linked-by-scepter-install.json"
+# The folders Claude Code keeps the account's own skills in, inside the skills folder.
+CLAUDE_CODE_FOLDERS = ("synced", ".trash")
 
 
 class FilesystemWorkHome:
@@ -37,9 +40,11 @@ class FilesystemWorkHome:
 
     def inspect(self, paths: Sequence[str], targets: Sequence[str]) -> WorkHomeState:
         marker = find_marker(self._root)
+        skills = self._root / SKILLS
+        installed = [f"{SKILLS}/{path.name}" for path in skills.iterdir()] if read_entry(skills) == Folder() else []
         return WorkHomeState(
             root=str(self._root),
-            entries={path: read_entry(self._root / path) for path in paths},
+            entries={path: read_entry(self._root / path) for path in (*paths, *installed)},
             agents_managed=marker is not None,
             managed_agents=()
             if marker is None
@@ -48,7 +53,12 @@ class FilesystemWorkHome:
         )
 
     def apply(self, plan: InstallPlan) -> None:
-        self._root.mkdir(parents=True, exist_ok=True)
+        skills = self._root / SKILLS
+        if plan.replace_skills_symlink:
+            unlink_skills_folder(skills)
+        skills.mkdir(parents=True, exist_ok=True)
+        for path in plan.remove_links:
+            (self._root / path).unlink()
         for link in plan.links:
             replace_symlink(self._root / link.link, link.target)
         # Everything is rendered before the installed agents are touched, so a failed render leaves them as they were.
@@ -149,6 +159,16 @@ def replace_symlink(link: Path, target: str) -> None:
     temporary.unlink(missing_ok=True)
     temporary.symlink_to(target)
     os.replace(temporary, link)
+
+
+def unlink_skills_folder(link: Path) -> None:
+    """Turn a link to the whole skills folder into a real folder, with what Claude Code wrote through it."""
+    linked = link.resolve()
+    link.unlink()
+    link.mkdir()
+    for name in CLAUDE_CODE_FOLDERS:
+        if (linked / name).is_dir():
+            shutil.move(linked / name, link / name)
 
 
 def remove_agent(path: Path) -> None:
