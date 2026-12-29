@@ -1,15 +1,13 @@
 # Review readiness
 
-What a review adds to review-criteria.md, and the readiness of each change. Read it with those
-criteria, before a review verdict.
+What a review records beyond review-criteria.md, and the readiness of each change. Read it with
+those criteria, before a review verdict.
 
 Table of contents: Beyond the criteria, Readiness.
 
 ## Beyond the criteria
 
-- Read the plan, then the diff, then the code around it, and go through every rule before ranking.
-- The precedent of a consistency finding: a convention stated in the repository's instructions or
-  your memory first, else the nearest modules.
+- A convention in your memory counts as one the repository states.
 - Report reach (function, module, shared interface, stored data) and whether others will copy it.
 - When the owner points out a missed break, record the convention in the repository's notes in
   memory.

@@ -1,18 +1,14 @@
 """Tests for the adapters and the command lines, on temporary folders and git repositories."""
 
-import json
-import re
 import subprocess
 from pathlib import Path
 
 import pytest
 
-from harness.adapters.criteria import TouchstoneCriteria
 from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
 from harness.entities.model import DenyListTerms, DenyListUnusable
-from harness.entities.policy import CRITERIA_NAMES
 from harness.entrypoints import check, install
 
 
@@ -35,17 +31,6 @@ def minimal_repository(root: Path) -> Path:
     write(root / "profile" / "CLAUDE.md", "")
     write(root / "profile" / "output-specs.md", "")
     return root
-
-
-class TestCriteria:
-    def test_the_review_specs_list_every_category_of_the_criteria(self):
-        root = Path(__file__).resolve().parents[2]
-        categories = re.findall(r"^## (.+)$", TouchstoneCriteria().criteria(CRITERIA_NAMES), re.MULTILINE)
-        agent = json.loads((root / "agents/code-maintainer/assets/review.schema.json").read_text(encoding="utf-8"))
-        skill = json.loads((root / "skills/pr-review/assets/review.schema.json").read_text(encoding="utf-8"))
-        record = skill["properties"]["pull_requests"]["items"]["properties"]["concern_categories"]
-        assert set(agent["$defs"]["category"]["enum"]) == set(categories)
-        assert set(record["items"]["enum"]) == set(categories)
 
 
 class TestGit:

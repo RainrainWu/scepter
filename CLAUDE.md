@@ -144,8 +144,9 @@ scepter/
 - Review criteria live in touchstone (https://github.com/RainrainWu/touchstone), never here: change
   a rule there, then run `uv lock --upgrade-package touchstone`. The installer writes the bundles
   scripts/harness/entities/policy.py names beside the definition of each agent that links
-  `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/review-criteria.md`. The review specs of code-maintainer
-  and pr-review list touchstone's categories.
+  `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/review-criteria.md`. Files here hold only what a review
+  does with the findings (effort, readiness, labels, records), never a rule, its severity or a
+  category.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
   structure only: fields, order, allowed values, limits, and `x-render` where layout must be exact.
   Instructions about it go in SKILL.md, the agent definition or references/. An agent's result is

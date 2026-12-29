@@ -15,22 +15,10 @@ Table of contents: Levels, Recurring findings, Suggested verdict.
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
 | nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. |
 
-A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings
-become concerns.
-
-Label a finding by its impact, never by its kind: the same kind of finding can take any level.
-Self mode is the one exception: references/practice__modes.md makes a convention break with a
-precedent a concern.
-
-| Finding | concern | suggestion | nit |
-|---|---|---|---|
-| An extra package doing what an installed one does | The two treat the same public payload differently. | Shared code adopts it, and others will copy it. | A one-off script uses it. |
-| Code outside the module that owns its concern | It creates an import cycle or inverts the layers. | The next change will look for it in the wrong place. | Only its file placement differs. |
-| A missing or wrong type annotation | A wrong annotation on a public interface misleads its callers. | A new public function has none where its siblings do. | A local helper inside a test. |
-
-A departure from the repository's settled way that others will copy is at least a suggestion,
-because a pattern left in place gets copied again. Link its precedent in the comment. When the
-nearest modules do it both ways, ask which to follow instead.
+code-maintainer's must-fix findings become concerns, its should-fix findings suggestions, or nits
+when only polish is left, and its questions stay questions. Self mode has one exception, in
+references/practice__modes.md. A finding others are likely to copy is never a nit. A concern without
+a concrete situation and harm is a question. Link a finding's precedent in the comment.
 
 ## Recurring findings
 
