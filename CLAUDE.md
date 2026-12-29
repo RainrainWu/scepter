@@ -142,10 +142,11 @@ scepter/
   its level-two headings in order with their level-three headings, so its first lines show its
   outline; a heading holds no comma.
 - The violations a code review looks for live in touchstone
-  (https://github.com/RainrainWu/touchstone), never here: change one there, then run
-  `uv lock --upgrade-package touchstone`. How to judge with them, and what a review does with the
-  findings, stays here. scripts/harness/entities/policy.py selects them by `include` and `exclude`,
-  as touchstone's action does, and the installer writes them beside each agent that links
+  (https://github.com/RainrainWu/touchstone), never here: what each is, what it leads to and how to
+  handle it. Change one there, then run `uv lock --upgrade-package touchstone`. How much a violation
+  matters here stays here: its impact and reach, its comment label, and when a change is sent back.
+  scripts/harness/entities/policy.py selects them by `include` and `exclude`, as touchstone's action
+  does, and the installer writes them beside each agent that links
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/review-criteria.md`. The review specs of code-maintainer
   and pr-review list touchstone's categories.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding
