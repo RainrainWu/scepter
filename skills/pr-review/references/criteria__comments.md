@@ -11,12 +11,14 @@ Table of contents: Levels, Recurring findings, Suggested verdict.
 | Label | When | Length |
 |---|---|---|
 | concern | An objective, concrete risk: in a situation you can name, something breaks and causes a harm you can name. | Two or three sentences. |
+| check | A must-check finding: the change alone cannot tell, and the author has to confirm before merging. | One or two sentences: what to confirm. |
 | suggestion | Nothing is seriously wrong, but a known, objectively better way exists. | One or two sentences: the alternative and its benefit. |
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
 | nit | A small polish, such as a name that breaks the local pattern. | One line, marked optional. |
 
-A must-fix finding from code-maintainer is always a concern, for the harm its rule states. Any other
-concern without a concrete situation and harm is a question.
+A must-fix finding from code-maintainer is always a concern, for the harm its rule states, and
+a must-check is always a check. Any other concern without a concrete situation and harm is a
+question.
 
 Label every other finding by its impact, never by its kind: the same kind can take any level. Self
 mode is the one exception: references/practice__modes.md makes a convention break with a
@@ -42,7 +44,7 @@ its level's length, and never mention the proposal in it.
 ## Suggested verdict
 
 - Request changes when there is at least one concern.
-- Comment when there are suggestions or questions but no concern.
+- Comment when there are checks, suggestions or questions but no concern.
 - Approve when there is nothing, or only nits.
 - In self mode, approve means ready to ask for reviewers.
 - In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only

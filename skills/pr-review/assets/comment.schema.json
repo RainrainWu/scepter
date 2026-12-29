@@ -7,7 +7,7 @@
   "properties": {
     "file": { "type": "string" },
     "line": { "type": "integer", "minimum": 1 },
-    "label": { "enum": ["concern", "suggestion", "question", "nit"] }
+    "label": { "enum": ["concern", "check", "suggestion", "question", "nit"] }
   },
   "oneOf": [
     {
@@ -21,6 +21,16 @@
       },
       "required": ["what_breaks", "impact", "idea"],
       "x-render": "🔴 **concern**\n\n{{what_breaks}}\n\n{{impact}}\n\n{{idea}}\n\n{{#references}}- {{.}}\n{{/references}}"
+    },
+    {
+      "title": "check",
+      "properties": {
+        "label": { "const": "check" },
+        "relies_on": { "type": "string", "description": "What the change relies on that it cannot show." },
+        "confirm": { "type": "string", "description": "What to confirm before merging, asked as a question." }
+      },
+      "required": ["relies_on", "confirm"],
+      "x-render": "☑️ **check**\n\n{{relies_on}}\n\n{{confirm}}"
     },
     {
       "title": "suggestion",

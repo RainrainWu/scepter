@@ -28,8 +28,9 @@ Table of contents: Commit messages, Pull requests, Questions for the owner.
 - Caveats hold what the people who review, merge and deploy need beyond the code change: the merge
   order of a stack or of pull requests in other repositories, the deployment order, a flag to
   switch, a migration or manual step after merging, and where a new secret or key is stored (the
-  store and the key's name, never its value). Take them from the ticket, the design spec and the
-  change; leave the section out when there is none, and never repeat the Summary in it.
+  store and the key's name, never its value). Take them from the ticket, the design spec, the
+  change and the review's must-check items; leave the section out when there is none, and never
+  repeat the Summary in it.
 
 ## Questions for the owner
 

@@ -25,7 +25,7 @@
         "per_round": {
           "title": "Findings per round",
           "type": "array",
-          "items": { "type": "string", "description": "Round <number>: <each pull request's readiness, must-fix items, should-fix items and questions>" }
+          "items": { "type": "string", "description": "Round <number>: <each pull request's readiness, must-fix items, should-fix items, must-check items and questions>" }
         },
         "final_check_results": { "title": "Final check results", "enum": ["passed", "failed"],
                                  "description": "The combined check that continuous integration runs." }

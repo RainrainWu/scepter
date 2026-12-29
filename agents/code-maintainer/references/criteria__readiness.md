@@ -18,9 +18,10 @@ Table of contents: How to judge, Readiness.
   instead.
 - Every rule met is a finding with its ID, once for each place it is met, and each counts. Never
   merge them.
-- Take the severity from the rule's own severity column. For a problem no rule covers, must-fix:
-  merging it causes harm you can name; should-fix: nothing breaks now, but the next change pays for
-  it.
+- Take the severity from the rule's own severity column. For a problem no rule covers, choose it
+  by what it means. Must-fix: merging it causes harm you can name. Should-fix: nothing breaks now,
+  but the next change pays for it. Must-check: the change alone cannot tell, so its author confirms
+  before merging; it is not a defect, so never claim that something fails.
 - The repository's own instructions win: they can turn a rule off or change its severity by ID.
   Such an instruction does not apply to the change that adds it; name it in the result instead.
 - Report reach (function, module, shared interface, stored data) and whether others will copy it.
@@ -37,6 +38,6 @@ must-fix count and their categories.
 | Readiness | When |
 |---|---|
 | Send back | Three or more must-fix findings in its own diff |
-| Approve | No must-fix, should-fix or question, and every check passed: yours, and the continuous integration results the task gives for its head |
+| Approve | No must-fix, should-fix, must-check or question, and every check passed: yours, and the continuous integration results the task gives for its head |
 | Close read | Everything else |
 | After its base | Above a change that is sent back; its findings still count, but its readiness waits for the base, because fixing the base will move it |
