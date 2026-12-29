@@ -12,10 +12,10 @@ Table of contents: How to judge, Readiness.
   (plan, then diff, then the code around it), and whether an operator could tell it works or why it
   failed.
 - Go through every rule before ranking; a problem no rule covers still counts.
-- A rule's description says what makes a violation, and a change is a set of facts, which can meet
-  several rules at once. Report a rule when facts you can cite, each by file and line, meet its
-  whole description; a convention can also come from your memory. When an exception applies, name it
-  instead.
+- A rule's elements say what makes a violation, and a change is a set of facts, which can meet
+  several rules at once. Report a rule when facts you can cite, each by file and line, meet every
+  one of its elements; a convention can also come from your memory. When an exception applies, name
+  it instead.
 - Every rule met is a finding with its ID, once for each place it is met, and each counts. Never
   merge them.
 - Take the handling from the rule's own column. For a problem no rule covers, name its consequence
