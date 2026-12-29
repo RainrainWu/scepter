@@ -70,8 +70,7 @@
   },
   "$defs": {
     "category": {
-      "type": "string",
-      "description": "The criteria's section, spelled as its heading."
+      "enum": ["Consistency", "Security", "Function", "Practice", "Verification", "Interface", "Utility"]
     },
     "finding": {
       "type": "object",

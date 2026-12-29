@@ -30,10 +30,14 @@ of them is opened or pushed. Give the review instance:
 - the whole stack's diff against the default branch, as context only, so a change that only makes
   sense with another, or a later branch that undoes an earlier one, is visible;
 - the results of the combined check that continuous integration runs, on each branch's head;
-- this focus: whatever a reviewer would ask about, small findings included, by the instance's own
-  review criteria;
-- the strictest standard, as for code the owner writes: a consistency finding is reported whatever
-  its impact;
+- this focus: the repository's own instructions, such as its CLAUDE.md files and contributing
+  guide, as review criteria; every ticket requirement covered and nothing unrelated; tests for new
+  behavior and fixes, with passing checks; readable names and structure; unexplained choices,
+  missing context and leftover debugging code; style a configured linter or formatter enforces is
+  skipped;
+- the strictest standard, as for code the owner writes: a departure from what the repository
+  already settled that cites its precedent is a finding whatever its impact; one about a split
+  convention is a question;
 - in a round a watch cycle started, each AI review comment with how the implementation instance
   judged it: fixed, rejected with evidence, outside the ticket, or a question; a judgment the review
   overturns is a must-fix item;
