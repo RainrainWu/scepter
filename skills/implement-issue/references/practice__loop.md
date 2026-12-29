@@ -42,7 +42,7 @@ of them is opened or pushed. Give the review instance:
   judged it: fixed, rejected with evidence, outside the ticket, or a question; a judgment the review
   overturns is a must-fix item;
 - the instruction to attribute each finding and question to the pull request whose diff introduced
-  the line, the lowest one when it spans several, and to return each one's readiness.
+  the line, the lowest one when it spans several.
 
 ## Failing checks
 

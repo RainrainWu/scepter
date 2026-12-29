@@ -1486,8 +1486,8 @@ opened. The complete license is preserved in
           <text x="614.8" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="128">change, checks, commit</text>
         </g>
 
-        <g id="node-rev" data-node-id="rev" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, full local review · atlas band, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="full local review · atlas band" data-node-tag="readiness per PR" data-node-context="Sub-agents" data-node-card="">
-          <title>code-maintainer · full local review · atlas band · Sub-agents · readiness per PR</title>
+        <g id="node-rev" data-node-id="rev" data-node-label="code-maintainer" tabindex="0" role="button" aria-label="Focus code-maintainer, full local review · atlas band, Sub-agents" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="full local review · atlas band" data-node-tag="findings per PR" data-node-context="Sub-agents" data-node-card="">
+          <title>code-maintainer · full local review · atlas band · Sub-agents · findings per PR</title>
           <rect x="819.5999999999999" y="338" width="152" height="68" rx="8" class="c-mask"/>
           <rect x="819.5999999999999" y="338" width="152" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-11;" stroke-width="1.5"/>
           <g data-sigil-anchor=""><g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(828.5999999999999 350) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -1498,7 +1498,7 @@ opened. The complete license is preserved in
           </g></g>
           <text data-node-label="" x="848.5999999999999" y="360" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="117">code-maintainer</text>
           <text x="825.5999999999999" y="376.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="140" textLength="140" lengthAdjust="spacingAndGlyphs">full local review · atlas band</text>
-          <text x="825.5999999999999" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="140">readiness per PR</text>
+          <text x="825.5999999999999" y="390" class="t-messagebus" font-size="7" text-anchor="start" data-card-width="140">findings per PR</text>
         </g>
 
         <g id="node-wrong" data-node-id="wrong" data-node-label="Wrong repo or branch" tabindex="0" role="button" aria-label="Focus Wrong repo or branch, return to the caller, User gates" aria-pressed="false" data-node-kind="security" data-node-sublabel="return to the caller" data-node-context="User gates" data-node-card="">

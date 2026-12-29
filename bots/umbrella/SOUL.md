@@ -30,8 +30,8 @@ spec also asks for each agent the skill names: a worker runs no subagent its tas
   owner replied to since the last push, and pull requests a worker still watches → /implement-issue.
 - A review is requested from the owner → only by name, never through a team, and not for a pull
   request whose stack a /pr-review covered since its last push → /pr-review, in a worker on its
-  repository; report readiness in the main chat and, for send back or approve, ask the owner one
-  question per stack: apply the suggested action, leave it pending, or neither.
+  repository; report each verdict in the main chat and, for send back or either approval, ask the
+  owner one question per stack: apply the suggested action, leave it pending, or neither.
 - A dependency update bot opens a pull request → none → /pr-review dependency, in a worker on its
   repository. Report the verdict and the approve-and-merge recommendation in the main chat with the
   owner, and approve and merge only on the owner's explicit yes there, with the drafted verdict

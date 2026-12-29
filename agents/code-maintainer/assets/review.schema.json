@@ -3,26 +3,9 @@
   "title": "code-maintainer review result",
   "description": "What a review-mode task returns.",
   "type": "object",
-  "required": ["verdict", "readiness", "must_fix", "should_fix", "must_check", "questions", "checks", "edits_made"],
+  "required": ["verdict", "must_fix", "should_fix", "must_check", "questions", "checks", "edits_made"],
   "properties": {
     "verdict": { "title": "Verdict", "enum": ["pass", "changes required"] },
-    "readiness": {
-      "title": "Readiness",
-      "type": "array",
-      "minItems": 1,
-      "description": "One per change the task gives, in its order.",
-      "items": {
-        "type": "object",
-        "required": ["change", "readiness", "must_fix_count", "must_fix_categories"],
-        "properties": {
-          "change": { "title": "Change", "type": "string", "description": "As the task names it." },
-          "readiness": { "title": "Readiness", "enum": ["send back", "approve", "close read", "after its base"] },
-          "must_fix_count": { "title": "Must-fix count", "type": "integer", "minimum": 0 },
-          "must_fix_categories": { "title": "Must-fix categories", "type": "array", "uniqueItems": true,
-                                   "items": { "$ref": "#/$defs/category" } }
-        }
-      }
-    },
     "must_fix": {
       "title": "Must-fix",
       "type": "array",
@@ -39,8 +22,10 @@
       "items": {
         "type": "object",
         "required": ["file", "line", "confirm"],
+        "dependentRequired": { "rule": ["elements_met"] },
         "properties": {
           "rule": { "title": "Rule", "type": "string", "description": "Left out when no rule covers it." },
+          "elements_met": { "title": "Elements met", "$ref": "#/$defs/elements_met" },
           "change": { "title": "Change", "type": "string", "description": "With several changes." },
           "file": { "title": "File", "type": "string" },
           "line": { "title": "Line", "type": "integer", "minimum": 1 },
@@ -87,12 +72,27 @@
     "category": {
       "enum": ["Consistency", "Security", "Function", "Rigor", "Verification", "Interface", "Utility"]
     },
+    "elements_met": {
+      "title": "Elements met",
+      "type": "array",
+      "minItems": 1,
+      "description": "Every element of the rule, in its order.",
+      "items": {
+        "type": "object",
+        "required": ["element", "fact"],
+        "properties": {
+          "element": { "title": "Element", "type": "string" },
+          "fact": { "title": "Fact", "type": "string", "description": "What meets it, with its file and line." }
+        }
+      }
+    },
     "finding": {
       "type": "object",
       "required": [
         "category", "file", "line", "problem", "impact", "fix", "reach", "likely_copied",
         "recurring"
       ],
+      "dependentRequired": { "rule": ["elements_met"] },
       "properties": {
         "category": { "title": "Category", "$ref": "#/$defs/category" },
         "rule": {
@@ -100,6 +100,7 @@
           "type": "string",
           "description": "Its ID in the criteria, such as FU-004; left out when no rule covers it."
         },
+        "elements_met": { "title": "Elements met", "$ref": "#/$defs/elements_met" },
         "change": { "title": "Change", "type": "string", "description": "With several changes." },
         "file": { "title": "File", "type": "string" },
         "line": { "title": "Line", "type": "integer", "minimum": 1 },

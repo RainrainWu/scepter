@@ -33,8 +33,8 @@ Table of contents: Before the first round, Each round, Stopping.
    rebasing.
 3. Review: start a new review instance for the full local review, at the effort the band of the
    riskiest module in the round's diff sets, on the same scale, with those modules' cards. It
-   returns a verdict and each pull request's readiness, with its must-fix items, should-fix
-   items, must-check items and questions.
+   returns a verdict, and the must-fix items, should-fix items, must-check items and questions of
+   each pull request.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.
@@ -45,8 +45,8 @@ Table of contents: Before the first round, Each round, Stopping.
    its precedent counts as must-fix here, whatever its impact, because this change is the owner's
    own and holds the strictest standard. A must-check item starts no round, because only a person
    can confirm it: it goes in the pull request's caveats.
-6. Record the round in the loop state file: the round number, each pull request's readiness and
-   findings, the check results, the attempts on each failing check, and the decisions made.
+6. Record the round in the loop state file: the round number, each pull request's findings,
+   the check results, the attempts on each failing check, and the decisions made.
 
 ## Stopping
 

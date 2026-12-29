@@ -105,7 +105,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "full local review · atlas band",
-      "tag": "readiness per PR"
+      "tag": "findings per PR"
     },
     {
       "id": "pr",
