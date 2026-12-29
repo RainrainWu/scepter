@@ -1,5 +1,7 @@
 """The thresholds and fixed values CLAUDE.md sets. Change them here when CLAUDE.md changes."""
 
+from harness.entities.installation import CriteriaSelection
+
 BODY_LIMIT = 65
 LINE_LIMIT = 100  # characters in a line of Markdown
 CONTENTS_MINIMUM = 2  # sections from which a reference lists them in a table of contents
@@ -18,7 +20,7 @@ AGENT_MEMORY = "user"
 HOME_PLACEHOLDER = "{{CLAUDE_WORK_HOME}}"
 AGENT_LINK_PREFIX = f"{HOME_PLACEHOLDER}/agents/"
 CRITERIA_FILE = "review-criteria.md"  # installed from touchstone beside the definition of each agent that links it
-CRITERIA_NAMES = ("core", "service", "infrastructure")  # touchstone's bundles or rule IDs, such as SE-001
+CRITERIA_SELECTION = CriteriaSelection(include=("core", "service", "event-driven", "infrastructure"))
 HOOK_DIRECTORIES = (".githooks", ".husky", ".git-hooks")
 
 SPEC_DIALECT = "https://json-schema.org/draft/2020-12/schema"

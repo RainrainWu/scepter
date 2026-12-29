@@ -144,8 +144,8 @@ scepter/
 - The violations a code review looks for live in touchstone
   (https://github.com/RainrainWu/touchstone), never here: change one there, then run
   `uv lock --upgrade-package touchstone`. How to judge with them, and what a review does with the
-  findings, stays here. The installer writes the bundles
-  scripts/harness/entities/policy.py names beside the definition of each agent that links
+  findings, stays here. scripts/harness/entities/policy.py selects them by `include` and `exclude`,
+  as touchstone's action does, and the installer writes them beside each agent that links
   `{{CLAUDE_WORK_HOME}}/agents/<agent-name>/review-criteria.md`. The review specs of code-maintainer
   and pr-review list touchstone's categories.
 - An output format is a JSON Schema (draft 2020-12) at `assets/<artifact>.schema.json`, holding

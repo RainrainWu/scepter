@@ -1,11 +1,12 @@
 """A valid repository in memory, and helpers to change one part of it, shared by the tests."""
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable
 
 from harness.adapters.json_schema import JsonSchemaReader
 from harness.adapters.markdown import MarkdownReader
 from harness.entities.files import TextFile
 from harness.entities.findings import Finding
+from harness.entities.installation import CriteriaSelection
 from harness.entities.model import AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder
 from harness.entities.policy import HOME_PLACEHOLDER
 from harness.use_cases.check import parsed
@@ -162,10 +163,10 @@ def places(findings: Iterable[Finding]) -> list[tuple[str, int]]:
 
 
 class StaticCriteria:
-    """A criteria source that writes the names it is asked for."""
+    """A criteria source that writes what it is asked to include."""
 
-    def criteria(self, names: Sequence[str]) -> str:
-        return " ".join(names)
+    def criteria(self, selection: CriteriaSelection) -> str:
+        return " ".join(selection.include)
 
 
 class StaticRepository:

@@ -12,7 +12,7 @@ from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
 from harness.entities.model import DenyListTerms, DenyListUnusable
-from harness.entities.policy import CRITERIA_NAMES
+from harness.entities.policy import CRITERIA_SELECTION
 from harness.entrypoints import check, install
 
 
@@ -40,7 +40,7 @@ def minimal_repository(root: Path) -> Path:
 class TestCriteria:
     def test_the_review_specs_list_every_category_of_the_criteria(self):
         root = Path(__file__).resolve().parents[2]
-        categories = re.findall(r"^## (.+)$", TouchstoneCriteria().criteria(CRITERIA_NAMES), re.MULTILINE)
+        categories = re.findall(r"^## (.+)$", TouchstoneCriteria().criteria(CRITERIA_SELECTION), re.MULTILINE)
         agent = json.loads((root / "agents/code-maintainer/assets/review.schema.json").read_text(encoding="utf-8"))
         skill = json.loads((root / "skills/pr-review/assets/review.schema.json").read_text(encoding="utf-8"))
         record = skill["properties"]["pull_requests"]["items"]["properties"]["concern_categories"]

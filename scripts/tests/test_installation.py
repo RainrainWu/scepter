@@ -21,7 +21,7 @@ from harness.entities.installation import (
     WorkHomeState,
 )
 from harness.entities.model import AgentFolder, RepositorySnapshot
-from harness.entities.policy import CRITERIA_FILE, CRITERIA_NAMES, HOME_PLACEHOLDER
+from harness.entities.policy import CRITERIA_FILE, CRITERIA_SELECTION, HOME_PLACEHOLDER
 from harness.use_cases.install import InstallService, inspected_paths, plan_installation, plan_linking
 from tests.samples import AGENT_MD, StaticCriteria, StaticRepository, valid_snapshot, with_agent_md
 
@@ -240,7 +240,7 @@ class TestWorkHomeOnDisk:
     def test_writes_the_criteria_and_removes_them_when_no_longer_linked(self, disk):
         criteria = disk.agents / "worker" / CRITERIA_FILE
         disk.install(with_agent_md(valid_snapshot(), IMPORTING_AGENT_MD))
-        assert criteria.read_text() == " ".join(CRITERIA_NAMES)
+        assert criteria.read_text() == " ".join(CRITERIA_SELECTION.include)
         disk.install()
         assert not criteria.exists()
 
