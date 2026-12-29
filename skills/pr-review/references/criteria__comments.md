@@ -13,13 +13,13 @@ Table of contents: Levels, Recurring findings, Suggested verdict.
 | concern | An objective, concrete risk: in a situation you can name, something breaks and causes a harm you can name. | Two or three sentences. |
 | suggestion | Nothing is seriously wrong, but a known, objectively better way exists. | One or two sentences: the alternative and its benefit. |
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
-| nit | A small polish, such as a comment or a name that breaks the local pattern. | One line, marked optional. |
+| nit | A small polish, such as a name that breaks the local pattern. | One line, marked optional. |
 
-A concern without a concrete situation and harm is a question. code-maintainer's must-fix findings
-become concerns.
+A must-fix finding from code-maintainer is always a concern, for the harm its rule states. Any other
+concern without a concrete situation and harm is a question.
 
-Label a finding by its impact, never by its kind: the same kind of finding can take any level.
-Self mode is the one exception: references/practice__modes.md makes a convention break with a
+Label every other finding by its impact, never by its kind: the same kind can take any level. Self
+mode is the one exception: references/practice__modes.md makes a convention break with a
 precedent a concern.
 
 | Finding | concern | suggestion | nit |
