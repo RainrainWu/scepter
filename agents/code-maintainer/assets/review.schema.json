@@ -70,7 +70,7 @@
   },
   "$defs": {
     "category": {
-      "enum": ["Consistency", "Security", "Function", "Practice", "Verification", "Interface", "Utility"]
+      "enum": ["Consistency", "Security", "Function", "Rigor", "Verification", "Interface", "Utility"]
     },
     "finding": {
       "type": "object",
