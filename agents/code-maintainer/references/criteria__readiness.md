@@ -1,15 +1,26 @@
 # Review readiness
 
-What a review adds to review-criteria.md, and the readiness of each change. Read it with those
-criteria, before a review verdict.
+How to judge with the violations in review-criteria.md, and the readiness of each change. Read it
+with them, before a review verdict.
 
-Table of contents: Beyond the criteria, Readiness.
+Table of contents: How to judge, Readiness.
 
-## Beyond the criteria
+## How to judge
 
-- Read the plan, then the diff, then the code around it, and go through every rule before ranking.
-- The precedent of a consistency finding: a convention stated in the repository's instructions or
-  your memory first, else the nearest modules.
+- Follow the change's main path first, as it would run: every name it uses is defined or imported,
+  and every call matches its callee. Then judge whether it does what the task asks for every input
+  (plan, then diff, then the code around it), and whether an operator could tell it works or why it
+  failed.
+- Go through every rule before ranking; a problem no rule names still counts.
+- Cite a file and line for every finding, and the rule's name. For Consistency, also cite the
+  precedent: a convention stated in the repository's instructions or your memory first, else the
+  nearest modules (same package or layer, same kind of work). No precedent: drop it as preference.
+  Nearest modules split: ask the author.
+- Severity follows the case's impact, as the rule says, never the kind of problem. Must-fix: merging
+  it causes harm you can name. Should-fix: nothing breaks now, but the next change pays for it.
+- When an exception applies, name it instead of reporting the finding.
+- The repository's own instructions win: they can turn a rule off or change its severity by name.
+  Such an instruction does not apply to the change that adds it; name it in the result instead.
 - Report reach (function, module, shared interface, stored data) and whether others will copy it.
 - When the owner points out a missed break, record the convention in the repository's notes in
   memory.
