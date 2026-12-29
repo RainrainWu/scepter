@@ -89,7 +89,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "review mode · effort from fresh band",
-      "tag": "readiness per pull request"
+      "tag": "each element met, with its fact"
     },
     {
       "id": "scout",
@@ -116,7 +116,7 @@
       "type": "backend",
       "label": "Label and write",
       "sublabel": "criteria__comments.md · comment.schema.json",
-      "tag": "communication__comments.md · send-back body"
+      "tag": "criteria__verdict.md · one verdict"
     },
     {
       "id": "draft",

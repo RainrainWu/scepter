@@ -1,10 +1,9 @@
 # pr-review comments
 
-How to label review comments, propose tools for recurring findings, and choose the suggested
-verdict. Read this before labeling findings. Leaving them in a pending review and keeping each pull
-request's readiness are in references/practice__pending-review.md.
+How to label review comments, and propose tools for recurring findings. Read this before labeling
+findings. The verdict the labels lead to is in references/criteria__verdict.md.
 
-Table of contents: Levels, Recurring findings, Suggested verdict.
+Table of contents: Levels, Recurring findings.
 
 ## Levels
 
@@ -40,15 +39,3 @@ When code-maintainer marks a finding as recurring in this repository, a comment 
 expensive fix: it catches the problem once, after the fact. In the field for the owner, add one line
 proposing the lint rule, type or test that would catch it before review. Keep the posted comment at
 its level's length, and never mention the proposal in it.
-
-## Suggested verdict
-
-- Request changes when there is at least one concern.
-- Comment when there are checks, suggestions or questions but no concern.
-- Approve when there is nothing, or only nits.
-- In self mode, approve means ready to ask for reviewers.
-- In dependency mode, also recommend whether to approve and merge, for the owner to decide: yes only
-  when the verdict is approve and no decision needs a human call. Draft the verdict comment to
-  assets/verdict-comment.schema.json; it is posted only as the body of an approval the owner said
-  yes to, never by this skill. One line per item; detail stays in the draft. Never name a person,
-  an internal system or a deployment target in it.

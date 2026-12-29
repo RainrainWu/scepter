@@ -28,7 +28,7 @@ mode and a focus; the atlas at ~/.claude-work/codebase-maps/<repository-name>/at
 Without a mode, infer it from the author: the signed-in account → self; an automated account (type
 Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
 
-Output: the draft in assets/review.schema.json, with each pull request's readiness and quality
+Output: the draft in assets/review.schema.json, with each pull request's verdict and quality
 record; comments in assets/comment.schema.json; the dependency verdict comment in
 assets/verdict-comment.schema.json. code-maintainer updates its memory once per run.
 
@@ -51,10 +51,9 @@ User gates: stop and return to the caller when
    run; ask it to flag recurring findings its memory holds and update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
-4. Label findings, never merging two (references/criteria__comments.md), keep each pull request's
-   readiness from code-maintainer, write the comments (references/communication__comments.md), add
-   each to its pull request's peer pending review and read it back, or draft the verdict comment.
-5. Write the draft.
+4. Label findings, never merging two (references/criteria__comments.md), choose each pull request's
+   verdict (references/criteria__verdict.md), write the comments, add each to its pull request's
+   peer pending review and read it back, or draft the verdict comment. Then write the draft.
 
 ## Heuristics
 - Prefer dropping a finding an existing thread already raises, unless it adds a new risk.
@@ -65,8 +64,9 @@ User gates: stop and return to the caller when
 
 ## References
 - references/practice__modes.md, references/practice__stacks.md: first. Focus, effort; stacks.
-- references/criteria__comments.md, references/practice__pending-review.md: before labeling, then
-  before the pending review. Levels, recurring findings, verdict; placing comments, readiness.
-- references/communication__comments.md: before writing the comments. Format, tone, limits.
+- references/criteria__comments.md, references/criteria__verdict.md: before labeling, then before
+  the verdict. Levels, recurring findings; the verdict, what follows, quality record.
+- references/communication__comments.md, references/practice__pending-review.md: before writing the
+  comments, then before the pending review. Format, tone, limits; placing comments.
 - assets/comment.schema.json, assets/verdict-comment.schema.json, assets/review.schema.json: before
   each comment, the verdict comment and the draft.
