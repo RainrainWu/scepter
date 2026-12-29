@@ -33,8 +33,8 @@ Table of contents: Before the first round, Each round, Stopping.
    rebasing.
 3. Review: start a new review instance for the full local review, at the effort the band of the
    riskiest module in the round's diff sets, on the same scale, with those modules' cards. It
-   returns a verdict and each pull request's readiness, with its must-fix items, should-fix items
-   and questions.
+   returns a verdict and each pull request's readiness, with its must-fix items, should-fix
+   items, must-check items and questions.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.
@@ -43,16 +43,16 @@ Table of contents: Before the first round, Each round, Stopping.
    spec or the repository, in the code or the commit message. A question none of them answers is a
    key trade-off with no clear winner: a user gate. A break of a repository convention that cites
    its precedent counts as must-fix here, whatever its impact, because this change is the owner's
-   own and holds the strictest standard.
+   own and holds the strictest standard. A must-check item starts no round, because only a person
+   can confirm it: it goes in the pull request's caveats.
 6. Record the round in the loop state file: the round number, each pull request's readiness and
    findings, the check results, the attempts on each failing check, and the decisions made.
 
 ## Stopping
 
-- The loop passes only when the review finds nothing: every pull request of the stack has the
-  readiness approve (no must-fix item, should-fix item or question, and every check passed), and
-  the same combined check that continuous integration runs passes on every branch; one tool passing
-  on its own is informational.
+- The loop passes only when the review leaves nothing to change: no pull request of the stack has a
+  must-fix item, should-fix item or question, every check passed, and the same combined check that
+  continuous integration runs passes on every branch; one tool passing on its own is informational.
 - Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
   one or one a watch cycle starts; the history in the loop state file carries over to later runs.
 - An out-of-scope failure, a check out of attempts, a check waiting on an approval, and checks or an

@@ -3,7 +3,7 @@
   "title": "code-maintainer review result",
   "description": "What a review-mode task returns.",
   "type": "object",
-  "required": ["verdict", "readiness", "must_fix", "should_fix", "questions", "checks", "edits_made"],
+  "required": ["verdict", "readiness", "must_fix", "should_fix", "must_check", "questions", "checks", "edits_made"],
   "properties": {
     "verdict": { "title": "Verdict", "enum": ["pass", "changes required"] },
     "readiness": {
@@ -32,6 +32,21 @@
       "title": "Should-fix",
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }
+    },
+    "must_check": {
+      "title": "Must-check",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "line", "confirm"],
+        "properties": {
+          "rule": { "title": "Rule", "type": "string", "description": "Left out when no rule covers it." },
+          "change": { "title": "Change", "type": "string", "description": "With several changes." },
+          "file": { "title": "File", "type": "string" },
+          "line": { "title": "Line", "type": "integer", "minimum": 1 },
+          "confirm": { "title": "Confirm", "type": "string", "description": "What the author confirms before merging." }
+        }
+      }
     },
     "questions": {
       "title": "Questions",

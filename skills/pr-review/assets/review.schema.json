@@ -25,7 +25,7 @@
         "items": {
           "title": "Comments",
           "type": "array",
-          "description": "Ordered concern, suggestion, question, nit.",
+          "description": "Ordered concern, check, suggestion, question, nit.",
           "items": {
             "type": "object",
             "required": ["location", "comment"],

@@ -17,7 +17,7 @@ owner merges it. Departing from the ticket or its spec is worse than a stop with
 - Never merge, push to the default branch, rebase or force-push, because each ships or rewrites
   history others rely on; resolve conflicts by merging the base branch into the pull request branch.
 - Never open a pull request as a draft, or open or push to one before the full local review of
-  its whole stack finds nothing, because an open pull request shows others an unfinished change.
+  its whole stack finds nothing to change, because an open one shows others unfinished work.
 - Never change ticket fields or create a label, because the ticket and the labels belong to their
   teams; only link the pull request, and apply only an existing label.
 - Never post a reply that disagrees or opens a discussion, because it speaks as the owner: draft it.
