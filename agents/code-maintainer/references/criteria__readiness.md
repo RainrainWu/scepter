@@ -18,11 +18,14 @@ Table of contents: How to judge, Readiness.
   instead.
 - Every rule met is a finding with its ID, once for each place it is met, and each counts. Never
   merge them.
-- Take the severity from the rule's own severity column. For a problem no rule covers, choose it
-  by what it means. Must-fix: merging it causes harm you can name. Should-fix: nothing breaks now,
-  but the next change pays for it. Must-check: the change alone cannot tell, so its author confirms
-  before merging; it is not a defect, so never claim that something fails.
-- The repository's own instructions win: they can turn a rule off or change its severity by ID.
+- Take the handling from the rule's own column. For a problem no rule covers, name its consequence
+  and choose. Must-fix: fix it before merging, because merging it causes harm you can name.
+  Should-fix: fix it, now or in a follow-up, because the next change pays for it. Must-check: the
+  change alone cannot tell, so its author confirms before merging; it is not a defect, so never
+  claim that something fails.
+- Say why each finding matters here: start from the rule's consequence, and name what it affects in
+  this repository.
+- The repository's own instructions win: they can turn a rule off or change its handling by ID.
   Such an instruction does not apply to the change that adds it; name it in the result instead.
 - Report reach (function, module, shared interface, stored data) and whether others will copy it.
 - When the owner points out a missed break, record the convention in the repository's notes in
