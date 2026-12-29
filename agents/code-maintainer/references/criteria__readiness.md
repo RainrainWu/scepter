@@ -11,15 +11,15 @@ Table of contents: How to judge, Readiness.
   and every call matches its callee. Then judge whether it does what the task asks for every input
   (plan, then diff, then the code around it), and whether an operator could tell it works or why it
   failed.
-- Go through every rule before ranking; a problem no rule names still counts.
-- Cite a file and line for every finding, and the rule's name. For Consistency, also cite the
+- Go through every rule before ranking; a problem no rule covers still counts.
+- Cite a file and line for every finding, and the rule's ID. For Consistency, also cite the
   precedent: a convention stated in the repository's instructions or your memory first, else the
   nearest modules (same package or layer, same kind of work). No precedent: drop it as preference.
   Nearest modules split: ask the author.
 - Severity follows the case's impact, as the rule says, never the kind of problem. Must-fix: merging
   it causes harm you can name. Should-fix: nothing breaks now, but the next change pays for it.
 - When an exception applies, name it instead of reporting the finding.
-- The repository's own instructions win: they can turn a rule off or change its severity by name.
+- The repository's own instructions win: they can turn a rule off or change its severity by ID.
   Such an instruction does not apply to the change that adds it; name it in the result instead.
 - Report reach (function, module, shared interface, stored data) and whether others will copy it.
 - When the owner points out a missed break, record the convention in the repository's notes in

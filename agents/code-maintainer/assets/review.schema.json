@@ -83,7 +83,7 @@
         "rule": {
           "title": "Rule",
           "type": "string",
-          "description": "Its name in the criteria, such as function/regression; left out when no rule names it."
+          "description": "Its ID in the criteria, such as FU-004; left out when no rule covers it."
         },
         "change": { "title": "Change", "type": "string", "description": "With several changes." },
         "file": { "title": "File", "type": "string" },
