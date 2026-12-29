@@ -16,8 +16,8 @@ Table of contents: Levels, Recurring findings, Suggested verdict.
 | question | Several approaches are valid and none is clearly better, but another seems a better fit to you. | One open question asking for the author's judgment. |
 | nit | A small polish, such as a name that breaks the local pattern. | One line, marked optional. |
 
-A must-fix finding from code-maintainer is always a concern, for the consequence its rule states, and
-a must-check is always a check. Any other concern without a concrete situation and harm is a
+A must-fix finding from code-maintainer is always a concern, for the consequence its rule states,
+and a must-check is always a check. Any other concern without a concrete situation and harm is a
 question.
 
 Label every other finding by its impact and reach in this repository, never by its kind: the same
