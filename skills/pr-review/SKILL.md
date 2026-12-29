@@ -51,7 +51,7 @@ User gates: stop and return to the caller when
    run; ask it to flag recurring findings its memory holds and update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
-4. Label each finding, never merging two (references/criteria__comments.md), keep each pull request's
+4. Label findings, never merging two (references/criteria__comments.md), keep each pull request's
    readiness from code-maintainer, write the comments (references/communication__comments.md), add
    each to its pull request's peer pending review and read it back, or draft the verdict comment.
 5. Write the draft.
