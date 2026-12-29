@@ -8,6 +8,13 @@ AGENTS = "agents"
 SKILLS = "skills"
 
 
+class CriteriaSelection(Value):
+    """The violations to import from touchstone; each field takes its bundles and IDs, such as SE-001."""
+
+    include: tuple[str, ...]
+    exclude: tuple[str, ...] = ()
+
+
 class Missing(Value):
     """Nothing is at the path."""
 

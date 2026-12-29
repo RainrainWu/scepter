@@ -18,7 +18,7 @@ from harness.entities.installation import (
     WorkHomeState,
 )
 from harness.entities.model import RepositorySnapshot
-from harness.entities.policy import AGENT_LINK_PREFIX, CRITERIA_FILE, CRITERIA_NAMES, HOME_PLACEHOLDER
+from harness.entities.policy import AGENT_LINK_PREFIX, CRITERIA_FILE, CRITERIA_SELECTION, HOME_PLACEHOLDER
 from harness.use_cases.ports import CriteriaSource, LinkFolderTarget, RepositorySource, WorkHomeTarget
 
 
@@ -216,7 +216,7 @@ class InstallService:
         snapshot = self._repository.snapshot()
         targets = [link.target for link in link_targets(snapshot, self._repository_root)]
         state = self._work_home.inspect(inspected_paths(snapshot), targets)
-        plan = plan_installation(snapshot, state, self._repository_root, self._criteria.criteria(CRITERIA_NAMES))
+        plan = plan_installation(snapshot, state, self._repository_root, self._criteria.criteria(CRITERIA_SELECTION))
         if self._link_folder is not None:
             link_state = self._link_folder.inspect(inspected_link_paths(snapshot, state.root))
             plan = plan.replace(linking=plan_linking(snapshot, link_state, state.root))

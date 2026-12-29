@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from typing import Protocol
 
 from harness.entities.files import Document, Spec, TextFile
-from harness.entities.installation import InstallPlan, LinkFolderState, LinkPlan, WorkHomeState
+from harness.entities.installation import CriteriaSelection, InstallPlan, LinkFolderState, LinkPlan, WorkHomeState
 from harness.entities.model import ChangeSet, DenyList, RepositorySnapshot
 
 
@@ -14,8 +14,8 @@ class RepositorySource(Protocol):
 
 
 class CriteriaSource(Protocol):
-    def criteria(self, names: Sequence[str]) -> str:
-        """Write the review criteria these bundles and rules name as one document."""
+    def criteria(self, selection: CriteriaSelection) -> str:
+        """Write the selected review criteria as one document."""
 
 
 class ChangeSource(Protocol):
