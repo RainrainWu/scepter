@@ -45,11 +45,8 @@ An automated version bump. tech-scout analyzes the versions; the focus for code-
 
 ## Infrastructure changes
 
-In any mode, when the change touches infrastructure code or workflow definitions:
-- Every module source and action reference is pinned to a reference that exists.
-- Every input passed is one the source accepts at that pinned reference.
-- A change to one environment comes with the same change to its counterparts, or says why not.
-  Read the repository's environment layout from memory, and pass it with the review task.
+In any mode, when the change touches infrastructure code or workflow definitions, read the
+repository's environment layout from memory, and pass it with the review task.
 
 ## Large pull requests
 
