@@ -20,7 +20,7 @@ AGENT_MEMORY = "user"
 HOME_PLACEHOLDER = "{{CLAUDE_WORK_HOME}}"
 AGENT_LINK_PREFIX = f"{HOME_PLACEHOLDER}/agents/"
 CRITERIA_FILE = "review-criteria.md"  # installed from touchstone beside the definition of each agent that links it
-CRITERIA_SELECTION = CriteriaSelection(include=("core", "service", "event-driven", "infrastructure"))
+CRITERIA_SELECTION = CriteriaSelection(include=("baseline", "web-service", "deployment"))
 HOOK_DIRECTORIES = (".githooks", ".husky", ".git-hooks")
 
 SPEC_DIALECT = "https://json-schema.org/draft/2020-12/schema"
