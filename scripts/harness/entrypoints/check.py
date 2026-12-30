@@ -17,7 +17,7 @@ from harness.use_cases.check import CheckService
 
 def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Check scepter against its CLAUDE.md rules.",
+        description="Check scepter against CLAUDE.md and .claude/rules/.",
         epilog="Set HARNESS_DENY_LIST to a file of terms outside the repository, one per line, # for comments.",
     )
     parser.add_argument("--base", help="git ref to compare against for diagram-change warnings")

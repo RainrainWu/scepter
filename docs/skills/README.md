@@ -2,8 +2,7 @@
 
 An [Archify](https://github.com/tt-a1i/archify) workflow diagram for each skill mode, shown in
 collapsible sections under "Skills" in the root [README](../../README.md). They are for people
-reading the repository: agents never read them, and skills never link to them. Every diagram is
-exported in the dark theme.
+reading the repository, never for agents. Every diagram is exported in the dark theme.
 
 ## Reading a diagram
 

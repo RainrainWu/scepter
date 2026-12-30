@@ -1,4 +1,4 @@
-"""The thresholds and fixed values CLAUDE.md sets. Change them here when CLAUDE.md changes."""
+"""The thresholds and fixed values .claude/rules/ and CLAUDE.md set. Change them here when those change."""
 
 from harness.entities.installation import CriteriaSelection
 

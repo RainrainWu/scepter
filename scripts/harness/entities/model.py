@@ -83,7 +83,6 @@ class RepositorySnapshot(Value):
     bots: tuple[BotFolder, ...]
     diagrams: dict[str, DiagramFolder]
     readme: TextFile
-    claude_md: TextFile
     shared_agent_rules: TextFile
     top_level_entries: tuple[str, ...] = ()
     tracked_text_files: tuple[TextFile, ...] = ()
@@ -104,7 +103,6 @@ class RepositorySnapshot(Value):
             )
         yield self.shared_agent_rules
         yield from (bot.soul for bot in self.bots if bot.soul)
-        yield self.claude_md
 
     def spec_files(self) -> Iterator[TextFile]:
         """Every output spec under a skill's or an agent's assets/."""
