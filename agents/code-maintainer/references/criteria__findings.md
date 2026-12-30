@@ -34,8 +34,8 @@ choose.
 
 | Handling | When |
 |---|---|
-| Must-fix | Merging it causes harm you can name |
-| Should-fix | The next change pays for it; fix it now or in a follow-up |
+| Must-fix | Merging it causes harm you can name, or costs upkeep and gains nothing, however small it is |
+| Should-fix | Leaving it has a gain to weigh against what the next change pays; fix it now or in a follow-up |
 | Must-check | The change alone cannot tell, so its author confirms before merging; it is not a defect, so never claim that something fails |
 
 The verdict is pass when there is no must-fix, should-fix or question and every check passed, yours
