@@ -3,7 +3,7 @@ paths:
   - "skills/*/SKILL.md"
 ---
 
-# SKILL.md
+# Skill definitions (SKILL.md)
 
 Sections, in order: Goal, Invariants, Contract, Process, Heuristics, References.
 

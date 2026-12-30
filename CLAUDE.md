@@ -14,9 +14,10 @@ profile/CLAUDE.md is the one every work session loads. README.md has the overvie
   who calls them or where their results go, so their files never name a bot, a skill or another
   agent.
 
-.claude/rules/ holds the rules of one kind of file each, which load when you read or edit such a
-file with your file tools. Before you change files only from the shell, such as with `sed -i`, read
-every rule file whose `paths` match them yourself, because then none loads.
+.claude/rules/ has a folder for each layer and one for what skills and agents share, with a rule file
+for each kind of file, and scripts.md. A rule file loads when you read or edit a file it covers with
+your file tools. Before you change files only from the shell, such as with `sed -i`, read every rule
+file whose `paths` match them yourself, because then none loads.
 
 ## Writing
 
