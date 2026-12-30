@@ -14,9 +14,9 @@ profile/CLAUDE.md is the one every work session loads. README.md has the overvie
   who calls them or where their results go, so their files never name a bot, a skill or another
   agent.
 
-.claude/rules/ holds each folder's own rules, which load when you read or edit a file there with
-your file tools. Read the matching one yourself before you change files only from the shell, such as
-with `sed -i`, because then it does not load.
+.claude/rules/ holds the rules of one kind of file each, which load when you read or edit such a
+file with your file tools. Before you change files only from the shell, such as with `sed -i`, read
+every rule file whose `paths` match them yourself, because then none loads.
 
 ## Writing
 
@@ -26,6 +26,8 @@ with `sed -i`, because then it does not load.
   tools and services, such as Slack or Elasticsearch, may be named.
 - Always use full names; never abbreviate.
 - Write an instruction once, at the level that covers everything it applies to.
+- At most 65 lines, frontmatter excluded, for a SKILL.md, an agent definition or a reference; under
+  100 for a SOUL.md.
 - Compress, never amputate: to meet a line limit, shorten the wording and move detail into
   references or assets. Never drop a requirement, a literal path or command shape, a threshold, or a
   gotcha that fails silently; when that is still not enough, flag it.

@@ -1,34 +1,32 @@
 ---
 paths:
-  - "skills/**"
-  - "docs/skills/**"
+  - "skills/*/SKILL.md"
 ---
 
-# Skills
+# SKILL.md
 
-SKILL.md holds these sections in order, at most 65 lines. Documentation goes in references/ and
-output specs in assets/.
+Sections, in order: Goal, Invariants, Contract, Process, Heuristics, References.
 
 | Section | Holds |
 |---|---|
 | Goal | At most 3 lines: the outcome, for whom, and which error is worse |
-| Invariants | As skills-and-agents.md says |
 | Contract | Paragraphs `Inputs`, an optional `Scope` for what is in or out, `Output` and `User gates`, covering every mode |
 | Process | Only steps whose order matters; a sub-list per mode. A step inside one is spelled out in a method |
-| Heuristics | As skills-and-agents.md says |
 | References | Each file by its path from the skill root, with when to read it; links stay one level deep |
 
-- The frontmatter sets `disable-model-invocation: true`.
+- The frontmatter sets `disable-model-invocation: true`, and `effort` for the skill's own steps.
 - How a sub-agent does its part (its rules, its order of work) goes in the reference sent to it, not
   in the skill's step, and that reference stays whole even where it repeats an invariant.
 - At the line limit, cut detail a reference already holds and fold steps every mode shares, never
   the Goal or the invariants.
+- A new skill or mode, or a change to the process, inputs, user gates, delegated agents or outputs,
+  updates the skill's diagram in the same change, following docs/skills/README.md. Never link to a
+  diagram.
 
-## Effort and model
+## Effort and model of a delegated step
 
-The frontmatter sets `effort` for the skill's own steps. Every step that delegates names the
-sub-agent's effort ("one task at max effort"), or the reference that sets it, which overrides the
-agent's default. Choose by the cost of a wrong answer:
+Every step that delegates names the sub-agent's effort ("one task at max effort"), or the reference
+that sets it, which overrides the agent's default. Choose by the cost of a wrong answer:
 
 | Effort | For |
 |---|---|
@@ -42,10 +40,3 @@ agent's default. Choose by the cost of a wrong answer:
   acting, names Sonnet ("one task at high effort on Sonnet"). Steps that trace causes or decisions,
   assess, size, design, review, triage or write code keep the agent's model.
 - Continuing an instance keeps the effort and model it started with.
-
-## Diagrams
-
-Every skill has an Archify workflow diagram per mode, shown in the root README; skills never link to
-them. A change to a skill's process, inputs, user gates, delegated agents or outputs updates the
-diagram's JSON and regenerates its SVG in the same change, following docs/skills/README.md; a new
-skill or mode adds one.

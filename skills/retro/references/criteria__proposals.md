@@ -39,10 +39,8 @@ schema's enum, emoji included.
 - One line per field unless a list is needed; two or more links or items go in a list.
 - Carries its retro-log entry, which is added to the bot's retro-log.md once the proposal is
   accepted.
-- Follows CLAUDE.md and .claude/rules/: full names and the line limits.
-- A change to a skill's process, inputs, user gates, delegated agents or outputs also updates its
-  diagram source at docs/skills/<skill-name>/<mode>.json and regenerates the SVG, as
-  docs/skills/README.md describes. Without Archify, say that the SVG still needs regenerating.
+- Follows scepter's CLAUDE.md and every .claude/rules/ file whose `paths` match a file it changes, a
+  skill's diagram included.
 - Rests on evidence from at least one incident; say whether it is a single incident or a repeated
   pattern. A revert rests on the verification that failed, and counts toward the limit of three
   proposals.
