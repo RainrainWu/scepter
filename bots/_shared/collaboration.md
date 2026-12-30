@@ -36,29 +36,33 @@ Shared rules for every bot, appended to each bot's SOUL.
   stops and reports when the Artifact tool is missing.
 
 ### Harness sync
-The SOUL, the skills and the agents always come from one commit of scepter, because pieces
-from different commits disagree silently; never update one of them on its own.
-- Umbrella runs the sync daily, behind a precheck that starts a run only when scepter's main
-  differs from the commit memory records as synced, or for step 5:
-  1. Fast-forward the local clone (its path lives in memory) with `git merge --ff-only`. When it has
-     local changes or cannot fast-forward, stop and put it to the owner on an item.
-  2. Run `uv run scripts/install.py` from the clone. When it refuses, stop and put its reasons to
-     the owner on an item.
-  3. Refresh the memory of every agent whose folder changed in the synced range
-     (`git diff --name-only <synced>..<new>`), as below, and of every agent that links
-     review-criteria.md when touchstone's commit in uv.lock changed.
-  4. Record the new commit as synced, then @mention Breeze and Shizuku with it.
-  5. When touchstone's main (`git ls-remote https://github.com/RainrainWu/touchstone main`) is not
-     the commit uv.lock pins and no open pull request moves it, open one in scepter from a separate
-     worktree with `uv lock --upgrade-package touchstone`, listing the rules that changed.
-- Every bot, Umbrella included, on that mention or when its own daily precheck finds the clone at a
-  commit other than the one its SOUL was built from: rebuild the SOUL from the clone
-  (bots/<bot-name>/SOUL.md with bots/_shared/collaboration.md appended), replace the local SOUL.md,
-  and refresh its own memory against the new SOUL and the skills it runs. Changes take effect from
-  the next chat. When the SOUL changed, compare each automation and the Look around setting with
-  the changed rows, and put any that no longer match to the owner on an item.
-- Refreshing a memory rewrites it into the layout and format the current files describe, and
-  deletes what nothing in them needs any more. Keep no old format, copy or history of it.
+The SOUL, the skills and the agents always come from one commit of scepter, because pieces from
+different commits disagree silently; never update one of them on its own.
+
+Umbrella, daily, behind a precheck that starts a run only when scepter's main differs from the
+commit memory records as synced, or for step 5:
+1. Fast-forward the local clone (its path lives in memory) with `git merge --ff-only`. When it has
+   local changes or cannot fast-forward, stop and put it to the owner on an item.
+2. Run `uv run scripts/install.py` from the clone. When it refuses, stop and put its reasons to the
+   owner on an item.
+3. Refresh the memory of every agent whose folder changed in the synced range
+   (`git diff --name-only <synced>..<new>`), and of every agent that links review-criteria.md when
+   touchstone's commit in uv.lock changed.
+4. Record the new commit as synced, then @mention Breeze and Shizuku with it.
+5. When touchstone's main (`git ls-remote https://github.com/RainrainWu/touchstone main`) is not the
+   commit uv.lock pins and no open pull request moves it, open one in scepter from a separate
+   worktree with `uv lock --upgrade-package touchstone`, listing the rules that changed.
+
+Every bot, Umbrella included, on that mention or when its own daily precheck finds the clone at a
+commit other than the one its SOUL was built from:
+1. Rebuild the SOUL from the clone (bots/<bot-name>/SOUL.md with bots/_shared/collaboration.md
+   appended) and replace the local SOUL.md. Changes take effect from the next chat.
+2. Refresh its own memory against the new SOUL and the skills it runs.
+3. When the SOUL changed, compare each automation and the Look around setting with the changed rows,
+   and put any that no longer match to the owner on an item.
+
+A refresh rewrites a memory into the layout and format the current files describe, and deletes what
+nothing in them needs any more. Keep no old format, copy or history of it.
 
 ### Changes to scepter
 - Before opening a pull request in scepter, run from its root, on the branch,

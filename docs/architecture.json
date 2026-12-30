@@ -152,8 +152,8 @@
       "sources": [
         {
           "path": "CLAUDE.md",
-          "line": 50,
-          "end_line": 52
+          "line": 57,
+          "end_line": 58
         }
       ],
       "pos": [
@@ -173,8 +173,8 @@
       "sources": [
         {
           "path": "CLAUDE.md",
-          "line": 74,
-          "end_line": 75
+          "line": 91,
+          "end_line": 92
         },
         {
           "path": ".github/CODEOWNERS",
@@ -419,8 +419,8 @@
       "sources": [
         {
           "path": "CLAUDE.md",
-          "line": 76,
-          "end_line": 77
+          "line": 109,
+          "end_line": 110
         }
       ],
       "pos": [
