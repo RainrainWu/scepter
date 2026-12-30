@@ -13,15 +13,14 @@ project state, people) never lives here; it stays in the work profile's memory.
 
 <img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, build their SOUL.md from one local clone of this repo that Umbrella syncs daily, and send /skill-name messages to their engineering, business and research skills, and each to the shared retro skill. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; Umbrella runs scripts/install.py on each sync, which creates the ~/.claude-work symlinks and renders the agents. A CI check runs scripts/check.py on every pull request to this repo, which the owner reviews." width="100%">
 
-- **Install:** `uv run scripts/install.py` symlinks `profile/CLAUDE.md`, `profile/output-specs.md`
-  and each skill into `~/.claude-work` and renders each agent definition there with this machine's
-  home folder, linking its references and assets back to the repo.
+- **Install:** `uv run scripts/install.py` links the profile and each skill into `~/.claude-work` and
+  renders each agent definition there. Re-run it after pulling a new skill or a change to an agent
+  definition.
   - code-maintainer's review criteria come from
     [touchstone](https://github.com/RainrainWu/touchstone), at the commit `uv.lock` pins, so the
     first install after that commit changes needs access to GitHub.
-  - Re-run it after pulling a new skill or a change to an agent definition.
-  - It replaces only the skills and agents it installed, so others in `~/.claude-work` stay.
-  - When it would overwrite anything else, it installs nothing.
+  - It replaces only the skills and agents it installed; when it would overwrite anything else, it
+    installs nothing.
 - **Cloud sessions:** they read `~/.claude`, so in the environment's setup script clone this repo to
   `~/.scepter` and link the skills and agents there:
 
@@ -55,7 +54,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/implement-issue</code></b> — Implement-and-review loop that opens or updates pull requests, never drafts, only once a full local review of the whole stack finds nothing to change, then labels them for the AI review, re-adds the label after each push for a new review, and fixes failing checks and AI review comments until both are clean (<a href="skills/implement-issue/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/implement-issue</code></b> — Implements a ticket, reviews it locally until nothing is left to change, opens or updates its pull requests, then fixes failing checks and AI review comments until both are clean (<a href="skills/implement-issue/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/implement-issue/implement.svg" alt="implement-issue implement flow" width="100%">
 
@@ -97,7 +96,7 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/codebase-atlas</code></b> — Weekly fathom atlas of a Python repository's default branch, cloned from its git URL into the scratchpad and kept locally: a risk heat map, a page per folder and a card per module, read by design, review and implementation (<a href="skills/codebase-atlas/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/codebase-atlas</code></b> — Weekly risk map of a Python repository, with a page per folder and a card per module, read by design, review and implementation (<a href="skills/codebase-atlas/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/codebase-atlas/refresh.svg" alt="codebase-atlas refresh flow" width="100%">
 
@@ -126,14 +125,14 @@ diagrams is in [docs/skills/README.md](docs/skills/README.md).
 </details>
 
 <details>
-<summary><b><code>/peer-pulse</code></b> — A private Artifact page with an overall, measured picture of a colleague: primary scope, most active areas, how their systems meet yours, collaboration risks to plan for against fixed thresholds and activity metrics (<a href="skills/peer-pulse/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/peer-pulse</code></b> — A private page on a colleague's work: scope, active areas, activity, how their systems meet yours, and collaboration risks to plan for (<a href="skills/peer-pulse/SKILL.md">SKILL.md</a>)</summary>
 
 <img src="docs/skills/peer-pulse/pulse.svg" alt="peer-pulse pulse flow" width="100%">
 
 </details>
 
 <details>
-<summary><b><code>/meeting-prep</code></b> — On request, a private Artifact page to read before a project progress sync (one team or several), a decision meeting or the team weekly: your part in it, the three documents to read first and the three attendees who matter, with their job titles and related work, and who owns which system; before a retrospective, the points worth raising, what to change and what to keep, each with examples from the period (<a href="skills/meeting-prep/SKILL.md">SKILL.md</a>)</summary>
+<summary><b><code>/meeting-prep</code></b> — A private page to read before a meeting: your part in it, the documents to read first, the attendees who matter and who owns which system; before a retrospective, the points worth raising (<a href="skills/meeting-prep/SKILL.md">SKILL.md</a>)</summary>
 
 <b>prep</b>
 

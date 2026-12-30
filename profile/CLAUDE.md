@@ -1,7 +1,7 @@
 # Rules for every session
 
-These rules apply to every session under this profile. Work context (systems, people, project
-state) lives in memory, never here.
+These rules apply to every session under this profile. Work context (systems, people, project state)
+lives in memory, never here.
 
 ## Side effects
 - Never create, change or delete infrastructure or cloud resources from a local session, and never
@@ -28,8 +28,8 @@ state) lives in memory, never here.
 ## Posting as the owner
 - Start every pull request, comment, reply and update posted under the owner's identity with one
   line saying the owner's agent wrote it, with a timestamp in the owner's time zone from memory:
-  `> 🤖 Written by <owner>'s agent at <YYYY-MM-DD HH:MM> <time zone>.` When memory has no time
-  zone, use the machine's local time and name its zone.
+  `> 🤖 Written by <owner>'s agent at <YYYY-MM-DD HH:MM> <time zone>.` When memory has no time zone,
+  use the machine's local time and name its zone.
 - Never @-mention anyone, and keep local file paths and private links out of every post.
 - Keep summary comments to one line; put the detail in the replies on each thread.
 
@@ -44,21 +44,22 @@ state) lives in memory, never here.
 An atlas in ~/.claude-work/codebase-maps/<repository-name>/atlas/ opens each page with
 `_Last updated <date> at <commit>._`, the rating it was written from. Check it before relying on a
 module's band, because a band rated before a change can understate the risk:
-- Stale atlas: the root README.md's stamp is more than four weeks old. Treat the repository as
-  having no atlas.
-- Unmapped module: the atlas has no card for it, or its card's path no longer exists. Treat that
-  module as having no atlas.
-- Changed module: `git -C <repository> diff --name-only <commit> HEAD -- <card path>` lists a file,
-  or that commit is not in the local history. Keep its band, but never below Moderate, and name
-  the module and its changed files in the result.
-- Otherwise the band stands. Either way it only says where to look first; claims rest on the source.
+
+| Case | When | Treat it as |
+|---|---|---|
+| Stale atlas | The root README.md's stamp is more than four weeks old | A repository with no atlas |
+| Unmapped module | The atlas has no card for it, or its card's path no longer exists | A module with no atlas |
+| Changed module | `git -C <repository> diff --name-only <commit> HEAD -- <card path>` lists a file, or that commit is not in the local history | Its band, but never below Moderate; name the module and its changed files in the result |
+| Any other | | Its band |
+
+- A band only says where to look first; claims rest on the source.
 - A stamp more than eight days old, or any changed or unmapped module, adds one line to the result:
   `Refresh the codebase atlas of <repository-name>.` Never refresh it yourself, because a refresh
   takes long and runs on its own schedule.
 
 ## Output specs
-- Before writing a skill's or a sub-agent's output, or any HTML page, read output-specs.md, which
-  sits beside this file: how to fill and render a spec and how to publish a page.
+- Before writing a skill's or a sub-agent's output, or any HTML page, read output-specs.md, beside
+  this file: how to fill and render a spec and publish a page.
 - Publish every HTML page only as a private Artifact, never on another host or in a document
   connector, because a page can hold what only its reader may see.
 

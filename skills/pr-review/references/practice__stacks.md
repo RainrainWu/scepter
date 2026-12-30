@@ -1,15 +1,15 @@
 # pr-review stacks
 
-In any mode, find the stack first and review it as one, so findings that span pull requests are
-not split across separate reviews. Read this first, with references/practice__modes.md.
+In any mode, find the stack first and review it as one, so findings that span pull requests are not
+split across separate reviews. Read this first, with references/practice__modes.md.
 
 Table of contents: Finding the stack, Collecting each pull request, Reviewing it as one.
 
 ## Finding the stack
 
-- A pull request is in a stack when its base branch is the head branch of another open pull
-  request, or its head branch is the base of another. Follow both directions until no open pull
-  request is left, whichever one the link named.
+- A pull request is in a stack when its base branch is the head branch of another open pull request,
+  or its head branch is the base of another. Follow both directions until no open pull request is
+  left, whichever one the link named.
 - Order the stack from the bottom (based on the default branch) to the top. A single pull request is
   a stack of one.
 - Pull requests from different authors can share a stack; each keeps its own author for its quality
@@ -29,12 +29,9 @@ Table of contents: Finding the stack, Collecting each pull request, Reviewing it
 - Give the review task every pull request's own diff and scope, and the whole stack's diff against
   the default branch as context only, so changes that only make sense together, or a later pull
   request that undoes an earlier one, are visible.
-- Give it each pull request's checks, and ask it to attribute each finding to one; a
-  finding that spans several goes on the lowest one it involves, and the others mention it in the
-  draft.
+- Give it each pull request's checks, and ask it to attribute each finding to one. When a finding
+  spans several, the lowest one holds it and the others mention it in the draft.
 - Anchor every comment to a line in its own pull request's diff and put it in that pull request's
   own pending review; never anchor one to the whole-stack diff, which no pull request shows.
-- One above a sent-back pull request is "after its base" (references/criteria__verdict.md): it gets
-  its own comments, but no suggested action until the base is fixed.
-- The suggested verdict, the pending review and the quality record are per pull request; the
-  draft lists them in stack order, and its summary gives the strictest verdict.
+- The suggested verdict, the pending review and the quality record are per pull request; the draft
+  lists them in stack order, and its summary gives the strictest verdict.
