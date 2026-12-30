@@ -26,7 +26,6 @@ Table of contents: Levels, Recurring findings.
 
 | Finding | concern | suggestion | nit |
 |---|---|---|---|
-| Code outside the module that owns its concern | It creates an import cycle or inverts the layers. | The next change will look for it in the wrong place. | Only its file placement differs. |
 | A missing or wrong type annotation | A wrong annotation on a public interface misleads its callers. | A new public function has none where its siblings do. | A local helper inside a test. |
 
 ## Recurring findings
