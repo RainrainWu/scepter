@@ -3,7 +3,7 @@ paths:
   - "bots/**"
 ---
 
-# SOUL.md
+# Bots
 
 - bots/<bot-name>/SOUL.md is the source of truth. Change a SOUL only in this repo; never edit a
   bot's local copy.

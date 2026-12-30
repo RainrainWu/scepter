@@ -172,7 +172,7 @@
       "sublabel": "SOUL.md per bot",
       "sources": [
         {
-          "path": ".claude/rules/bots/soul.md",
+          "path": ".claude/rules/bots.md",
           "line": 8,
           "end_line": 9
         },
@@ -418,7 +418,7 @@
       "sublabel": "memory: user",
       "sources": [
         {
-          "path": ".claude/rules/agents/definition.md",
+          "path": ".claude/rules/agents.md",
           "line": 18,
           "end_line": 19
         }
