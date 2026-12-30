@@ -26,8 +26,8 @@ by a proposal; findings there become feedback for the owner.
 
 - Tool: the same review comment recurs across pull requests → a lint rule or test in that
   repository, so it is caught before review.
-- Tool: proposals keep breaking a CLAUDE.md rule that a script could decide → a check in
-  scepter's scripts/check.py.
+- Tool: proposals keep breaking a CLAUDE.md or .claude/rules/ rule that a script could decide → a
+  check in scepter's scripts/check.py.
 - SOUL: events of one kind keep reaching the wrong skill → the routing in the SOUL.
 - Skill: a skill keeps running without an input it needs, because no gate stops it → the skill's
   gates.

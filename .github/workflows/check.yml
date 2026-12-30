@@ -41,7 +41,7 @@ jobs:
         run: uv run scripts/install.py --work-home "$RUNNER_TEMP/work-home"
 
       # No deny list here, which counts as an empty one: the real scan runs before a pull request is opened.
-      - name: Check the repository against CLAUDE.md
+      - name: Check the repository against its rules
         env:
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
         run: |

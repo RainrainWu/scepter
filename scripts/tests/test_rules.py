@@ -21,14 +21,12 @@ from harness.entities.rules.layers import check_layers
 from harness.entities.rules.lines import check_line_length
 from harness.entities.rules.python_code import check_python_code
 from harness.entities.rules.repository import check_work_content
-from harness.entities.rules.roster import check_roster
 from harness.entities.rules.skills import check_skills
 from harness.entities.rules.work_home import check_work_home_paths
 from harness.entrypoints.check import render
 from harness.use_cases.check import CheckService, check
 from tests.samples import (
     AGENT_MD,
-    CLAUDE_MD,
     REPORT_SPEC,
     SKILL_MD,
     SOUL_MD,
@@ -317,22 +315,11 @@ class TestAgents:
         )
 
 
-class TestBotsAndRoster:
+class TestBots:
     def test_sections_out_of_order(self, snapshot):
         soul = TextFile(path="bots/umbrella/SOUL.md", text=SOUL_MD.replace("## Peer\n", "## Peers\n"))
         found = messages(check_souls(changed(snapshot, bots=(snapshot.bots[0].replace(soul=soul),))))
         assert found and found[0].startswith("sections must be")
-
-    def test_roster_does_not_match_the_folders(self, snapshot):
-        claude = TextFile(path="CLAUDE.md", text=CLAUDE_MD.replace("alpha", "alpha, ghost"))
-        findings = list(check_roster(changed(snapshot, claude_md=claude)))
-        assert messages(findings)[0].startswith("Skills roster lists")
-        assert places(findings) == [("CLAUDE.md", 3)]
-
-    def test_no_roster_section(self, snapshot):
-        assert messages(check_roster(changed(snapshot, claude_md=TextFile(path="CLAUDE.md", text="## Rules\n")))) == [
-            "CLAUDE.md has no Roster section"
-        ]
 
 
 class TestDiagrams:

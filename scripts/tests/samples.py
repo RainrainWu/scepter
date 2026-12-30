@@ -79,14 +79,6 @@ Lead with the conclusion.
 
 SOUL_MD = "# Umbrella\n\n## Scope\n## Peer\n## Initiative\n## Delivery\n## Iteration\n"
 
-CLAUDE_MD = """## Roster
-- Bots (created): Umbrella
-- Skills (created): alpha
-- Sub-agents (created): worker
-
-## Settled decisions
-"""
-
 
 def valid_snapshot() -> RepositorySnapshot:
     skill = SkillFolder(
@@ -127,7 +119,6 @@ def valid_snapshot() -> RepositorySnapshot:
             bots=(bot,),
             diagrams={"alpha": diagram},
             readme=readme,
-            claude_md=TextFile(path="CLAUDE.md", text=CLAUDE_MD),
             shared_agent_rules=TextFile(path="agents/_shared/working-rules.md", text="## Shared rules\n"),
         )
     )

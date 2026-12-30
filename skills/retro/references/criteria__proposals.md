@@ -39,7 +39,7 @@ schema's enum, emoji included.
 - One line per field unless a list is needed; two or more links or items go in a list.
 - Carries its retro-log entry, which is added to the bot's retro-log.md once the proposal is
   accepted.
-- Follows CLAUDE.md: full names and the line limits.
+- Follows CLAUDE.md and .claude/rules/: full names and the line limits.
 - A change to a skill's process, inputs, user gates, delegated agents or outputs also updates its
   diagram source at docs/skills/<skill-name>/<mode>.json and regenerates the SVG, as
   docs/skills/README.md describes. Without Archify, say that the SVG still needs regenerating.

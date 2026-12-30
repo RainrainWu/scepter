@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check scepter against every rule in its CLAUDE.md that a tool can decide; see --help."""
+"""Check scepter against every rule in CLAUDE.md and .claude/rules/ that a tool can decide; see --help."""
 
 import sys
 
