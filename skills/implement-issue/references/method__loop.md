@@ -25,33 +25,33 @@ Table of contents: Before the first round, Each round, Stopping.
 
 ## Each round
 
-1. Implement: the implementation instance makes the change, or fixes the must-fix items from the
-   last review together with its should-fix items. It runs the project's checks, including the
+1. Implement: the implementation instance makes the change, or settles the last review's fix,
+   raise and clarify items as step 5 says. It runs the project's checks, including the
    combined check that continuous integration runs, and commits its work with the commit messages
    references/communication__pull-requests.md sets. Tell it never to push.
 2. After a round changes a lower branch of the stack, merge it into each branch above it, never
    rebasing.
 3. Review: start a new review instance for the full local review, at the effort the band of the
    riskiest module in the round's diff sets, on the same scale, with those modules' cards. It
-   returns a verdict, and the must-fix items, should-fix items, must-check items and questions of
-   each pull request.
+   returns a verdict, and the fix, raise, check and clarify items of each pull request.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.
-5. Decide: every must-fix item, should-fix item and question starts another round; the
-   implementation instance fixes them all and answers each question from the ticket, the design
-   spec or the repository, in the code or the commit message. A question none of them answers is a
-   key trade-off with no clear winner: a user gate. A break of a repository convention that cites
-   its precedent counts as must-fix here, whatever its impact, because this change is the owner's
-   own and holds the strictest standard. A must-check item starts no round, because only a person
-   can confirm it: it goes in the pull request's caveats.
+5. Decide: every fix, raise and clarify item starts another round, in which the implementation
+   instance makes every fix; changes what a raise item names, or says why it stays, which you
+   record in the loop state's decisions and the pull request's caveats; and answers each clarify
+   item from the ticket, the design spec or the repository, in the code or the commit message. An
+   item none of them settles is a key trade-off with no clear winner: a user gate. A break of a
+   repository convention that cites its precedent counts as a fix item here, whatever its handling,
+   because this change is the owner's own and holds the strictest standard. A check item starts no
+   round, because only a person can confirm it: it goes in the pull request's caveats.
 6. Record the round in the loop state file: the round number, each pull request's findings,
    the check results, the attempts on each failing check, and the decisions made.
 
 ## Stopping
 
 - The loop passes only when the review leaves nothing to change: no pull request of the stack has a
-  must-fix item, should-fix item or question, every check passed, and the same combined check that
+  fix, raise or clarify item, every check passed, and the same combined check that
   continuous integration runs passes on every branch; one tool passing on its own is informational.
 - Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
   one or one a watch cycle starts; the history in the loop state file carries over to later runs.

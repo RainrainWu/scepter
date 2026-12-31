@@ -3,21 +3,21 @@
   "title": "code-maintainer review result",
   "description": "What a review-mode task returns.",
   "type": "object",
-  "required": ["verdict", "must_fix", "should_fix", "must_check", "questions", "checks", "edits_made"],
+  "required": ["verdict", "fix", "raise", "check", "clarify", "checks_run", "edits_made"],
   "properties": {
     "verdict": { "title": "Verdict", "enum": ["pass", "changes required"] },
-    "must_fix": {
-      "title": "Must-fix",
+    "fix": {
+      "title": "Fix",
       "type": "array",
       "items": { "$ref": "#/$defs/finding" }
     },
-    "should_fix": {
-      "title": "Should-fix",
+    "raise": {
+      "title": "Raise",
       "type": "array",
-      "items": { "$ref": "#/$defs/finding" }
+      "items": { "$ref": "#/$defs/finding", "required": ["gain"] }
     },
-    "must_check": {
-      "title": "Must-check",
+    "check": {
+      "title": "Check",
       "type": "array",
       "items": {
         "type": "object",
@@ -33,23 +33,23 @@
         }
       }
     },
-    "questions": {
-      "title": "Questions",
+    "clarify": {
+      "title": "Clarify",
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["file", "line", "question"],
+        "required": ["file", "line", "question", "answer_changes"],
         "properties": {
           "change": { "title": "Change", "type": "string", "description": "With several changes." },
           "file": { "title": "File", "type": "string" },
           "line": { "title": "Line", "type": "integer", "minimum": 1 },
-          "question": { "title": "Question", "type": "string" }
+          "question": { "title": "Question", "type": "string" },
+          "answer_changes": { "title": "What the answer changes", "type": "string" }
         }
-      },
-      "description": "Split conventions and choices to ask the author about."
+      }
     },
-    "checks": {
-      "title": "Checks",
+    "checks_run": {
+      "title": "Checks run",
       "type": "array",
       "items": {
         "type": "object",
@@ -106,6 +106,7 @@
         "line": { "title": "Line", "type": "integer", "minimum": 1 },
         "problem": { "title": "Problem", "type": "string" },
         "impact": { "title": "Why it matters", "type": "string" },
+        "gain": { "title": "What leaving it gains", "type": "string", "description": "To raise only." },
         "fix": { "title": "Suggested fix", "type": "string" },
         "reach": {
           "title": "Reach",

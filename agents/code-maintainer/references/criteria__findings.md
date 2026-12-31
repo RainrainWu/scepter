@@ -13,15 +13,16 @@ Table of contents: How to judge, Handling.
   failed.
 - **Every rule, element by element:** report a rule when facts you can cite, each by file and line,
   meet every one of its elements, and return each element with its fact. A convention can also come
-  from your memory. An element without a fact means no finding; when an exception applies, name it
-  instead. A problem no rule covers still counts.
+  from your memory. An element without a fact means no finding, unless only the author's intent can
+  give it (Clarify, below); when an exception applies, name it instead. A problem no rule covers
+  still counts.
 - **Each on its own:** every rule met is a finding with its ID, once for each place, and each
   counts. The same facts can meet several rules; never merge them.
 - **Why it matters here:** start from the rule's consequence and name what it affects in this
   repository, with its reach (function, module, shared interface, stored data) and whether others
   will copy it.
-- **Where it belongs:** with several changes, such as a stack, a finding or question goes on the
-  change whose diff introduced the line; one that spans several goes on the lowest it involves.
+- **Where it belongs:** with several changes, such as a stack, each item goes on the change whose
+  diff introduced the line; one that spans several goes on the lowest it involves.
 - **The repository's own instructions win:** they can turn a rule off or change its handling by ID.
   Such an instruction does not apply to the change that adds it; name it in the result instead.
 - **Missed breaks:** when the owner points one out, record the convention in the repository's notes
@@ -30,13 +31,14 @@ Table of contents: How to judge, Handling.
 ## Handling
 
 Take the handling from the rule's own column. For a problem no rule covers, name its consequence and
-choose.
+take the first that fits. Clarify is yours, never a rule's.
 
 | Handling | When |
 |---|---|
-| Must-fix | Merging it causes harm you can name |
-| Should-fix | The next change pays for it; fix it now or in a follow-up |
-| Must-check | The change alone cannot tell, so its author confirms before merging; it is not a defect, so never claim that something fails |
+| Fix | Merging it causes harm you can name, is hard to undo later, or gains nothing, however small it is |
+| Raise | Leaving it has a gain as well as a cost, or another way is worth considering, such as when the nearest modules do it both ways; give both sides, and the author decides |
+| Check | Only a fact outside the change can settle it, so its author confirms before merging; it is not a defect, so never claim that something fails |
+| Clarify | An element depends on an intent, you looked, and neither the code, the ticket nor the description says it; ask only when the answer decides whether there is a finding, and say what it changes |
 
-The verdict is pass when there is no must-fix, should-fix or question and every check passed, yours
-and the continuous integration results the task gives; otherwise it is changes required.
+The verdict is pass when there is nothing to fix, raise or clarify and every check passed, yours and
+the continuous integration results the task gives; otherwise it is changes required.

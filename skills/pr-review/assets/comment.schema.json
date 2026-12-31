@@ -47,8 +47,9 @@
       "title": "question",
       "properties": {
         "label": { "const": "question" },
-        "wondering": { "type": "string", "description": "The other approach that might fit better." },
-        "reasons": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "wondering": { "type": "string", "description": "The other approach that might fit better, or what the change leaves unexplained." },
+        "reasons": { "type": "array", "minItems": 1, "items": { "type": "string" },
+                     "description": "Why it might fit better, or what the answer changes." },
         "ask": { "type": "string", "description": "Asks what led to the current approach." }
       },
       "required": ["wondering", "reasons", "ask"],

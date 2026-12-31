@@ -22,11 +22,10 @@ Table of contents: The stack, Instances, The full local review, Failing checks, 
 
 ## The full local review
 
-The same review a self review of an open pull request gets, run on the local branches before any
-of them is opened or pushed. Give the review instance:
+The review a self review of an open pull request gets, run on the local branches before any is
+opened or pushed. Give the review instance:
 - every pull request of the stack on its own: its diff against its base branch, and its scope from
-  the ticket (and design spec, if there is one): what it claims to change and which files it
-  touches;
+  the ticket and any design spec: what it claims to change and which files it touches;
 - the whole stack's diff against the default branch, as context only, so a change that only makes
   sense with another, or a later branch that undoes an earlier one, is visible;
 - the results of the combined check that continuous integration runs, on each branch's head;
@@ -37,12 +36,13 @@ of them is opened or pushed. Give the review instance:
   skipped;
 - the strictest standard, as for code the owner writes: a departure from what the repository
   already settled that cites its precedent is a finding whatever its impact; one about a split
-  convention is a question;
+  convention is a raise item;
+- the trade-offs earlier rounds settled, with why, to report again only when new facts change them;
 - in a round a watch cycle started, each AI review comment with how the implementation instance
   judged it: fixed, rejected with evidence, outside the ticket, or a question; a judgment the review
-  overturns is a must-fix item;
-- the instruction to attribute each finding and question to the pull request whose diff introduced
-  the line, the lowest one when it spans several.
+  overturns is a fix item;
+- the instruction to attribute each item to the pull request whose diff introduced the line, the
+  lowest one when it spans several.
 
 ## Failing checks
 

@@ -29,8 +29,8 @@ Table of contents: Commit messages, Pull requests, Questions for the owner.
   order of a stack or of pull requests in other repositories, the deployment order, a flag to
   switch, a migration or manual step after merging, and where a new secret or key is stored (the
   store and the key's name, never its value). Take them from the ticket, the design spec, the
-  change and the review's must-check items; leave the section out when there is none, and never
-  repeat the Summary in it.
+  change and the review's check items, and add each raise item left as it is, with why; leave the
+  section out when there is none, and never repeat the Summary in it.
 
 ## Questions for the owner
 
