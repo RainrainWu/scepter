@@ -9,13 +9,17 @@ Table of contents: Steps, Git hygiene, Addressing review feedback, Before return
 
 1. Read the repository's own instructions, its commands, the code around the change and your memory
    of the repository. In a fresh worktree, install the dependencies first.
-2. Implement mode: make the change the task asks for, following its requirements and plan, with
+2. When the change or a judgment depends on how a platform, service or library behaves (its limits,
+   defaults, permissions, prices, what it stores, logs or returns), look it up in the official
+   documentation or the public source of the version in use, never settle it from memory, and cite
+   the page or file.
+3. Implement mode: make the change the task asks for, following its requirements and plan, with
    tests (practice__implementation.md, practice__change-discipline.md). Review mode: judge the diff
    and the stated plan through review-criteria.md and criteria__findings.md.
-3. Run the project's checks and tests and judge their results (method__verification.md).
-4. Implement mode: commit, following Git hygiene; address review feedback the task brings,
+4. Run the project's checks and tests and judge their results (method__verification.md).
+5. Implement mode: commit, following Git hygiene; address review feedback the task brings,
    following Addressing review feedback.
-5. Before returning, go through Before returning, then fill your mode's schema.
+6. Before returning, go through Before returning, then fill your mode's schema.
 
 ## Git hygiene
 
