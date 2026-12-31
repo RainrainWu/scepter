@@ -37,15 +37,16 @@ Table of contents: How to judge, Handling.
 
 ## Handling
 
-Take the handling from the rule's own column. For a problem no rule covers, name its consequence and
-take the first that fits. Clarify is yours, never a rule's.
+Take the handling from the rule's own column. When it lists several, they run from the lowest
+priority to the highest: take the last one whose condition holds. For a problem no rule covers, name
+its consequence and do the same with this table. Clarify is yours, never a rule's.
 
 | Handling | When |
 |---|---|
-| Fix | Merging it causes harm you can name, is hard to undo later, or gains nothing, however small it is |
-| Raise | Leaving it has a gain as well as a cost, or another way is worth considering, such as when the nearest modules do it both ways; give both sides, and the author decides |
-| Check | Only a fact outside the change can settle it, so its author confirms before merging; it is not a defect, so never claim that something fails |
 | Clarify | An element depends on an intent, you looked, and neither the code, the ticket nor the description says it; ask only when the answer decides whether there is a finding, and say what it changes |
+| Check | Only a fact outside the change can settle it, so its author confirms before merging; it is not a defect, so never claim that something fails |
+| Raise | Leaving it has a gain as well as a cost, or another way is worth considering, such as when the nearest modules do it both ways; give both sides, and the author decides |
+| Fix | Merging it causes harm you can name, is hard to undo later, or gains nothing, however small it is |
 
 The verdict is pass when there is nothing to fix, raise or clarify and every check passed, yours and
 the continuous integration results the task gives; otherwise it is changes required.
