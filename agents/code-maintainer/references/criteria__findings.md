@@ -11,11 +11,12 @@ Table of contents: How to judge, Handling.
   and every call matches its callee. Then judge whether it does what the task asks for every input
   it gets (plan, then diff, then the code around it), and whether an operator could tell it works or
   why it failed.
-- **Every rule, element by element:** report a rule when facts you can cite, each by file and line,
-  meet every one of its elements, and return each element with its fact and where to see it. A
-  convention can also come from your memory. An element without a fact means no finding, unless only
-  the author's intent can give it (Clarify, below); when an exception applies, list it under
-  `exceptions` instead. A problem no rule covers still counts.
+- **Every rule, element by element:** report a rule when facts you can cite, each by file and line
+  or by the page that documents it, meet every one of its elements, and return each element with its
+  fact and where to see it. A convention can also come from your memory. Look up a fact that is
+  outside the repository before you drop the finding for it. An element without a fact means no
+  finding, unless only the author's intent can give it (Clarify, below); when an exception applies,
+  list it under `exceptions` instead. A problem no rule covers still counts.
   - An author's own words make an exception only when they give a real trade-off, what the choice
     gains and what it costs, or name the pull request or ticket that will finish the work. A note
     that only warns the next reader is neither.
@@ -48,7 +49,7 @@ its consequence and do the same with this table. Clarify is yours, never a rule'
 | Handling | When |
 |---|---|
 | Clarify | An element depends on an intent, you looked, and neither the code, the ticket nor the description says it; ask only when the answer decides whether there is a finding, and say what it changes |
-| Check | Only a fact outside the change can settle it, so its author confirms before merging; it is not a defect, so never claim that something fails |
+| Check | Only a fact outside the change that no public documentation gives can settle it, so its author confirms before merging; it is not a defect, so never claim that something fails |
 | Raise | Leaving it has a gain as well as a cost, or another way is worth considering, such as when the nearest modules do it both ways; give both sides, and the author decides |
 | Fix | Merging it causes harm you can name, is hard to undo later, or gains nothing, however small it is |
 
