@@ -9,7 +9,6 @@ from harness.adapters.criteria import TouchstoneCriteria
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.work_home import FilesystemLinkFolder, FilesystemWorkHome
 from harness.entities.installation import AGENTS
-from harness.entities.policy import CRITERIA_FILE
 from harness.use_cases.install import InstallService
 
 
@@ -57,8 +56,8 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
     for agent in plan.agents:
         source = f"{root}/agents/{agent.name}/{agent.name}.md"
         print(f"{work_home / AGENTS / agent.name / agent.name}.md rendered from {source}")
-        if agent.criteria is not None:
-            print(f"{work_home / AGENTS / agent.name / CRITERIA_FILE} written from touchstone")
+        for name in agent.imports:
+            print(f"{work_home / AGENTS / agent.name / name} written from touchstone")
     print(
         f"Start bot sessions with CLAUDE_CONFIG_DIR={work_home}, so agents, skills and agent memory resolve under it."
     )

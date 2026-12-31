@@ -21,7 +21,7 @@ from harness.entities.installation import (
     WorkHomeState,
 )
 from harness.entities.model import AgentFolder, RepositorySnapshot
-from harness.entities.policy import CRITERIA_FILE, CRITERIA_SELECTION, HOME_PLACEHOLDER
+from harness.entities.policy import CRITERIA_FILE, CRITERIA_SELECTION, FINDINGS_FILE, HOME_PLACEHOLDER
 from harness.use_cases.install import InstallService, inspected_paths, plan_installation, plan_linking
 from tests.samples import AGENT_MD, StaticCriteria, StaticRepository, valid_snapshot, with_agent_md
 
@@ -30,7 +30,7 @@ WORK_HOME = "/work & home"
 OWN_SYMLINK = Symlink(target="/repository/agents")
 FOREIGN_SYMLINK = Symlink(target="/elsewhere/agents")
 LINK_FOLDER = "/other"
-CRITERIA = "# Review criteria\n"
+IMPORTS = {CRITERIA_FILE: "# Review criteria\n", FINDINGS_FILE: "{}"}
 IMPORTING_AGENT_MD = f"{AGENT_MD}- {HOME_PLACEHOLDER}/agents/worker/{CRITERIA_FILE}: before a verdict.\n"
 SKILL_LINK = ("skills/alpha", f"{WORK_HOME}/skills/alpha")
 AGENT_LINK = ("agents/worker.md", f"{WORK_HOME}/agents/worker/worker.md")
@@ -44,7 +44,7 @@ def state(entries: dict[str, Entry] | None = None, managed: Iterable[str] | None
 
 
 def plan(work_home: WorkHomeState) -> InstallPlan:
-    return plan_installation(valid_snapshot(), work_home, REPOSITORY, CRITERIA)
+    return plan_installation(valid_snapshot(), work_home, REPOSITORY, IMPORTS)
 
 
 class TestPlan:
@@ -66,13 +66,15 @@ class TestPlan:
 
     def test_appends_the_shared_rules_to_every_agent(self):
         rules = TextFile(path="agents/_shared/working-rules.md", text=f"See {HOME_PLACEHOLDER}.\n")
-        shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY, CRITERIA)
+        shared = plan_installation(valid_snapshot().replace(shared_agent_rules=rules), state(), REPOSITORY, IMPORTS)
         assert shared.agents[0].definition.endswith(f"when returning.\n\nSee {WORK_HOME}.\n")
 
-    def test_gives_the_criteria_only_to_an_agent_that_links_them(self):
+    def test_gives_an_agent_only_the_imported_files_it_links(self):
         importing = with_agent_md(valid_snapshot(), IMPORTING_AGENT_MD)
-        assert plan_installation(importing, state(), REPOSITORY, CRITERIA).agents[0].criteria == CRITERIA
-        assert plan(state()).agents[0].criteria is None
+        assert plan_installation(importing, state(), REPOSITORY, IMPORTS).agents[0].imports == {
+            CRITERIA_FILE: IMPORTS[CRITERIA_FILE]
+        }
+        assert plan(state()).agents[0].imports == {}
 
     def test_refuses_real_files_and_an_agents_folder_it_did_not_create(self):
         refused = plan(state({"CLAUDE.md": RegularFile(), "agents": Folder()}))
@@ -128,7 +130,7 @@ class TestPlan:
 
     def test_skips_an_agent_without_a_definition(self):
         snapshot = valid_snapshot().replace(agents=(AgentFolder(name="empty", definition=None),))
-        skipped = plan_installation(snapshot, state(), REPOSITORY, CRITERIA)
+        skipped = plan_installation(snapshot, state(), REPOSITORY, IMPORTS)
         assert skipped.agents == ()
         assert "which has no empty.md" in skipped.warnings[0]
 
@@ -241,6 +243,7 @@ class TestWorkHomeOnDisk:
         criteria = disk.agents / "worker" / CRITERIA_FILE
         disk.install(with_agent_md(valid_snapshot(), IMPORTING_AGENT_MD))
         assert criteria.read_text() == " ".join(CRITERIA_SELECTION.include)
+        assert not (disk.agents / "worker" / FINDINGS_FILE).exists()
         disk.install()
         assert not criteria.exists()
 

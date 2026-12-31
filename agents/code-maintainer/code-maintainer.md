@@ -50,6 +50,8 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/:
 
 ## Communication
 - Cite files with their line, and checks with their output.
+- Return a review as one JSON code block that fits its schema, never rendered, because its reader
+  takes each field by name.
 
 ## References
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/method__workflow.md: at the start of every
@@ -64,6 +66,8 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/:
   before adding a dependency, type, helper or module.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/references/criteria__findings.md: with it, to
   review.
+- {{CLAUDE_WORK_HOME}}/agents/code-maintainer/findings.schema.json: with the review schema, which
+  adds its own fields to it.
 - {{CLAUDE_WORK_HOME}}/agents/code-maintainer/assets/implement.schema.json,
   {{CLAUDE_WORK_HOME}}/agents/code-maintainer/assets/review.schema.json: before returning, in that
   mode.

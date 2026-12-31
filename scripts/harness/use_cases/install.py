@@ -1,6 +1,7 @@
 """Plans an install into the work configuration folder and, on request, links into another one."""
 
 import re
+from collections.abc import Mapping
 
 from harness.entities.installation import (
     AGENTS,
@@ -18,7 +19,7 @@ from harness.entities.installation import (
     WorkHomeState,
 )
 from harness.entities.model import RepositorySnapshot
-from harness.entities.policy import AGENT_LINK_PREFIX, CRITERIA_FILE, CRITERIA_SELECTION, HOME_PLACEHOLDER
+from harness.entities.policy import AGENT_LINK_PREFIX, CRITERIA_SELECTION, HOME_PLACEHOLDER
 from harness.use_cases.ports import CriteriaSource, LinkFolderTarget, RepositorySource, WorkHomeTarget
 
 
@@ -43,7 +44,7 @@ def inspected_paths(snapshot: RepositorySnapshot) -> tuple[str, ...]:
 
 
 def plan_installation(
-    snapshot: RepositorySnapshot, state: WorkHomeState, repository_root: str, criteria: str
+    snapshot: RepositorySnapshot, state: WorkHomeState, repository_root: str, imports: Mapping[str, str]
 ) -> InstallPlan:
     problems: list[str] = []
     warnings: list[str] = []
@@ -82,12 +83,16 @@ def plan_installation(
         definition = f"{agent.definition.text}\n{snapshot.shared_agent_rules.text}".replace(
             HOME_PLACEHOLDER, state.root
         )
-        imports_criteria = f"{AGENT_LINK_PREFIX}{agent.name}/{CRITERIA_FILE}" in agent.definition.text
+        linked = {
+            name: text
+            for name, text in imports.items()
+            if f"{AGENT_LINK_PREFIX}{agent.name}/{name}" in agent.definition.text
+        }
         agents.append(
             RenderedAgent(
                 name=agent.name,
                 definition=definition,
-                criteria=criteria if imports_criteria else None,
+                imports=linked,
                 folders=folders,
             )
         )
@@ -216,7 +221,7 @@ class InstallService:
         snapshot = self._repository.snapshot()
         targets = [link.target for link in link_targets(snapshot, self._repository_root)]
         state = self._work_home.inspect(inspected_paths(snapshot), targets)
-        plan = plan_installation(snapshot, state, self._repository_root, self._criteria.criteria(CRITERIA_SELECTION))
+        plan = plan_installation(snapshot, state, self._repository_root, self._criteria.files(CRITERIA_SELECTION))
         if self._link_folder is not None:
             link_state = self._link_folder.inspect(inspected_link_paths(snapshot, state.root))
             plan = plan.replace(linking=plan_linking(snapshot, link_state, state.root))

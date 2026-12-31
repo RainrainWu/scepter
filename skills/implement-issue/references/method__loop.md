@@ -33,7 +33,8 @@ Table of contents: Before the first round, Each round, Stopping.
    rebasing.
 3. Review: start a new review instance for the full local review, at the effort the band of the
    riskiest module in the round's diff sets, on the same scale, with those modules' cards. It
-   returns a verdict, and the fix, raise, check and clarify items of each pull request.
+   returns a verdict and each pull request's findings, whose `handling` is fix, raise, check or
+   clarify.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.

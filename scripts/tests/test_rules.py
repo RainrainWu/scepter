@@ -255,6 +255,8 @@ class TestAgents:
             return f"{AGENT_MD}- {HOME_PLACEHOLDER}/agents/worker/{name}: before a verdict.\n"
 
         assert agent_findings(snapshot, link("review-criteria.md")) == []
+        assert agent_findings(snapshot, link("findings.schema.json")) == []
+        assert "links other.schema.json, which does not exist" in agent_findings(snapshot, link("other.schema.json"))
         assert "links criteria.md, which does not exist" in agent_findings(snapshot, link("criteria.md"))
 
     def test_wrong_effort_and_memory(self, snapshot):

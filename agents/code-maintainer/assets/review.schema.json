@@ -3,48 +3,52 @@
   "title": "code-maintainer review result",
   "description": "What a review-mode task returns.",
   "type": "object",
-  "required": ["verdict", "fix", "raise", "check", "clarify", "checks_run", "edits_made"],
+  "required": ["verdict", "changes", "checks_run", "edits_made"],
   "properties": {
     "verdict": { "title": "Verdict", "enum": ["pass", "changes required"] },
-    "fix": {
-      "title": "Fix",
+    "changes": {
+      "title": "Changes",
       "type": "array",
-      "items": { "$ref": "#/$defs/finding" }
-    },
-    "raise": {
-      "title": "Raise",
-      "type": "array",
-      "items": { "$ref": "#/$defs/finding", "required": ["gain"] }
-    },
-    "check": {
-      "title": "Check",
-      "type": "array",
+      "minItems": 1,
+      "description": "Each change of the task, in its order.",
       "items": {
+        "description": "touchstone's form for a review, with the fields below added.",
+        "allOf": [{ "$ref": "../findings.schema.json" }],
         "type": "object",
-        "required": ["file", "line", "confirm"],
-        "dependentRequired": { "rule": ["elements_met"] },
+        "required": ["change"],
         "properties": {
-          "rule": { "title": "Rule", "type": "string", "description": "Left out when no rule covers it." },
-          "elements_met": { "title": "Elements met", "$ref": "#/$defs/elements_met" },
-          "change": { "title": "Change", "type": "string", "description": "With several changes." },
-          "file": { "title": "File", "type": "string" },
-          "line": { "title": "Line", "type": "integer", "minimum": 1 },
-          "confirm": { "title": "Confirm", "type": "string", "description": "What the author confirms before merging." }
-        }
-      }
-    },
-    "clarify": {
-      "title": "Clarify",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["file", "line", "question", "answer_changes"],
-        "properties": {
-          "change": { "title": "Change", "type": "string", "description": "With several changes." },
-          "file": { "title": "File", "type": "string" },
-          "line": { "title": "Line", "type": "integer", "minimum": 1 },
-          "question": { "title": "Question", "type": "string" },
-          "answer_changes": { "title": "What the answer changes", "type": "string" }
+          "change": { "title": "Change", "type": "string", "description": "Its pull request or branch." },
+          "findings": {
+            "title": "Findings",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "if": { "properties": { "handling": { "enum": ["fix", "raise"] } } },
+              "then": { "required": ["category", "reach", "likely_copied", "recurring"] },
+              "properties": {
+                "category": {
+                  "title": "Category",
+                  "enum": ["Consistency", "Security", "Function", "Rigor", "Verification", "Interface",
+                           "Utility"]
+                },
+                "reach": {
+                  "title": "Reach",
+                  "enum": ["function", "module", "shared interface", "public interface", "stored data"]
+                },
+                "likely_copied": { "title": "Likely copied", "type": "boolean" },
+                "precedent": {
+                  "title": "Precedent",
+                  "type": "string",
+                  "description": "File and line of the convention it departs from."
+                },
+                "recurring": {
+                  "title": "Recurring",
+                  "type": "boolean",
+                  "description": "Memory records it in this repository before."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -66,65 +70,6 @@
       "type": "array",
       "items": { "type": "string" },
       "description": "Expected to be empty."
-    }
-  },
-  "$defs": {
-    "category": {
-      "enum": ["Consistency", "Security", "Function", "Rigor", "Verification", "Interface", "Utility"]
-    },
-    "elements_met": {
-      "title": "Elements met",
-      "type": "array",
-      "minItems": 1,
-      "description": "Every element of the rule, in its order.",
-      "items": {
-        "type": "object",
-        "required": ["element", "fact"],
-        "properties": {
-          "element": { "title": "Element", "type": "string" },
-          "fact": { "title": "Fact", "type": "string", "description": "What meets it, with its file and line." }
-        }
-      }
-    },
-    "finding": {
-      "type": "object",
-      "required": [
-        "category", "file", "line", "problem", "impact", "fix", "reach", "likely_copied",
-        "recurring"
-      ],
-      "dependentRequired": { "rule": ["elements_met"] },
-      "properties": {
-        "category": { "title": "Category", "$ref": "#/$defs/category" },
-        "rule": {
-          "title": "Rule",
-          "type": "string",
-          "description": "Its ID in the criteria, such as FU-004; left out when no rule covers it."
-        },
-        "elements_met": { "title": "Elements met", "$ref": "#/$defs/elements_met" },
-        "change": { "title": "Change", "type": "string", "description": "With several changes." },
-        "file": { "title": "File", "type": "string" },
-        "line": { "title": "Line", "type": "integer", "minimum": 1 },
-        "problem": { "title": "Problem", "type": "string" },
-        "impact": { "title": "Why it matters", "type": "string" },
-        "gain": { "title": "What leaving it gains", "type": "string", "description": "To raise only." },
-        "fix": { "title": "Suggested fix", "type": "string" },
-        "reach": {
-          "title": "Reach",
-          "enum": ["function", "module", "shared interface", "public interface", "stored data"]
-        },
-        "likely_copied": { "title": "Likely copied", "type": "boolean" },
-        "precedent": {
-          "title": "Precedent",
-          "type": "string",
-          "description": "File and line of the convention it departs from."
-        },
-        "exception_considered": { "title": "Exception considered", "type": "string" },
-        "recurring": {
-          "title": "Recurring",
-          "type": "boolean",
-          "description": "Memory records it in this repository before."
-        }
-      }
     }
   }
 }

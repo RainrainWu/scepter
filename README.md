@@ -16,7 +16,7 @@ project state, people) never lives here; it stays in the work profile's memory.
 - **Install:** `uv run scripts/install.py` links the profile and each skill into `~/.claude-work` and
   renders each agent definition there. Re-run it after pulling a new skill or a change to an agent
   definition.
-  - code-maintainer's review criteria come from
+  - code-maintainer's review criteria and the form of its findings come from
     [touchstone](https://github.com/RainrainWu/touchstone), at the commit `uv.lock` pins, so the
     first install after that commit changes needs access to GitHub.
   - It replaces only the skills and agents it installed; when it would overwrite anything else, it

@@ -58,11 +58,11 @@ class Link(Value):
 
 
 class RenderedAgent(Value):
-    """An agent definition with its placeholder replaced, what its install links to by name, and imported criteria."""
+    """An agent definition with its placeholder replaced, and the links and imported files beside it, by name."""
 
     name: str
     definition: str
-    criteria: str | None = None
+    imports: dict[str, str] = Field(default_factory=dict)
     folders: tuple[Link, ...] = ()
 
 

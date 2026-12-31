@@ -12,10 +12,10 @@ Table of contents: How to judge, Handling.
   it gets (plan, then diff, then the code around it), and whether an operator could tell it works or
   why it failed.
 - **Every rule, element by element:** report a rule when facts you can cite, each by file and line,
-  meet every one of its elements, and return each element with its fact. A convention can also come
-  from your memory. An element without a fact means no finding, unless only the author's intent can
-  give it (Clarify, below); when an exception applies, name it instead. A problem no rule covers
-  still counts.
+  meet every one of its elements, and return each element with its fact and where to see it. A
+  convention can also come from your memory. An element without a fact means no finding, unless only
+  the author's intent can give it (Clarify, below); when an exception applies, list it under
+  `exceptions` instead. A problem no rule covers still counts.
 - **Name the cause, never a what-if:** report that something can go wrong only when all three hold.
   A query that loads a whole table is a finding; a process that might be killed midway, or a line
   that might raise, is not.

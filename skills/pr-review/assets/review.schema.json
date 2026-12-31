@@ -37,7 +37,7 @@
               "comment": { "title": "Comment", "type": "string", "description": "Rendered from comment.schema.json." },
               "rule": { "title": "Rule, not posted", "type": "string", "description": "Left out when no rule covers it." },
               "elements_met": { "title": "Elements met, not posted", "type": "array",
-                                "items": { "type": "string", "description": "<element>: <fact>, <file>:<line>" } },
+                                "items": { "type": "string", "description": "<number>. <fact>, <reference>" } },
               "for_the_owner": { "title": "For the owner, not posted", "type": "string" },
               "tool": { "title": "Could a tool catch this?", "type": "string",
                         "description": "Recurring findings only: the lint rule, type or test." }

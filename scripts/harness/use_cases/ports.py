@@ -14,8 +14,8 @@ class RepositorySource(Protocol):
 
 
 class CriteriaSource(Protocol):
-    def criteria(self, selection: CriteriaSelection) -> str:
-        """Write the selected review criteria as one document."""
+    def files(self, selection: CriteriaSelection) -> dict[str, str]:
+        """Write each of IMPORTED_FILES by name: the selected review criteria, and the form of a review's findings."""
 
 
 class ChangeSource(Protocol):
