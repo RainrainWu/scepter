@@ -22,7 +22,7 @@
     "comments": {
       "title": "Comments",
       "type": "object",
-      "required": ["items", "minor_findings_dropped", "not_placed_inline", "pending_review"],
+      "required": ["items", "not_placed_inline", "pending_review"],
       "properties": {
         "items": {
           "title": "Comments",
@@ -44,7 +44,6 @@
             }
           }
         },
-        "minor_findings_dropped": { "title": "Minor findings dropped", "type": "integer", "minimum": 0 },
         "not_placed_inline": { "title": "Not placed inline", "type": "array", "items": { "type": "string" } },
         "pending_review": { "title": "Pending review", "type": "string",
                             "description": "Link and pass or fail per comment; or \"not created\" and why." }

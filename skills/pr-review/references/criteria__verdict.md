@@ -19,12 +19,12 @@ Take the first row that applies.
 | Approve | Nothing, or only nits | Ask the owner |
 
 Count every labeled finding, including one left out of the comments because an open thread already
-raises it, its line is outside the diff, or the comment limit dropped it.
+raises it or its line is outside the diff.
 
 ## What follows
 
 - **Review body:** one line asking the author to address the concerns and request review again, then
-  each concern in one line with its location, at most five. It critiques the code, never the author.
+  each concern in one line with its location. It critiques the code, never the author.
 - **Ask the owner:** the caller asks one question per stack: apply the suggested action (submit the
   pending review requesting changes with the drafted body, or approving), leave it pending, or
   neither. When the owner reads the change first, the pending review waits for them.
