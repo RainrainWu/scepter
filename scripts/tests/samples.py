@@ -8,7 +8,7 @@ from harness.entities.files import TextFile
 from harness.entities.findings import Finding
 from harness.entities.installation import CriteriaSelection
 from harness.entities.model import AgentFolder, BotFolder, DiagramFolder, RepositorySnapshot, SkillFolder
-from harness.entities.policy import HOME_PLACEHOLDER
+from harness.entities.policy import CRITERIA_FILE, FINDINGS_FILE, HOME_PLACEHOLDER
 from harness.use_cases.check import parsed
 
 SKILL_MD = """---
@@ -154,10 +154,10 @@ def places(findings: Iterable[Finding]) -> list[tuple[str, int]]:
 
 
 class StaticCriteria:
-    """A criteria source that writes what it is asked to include."""
+    """A criteria source that writes what it is asked to include, and an empty findings schema."""
 
-    def criteria(self, selection: CriteriaSelection) -> str:
-        return " ".join(selection.include)
+    def files(self, selection: CriteriaSelection) -> dict[str, str]:
+        return {CRITERIA_FILE: " ".join(selection.include), FINDINGS_FILE: "{}"}
 
 
 class StaticRepository:

@@ -4,15 +4,18 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import pytest
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 
 from harness.adapters.criteria import TouchstoneCriteria
 from harness.adapters.deny_list import EnvironmentDenyList
 from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
 from harness.entities.model import DenyListTerms, DenyListUnusable
-from harness.entities.policy import CRITERIA_SELECTION
+from harness.entities.policy import CRITERIA_FILE, CRITERIA_SELECTION, FINDINGS_FILE
 from harness.entrypoints import check, install
 
 
@@ -37,14 +40,40 @@ def minimal_repository(root: Path) -> Path:
 
 
 class TestCriteria:
+    root = Path(__file__).resolve().parents[2]
+    files = TouchstoneCriteria().files(CRITERIA_SELECTION)
+
+    def spec(self, path: str) -> dict[str, Any]:
+        return json.loads((self.root / path).read_text(encoding="utf-8"))
+
+    def review_problems(self, finding: dict[str, Any]) -> list[str]:
+        """Check a review of one finding against code-maintainer's spec and the touchstone form it builds on."""
+        form = Resource.from_contents(json.loads(self.files[FINDINGS_FILE]))
+        registry = Registry().with_resource(f"../{FINDINGS_FILE}", form)
+        spec = Draft202012Validator(self.spec("agents/code-maintainer/assets/review.schema.json"), registry=registry)
+        change = {"change": "feat/one", "commit": "3f1c0d9", "findings": [finding], "exceptions": []}
+        review = {"verdict": "changes required", "changes": [change], "checks_run": [], "edits_made": []}
+        return [problem.message for problem in spec.iter_errors(review)]
+
     def test_the_review_specs_list_every_category_of_the_criteria(self):
-        root = Path(__file__).resolve().parents[2]
-        categories = re.findall(r"^## (.+)$", TouchstoneCriteria().criteria(CRITERIA_SELECTION), re.MULTILINE)
-        agent = json.loads((root / "agents/code-maintainer/assets/review.schema.json").read_text(encoding="utf-8"))
-        skill = json.loads((root / "skills/pr-review/assets/review.schema.json").read_text(encoding="utf-8"))
-        record = skill["properties"]["pull_requests"]["items"]["properties"]["concern_categories"]
-        assert set(agent["$defs"]["category"]["enum"]) == set(categories)
-        assert set(record["items"]["enum"]) == set(categories)
+        categories = re.findall(r"^## (.+)$", self.files[CRITERIA_FILE], re.MULTILINE)
+        change = self.spec("agents/code-maintainer/assets/review.schema.json")["properties"]["changes"]["items"]
+        category = change["properties"]["findings"]["items"]["properties"]["category"]
+        record = self.spec("skills/pr-review/assets/review.schema.json")["properties"]["pull_requests"]["items"]
+        assert set(category["enum"]) == set(categories)
+        assert set(record["properties"]["concern_categories"]["items"]["enum"]) == set(categories)
+
+    def test_a_review_holds_touchstones_fields_and_its_own(self):
+        place = {"path": "src/consumer.py", "start_line": 42, "end_line": 45}
+        element = {"number": 1, "fact": "The queue can deliver twice", "reference": "infra/queue.tf:12"}
+        shared = {"rule": "FU-007", "location": place, "elements": [element]}
+        check = shared | {"handling": "check", "confirm": "The queue exists"}
+        fix = shared | {"handling": "fix", "problem": "Stored twice", "consequence": "Wrong total", "fix": "Skip it"}
+        own = {"category": "Function", "reach": "module", "likely_copied": False, "recurring": False}
+        assert self.review_problems(check) == []
+        assert self.review_problems(fix | own) == []
+        assert self.review_problems(fix) != []
+        assert self.review_problems({name: value for name, value in (fix | own).items() if name != "elements"}) != []
 
 
 class TestGit:

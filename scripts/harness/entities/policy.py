@@ -19,7 +19,12 @@ AGENT_EFFORT = "high"
 AGENT_MEMORY = "user"
 HOME_PLACEHOLDER = "{{CLAUDE_WORK_HOME}}"
 AGENT_LINK_PREFIX = f"{HOME_PLACEHOLDER}/agents/"
-CRITERIA_FILE = "review-criteria.md"  # installed from touchstone beside the definition of each agent that links it
+CRITERIA_FILE = "review-criteria.md"
+FINDINGS_FILE = "findings.schema.json"
+IMPORTED_FILES = (
+    CRITERIA_FILE,
+    FINDINGS_FILE,
+)  # installed from touchstone beside each agent definition that links them
 CRITERIA_SELECTION = CriteriaSelection(include=("baseline", "web-service", "event-driven", "deployment"))
 HOOK_DIRECTORIES = (".githooks", ".husky", ".git-hooks")
 

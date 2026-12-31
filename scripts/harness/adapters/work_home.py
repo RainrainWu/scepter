@@ -20,7 +20,6 @@ from harness.entities.installation import (
     Symlink,
     WorkHomeState,
 )
-from harness.entities.policy import CRITERIA_FILE
 
 # The agents folder holds this file when an install created it, listing the agents it put there.
 MARKER = ".managed-by-install"
@@ -68,8 +67,8 @@ class FilesystemWorkHome:
                 folder = staging / agent.name
                 folder.mkdir()
                 (folder / f"{agent.name}.md").write_text(agent.definition, encoding="utf-8")
-                if agent.criteria is not None:
-                    (folder / CRITERIA_FILE).write_text(agent.criteria, encoding="utf-8")
+                for name, text in agent.imports.items():
+                    (folder / name).write_text(text, encoding="utf-8")
                 for link in agent.folders:
                     (folder / link.link).symlink_to(link.target, target_is_directory=True)
             agents = self._root / AGENTS
