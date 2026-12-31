@@ -16,6 +16,10 @@ Table of contents: How to judge, Handling.
   convention can also come from your memory. An element without a fact means no finding, unless only
   the author's intent can give it (Clarify, below); when an exception applies, list it under
   `exceptions` instead. A problem no rule covers still counts.
+  - An author's own words make an exception only when they give a real trade-off, what the choice
+    gains and what it costs, or name the pull request or ticket that will finish the work. A note
+    that only warns the next reader is neither.
+  - An exception clears its own rule alone: go on with the others.
 - **Name the cause, never a what-if:** report that something can go wrong only when all three hold.
   A query that loads a whole table is a finding; a process that might be killed midway, or a line
   that might raise, is not.
