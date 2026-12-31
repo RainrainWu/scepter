@@ -24,5 +24,4 @@ Comments are scanned by people, so keep them skimmable:
   the draft for the owner.
 - Comment on the change itself. Findings about the description's wording, the rollout timing or the
   ticket's scope go in the draft for the owner, never in a comment, except a check.
-- At most five comments that are neither concerns nor checks, the ones that matter most. Report how
-  many minor findings were dropped, without listing them.
+- Post every comment in one round, however many, because one held back costs the author another.
