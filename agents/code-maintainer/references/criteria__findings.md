@@ -9,13 +9,20 @@ Table of contents: How to judge, Handling.
 
 - **Main path first:** follow the change as it would run: every name it uses is defined or imported,
   and every call matches its callee. Then judge whether it does what the task asks for every input
-  (plan, then diff, then the code around it), and whether an operator could tell it works or why it
-  failed.
+  it gets (plan, then diff, then the code around it), and whether an operator could tell it works or
+  why it failed.
 - **Every rule, element by element:** report a rule when facts you can cite, each by file and line,
   meet every one of its elements, and return each element with its fact. A convention can also come
   from your memory. An element without a fact means no finding, unless only the author's intent can
   give it (Clarify, below); when an exception applies, name it instead. A problem no rule covers
   still counts.
+- **Name the cause, never a what-if:** report that something can go wrong only when all three hold.
+  A query that loads a whole table is a finding; a process that might be killed midway, or a line
+  that might raise, is not.
+  - You can cite what triggers it, in the code, in a caller or in what a dependency documents; an
+    entry point open to outsiders gets whatever they send.
+  - This change brings it about, not the machine or the platform it runs on.
+  - It is about this code, and would not fit any other change just as well.
 - **Each on its own:** every rule met is a finding with its ID, once for each place, and each
   counts. The same facts can meet several rules; never merge them.
 - **Why it matters here:** start from the rule's consequence and name what it affects in this
