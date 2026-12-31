@@ -9,10 +9,10 @@ SKILLS = "skills"
 
 
 class CriteriaSelection(Value):
-    """The violations to import from touchstone; each field takes its bundles and IDs, such as SE-001."""
+    """The violations to import from touchstone, included by bundle or ID, such as SE-001, and excluded by ID."""
 
     include: tuple[str, ...]
-    exclude: tuple[str, ...] = ()
+    exclude_rules: tuple[str, ...] = ()
 
 
 class Missing(Value):

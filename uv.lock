@@ -506,7 +506,7 @@ dev = [
 [[package]]
 name = "touchstone"
 version = "1.0.0"
-source = { git = "https://github.com/RainrainWu/touchstone#970660a2140bb1b182a5c273c26ec1381cd346d1" }
+source = { git = "https://github.com/RainrainWu/touchstone#bcaa86293a194b7d3e52c4c7bdb2649b8b654e9e" }
 
 [[package]]
 name = "ty"
