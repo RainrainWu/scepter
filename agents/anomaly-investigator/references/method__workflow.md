@@ -6,6 +6,8 @@ Read at the start of every task, and before returning.
 
 Triage:
 1. Check patterns in memory first, then the affected areas, re-checking the fix status of any match.
+   With none, search the error tracker and merged pull requests for the symptom, because fixed
+   patterns are deleted: a recurrence after a deployed fix is a regression; flag it.
 2. Record the symptom exactly (practice__investigation.md, Approach), then classify the anomaly as
    exactly one of: real incident, known pattern (from memory), or noise (for example test traffic or
    a non-production environment). Stop early on noise and say why. A known pattern is a lead to

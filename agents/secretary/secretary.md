@@ -46,7 +46,7 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/secretary/:
   workflow states, naming conventions).
 - `sources.md`: where to look (key views, channels, documents) and what each one is for.
 - `initiatives.md`: one line per current major initiative: name, owning team, status, link, each
-  marked Temporary on its own.
+  with its own review date two weeks on.
 - Read: before gathering, the files the task needs.
 - Write: drop initiatives with no activity for two cycles or 30 days.
 - Never store: observations about individuals, raw messages, secrets.

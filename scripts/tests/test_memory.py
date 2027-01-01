@@ -58,10 +58,8 @@ class TestReviewDates:
     @pytest.mark.parametrize(
         ("kind", "last_day", "due_day"),
         [
-            ("Temporary", "2027-02-16", "2027-02-15"),
             ("Fact", "2027-01-31", "2027-01-30"),
             ("Decision", "2027-01-01", "2026-12-31"),
-            ("Closed", "2026-12-02", "2026-12-01"),
         ],
     )
     def test_each_kind_is_due_after_its_own_time(self, kind, last_day, due_day):
@@ -75,15 +73,15 @@ class TestReviewDates:
         assert len(found(section("_Review by 2027-03-01._"))) == 1
 
     def test_entries_can_carry_it_instead_of_the_section(self):
-        kept = "- One, wrapped\n  here. _Closed, confirmed 2027-02-01._"
+        kept = "- One, wrapped\n  here. _Fact, confirmed 2027-02-01._"
         assert found(section(kept)) == []
-        assert found(section(f"{kept}\n- Two. _Temporary, confirmed 2027-02-01._")) == [
+        assert found(section(f"{kept}\n- Two. _Review by 2027-02-15._")) == [
             ("repos/alpha.md", 4, 'an entry in "Testing" has been due for review since 2027-02-15')
         ]
         assert "neither starts with" in found(section(f"{kept}\n- Two."))[0][2]
 
     def test_an_entry_can_be_due_before_its_section(self):
-        text = "_Decision, confirmed 2027-02-20._\n\n- Until the fix. _Temporary, confirmed 2027-02-01._"
+        text = "_Decision, confirmed 2027-02-20._\n\n- Until the fix. _Review by 2027-02-15._"
         assert [line for _, line, _ in found(section(text))] == [4]
 
     @pytest.mark.parametrize(
@@ -91,7 +89,7 @@ class TestReviewDates:
         [
             ("Tests need a database.", "neither starts with"),
             ("", "neither starts with"),
-            ("_Habit, confirmed 2027-02-20._", "Habit is not one of Temporary, Fact, Decision, Closed"),
+            ("_Habit, confirmed 2027-02-20._", "Habit is not one of Fact, Decision"),
             ("_Fact, confirmed 2027-02-30._", "2027-02-30 is not a date"),
             ("_Fact, confirmed 2027-03-02._", "still to come"),
         ],
@@ -110,9 +108,7 @@ class TestReviewDates:
 def test_the_shared_rules_name_every_kind():
     rules = Path(__file__).parents[2] / "agents/_shared/working-rules.md"
     text = rules.read_text(encoding="utf-8")
-    assert [text.index(f"  - {kind}: ") for kind in MEMORY_LIFETIMES] == sorted(
-        text.index(f"  - {kind}: ") for kind in MEMORY_LIFETIMES
-    )
+    assert [kind for kind in MEMORY_LIFETIMES if f"  - {kind}: " not in text] == []
 
 
 class TestCommandLine:
@@ -128,10 +124,10 @@ class TestCommandLine:
         assert capsys.readouterr().out == "OK: nothing to review, 1 agents checked.\n"
 
     def test_exits_1_and_names_places_but_never_content(self, base, capsys):
-        arguments = self.write(base, section("_Temporary, confirmed 2027-01-01._\n\n- A detail."))
+        arguments = self.write(base, section("_Fact, confirmed 2027-01-01._\n\n- A detail."))
         assert memory.main(arguments, today=TODAY) == 1
         out = capsys.readouterr().out
-        assert out == 'worker/repos/alpha.md:1: "Testing" has been due for review since 2027-01-15\n'
+        assert out == 'worker/repos/alpha.md:1: "Testing" has been due for review since 2027-01-31\n'
 
     def test_exits_2_without_a_memory_folder(self, base, capsys):
         assert memory.main(["--work-home", str(base)]) == 2

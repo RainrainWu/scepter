@@ -53,11 +53,11 @@ In {{CLAUDE_WORK_HOME}}/agent-memory/anomaly-investigator/:
   verbatim signature and the area section that explains it.
 - `areas/<system-name>.md`, named as its repository or service: one section per pattern: root cause,
   the check that tells it apart from look-alikes, the fix's tickets and their status, dates seen
-  with links, and the systems and patterns it is related to. Mark a fixed pattern Closed: a
-  recurrence after a deployed fix is a regression; flag it.
+  with links, and the systems and patterns it is related to.
 - Read: patterns first, then the areas it points to and those of the affected systems, re-checking
   the fix status of any pattern you match.
-- Write: work each incident into its pattern, never a file of its own.
+- Write: work each incident into its pattern, never a file of its own, and delete a pattern once its
+  fix is deployed and the symptom has stopped.
 - Never store: raw logs.
 
 ## Communication

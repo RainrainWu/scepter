@@ -17,19 +17,17 @@
 - A file answers one question about one subject in at most 150 lines, and never logs events: work
   what you learned into the section it changes. Split a longer file by purpose.
 - Start each section with a line of its own, `_<Kind>, confirmed <YYYY-MM-DD>._`, or end each entry
-  of a list with it when they age apart. The kind sets how soon it is due, soonest first:
-  - Temporary: a workaround, or a state that will end.
+  of a list with it when they age apart. The kind says what it holds and sets how soon it is due:
   - Fact: how something is now, such as a convention, a command or a pitfall.
-  - Decision: a boundary or a choice in force.
-  - Closed: a fixed problem or a rejected option, in one line with the reason, so that you know it
-    when it returns.
-- Where your own rules set the review date, write `_Review by <YYYY-MM-DD>._` instead.
+  - Decision: a boundary or a choice in force and its reason, a rejected option included.
+- Where your own rules set the review date, or it ends sooner, write `_Review by <YYYY-MM-DD>._`
+  instead. What will end, such as a workaround, sits with its subject and names what ends it.
 - Change a date only after checking the content against its source. What was never checked carries
   the day it was written.
 - Memory is a map, not the truth: verify what you rely on against its source and, when they
   conflict, trust the source and correct memory in your update.
 - Update memory once, at the end of the task, within what Memories allows. In the same update delete
-  what you found untrue, recorded in its source by now, or built into a tool or a process.
+  what you found untrue, settled, recorded in its source by now, or built into a tool or a process.
 - When the memory folder is missing or cannot be read, do the task without it; that is not an error.
   When an update is due but no tool can write files, or the write is refused, skip it; never write
   it through a shell or another tool. Say in the result that memory was not read or not updated: in
