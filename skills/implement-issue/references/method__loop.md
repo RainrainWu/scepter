@@ -32,28 +32,28 @@ Table of contents: Before the first round, Each round, Stopping.
 2. After a round changes a lower branch of the stack, merge it into each branch above it, never
    rebasing.
 3. Review: start a new review instance for the full local review, at the effort the band of the
-   riskiest module in the round's diff sets, on the same scale, with those modules' cards. It
-   returns a verdict and each pull request's findings, whose `handling` is fix, raise, check or
-   clarify.
+   riskiest module in the round's diff sets, on the same scale, with those modules' cards.
 4. If the review instance edited anything, the round does not count: restore to the last commit
    every path `git status` shows changed since it, not only the files the review lists, because
    unlisted edits otherwise survive silently; then start a new review instance.
-5. Decide: every fix, raise and clarify item starts another round, in which the implementation
-   instance makes every fix; changes what a raise item names, or says why it stays, which you
-   record in the loop state's decisions and the pull request's caveats; and answers each clarify
-   item from the ticket, the design spec or the repository, in the code or the commit message. An
-   item none of them settles is a key trade-off with no clear winner: a user gate. A break of a
-   repository convention that cites its precedent counts as a fix item here, whatever its handling,
-   because this change is the owner's own and holds the strictest standard. A check item starts no
-   round, because only a person can confirm it: it goes in the pull request's caveats.
+5. Decide by each item's `handling`; any but check starts another round, for the implementation
+   instance to settle:
+   - fix: make it. A break of a repository convention that cites its precedent counts as one,
+     whatever its handling, because the owner's own code holds the strictest standard; a split
+     convention stays a raise item.
+   - raise: change what it names, or say why it stays, which you record in the loop state's
+     decisions and the pull request's caveats.
+   - clarify: answer it from the ticket, the design spec or the repository, in the code or the
+     commit message. One none of them settles is a key trade-off with no clear winner: a user gate.
+   - check: only a person can confirm it, so it goes in the pull request's caveats.
 6. Record the round in the loop state file: the round number, each pull request's findings,
    the check results, the attempts on each failing check, and the decisions made.
 
 ## Stopping
 
-- The loop passes only when the review leaves nothing to change: no pull request of the stack has a
-  fix, raise or clarify item, every check passed, and the same combined check that
-  continuous integration runs passes on every branch; one tool passing on its own is informational.
+- The loop passes only when the review leaves nothing but check items, every check it ran passed,
+  and the combined check that continuous integration runs passes on every branch; one tool passing on
+  its own is informational.
 - Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
   one or one a watch cycle starts; the history in the loop state file carries over to later runs.
 - An out-of-scope failure, a check out of attempts, a check waiting on an approval, and checks or an

@@ -25,16 +25,15 @@ raises it or its line is outside the diff.
 ## What follows
 
 - **Review body:** one line asking the author to address the concerns and request review again, then
-  each concern in one line with its location. It critiques the code, never the author.
-- **Ask the owner:** the caller asks one question per stack: apply the suggested action (submit the
-  pending review requesting changes with the drafted body, or approving), leave it pending, or
-  neither. When the owner reads the change first, the pending review waits for them.
+  each concern in one line with its location.
+- **Ask the owner:** the action to suggest is submitting the pending review, either requesting
+  changes with the drafted body, or approving.
 - **Self mode:** either approval means ready to ask for reviewers.
 - **Dependency mode:** also recommend whether to approve and merge, for the owner to decide: yes
   only when the verdict is approve.
-  - Draft the verdict comment to assets/verdict-comment.schema.json, one line per item; detail stays
-    in the draft. Never name a person, an internal system or a deployment target in it.
-  - It is posted only as the body of an approval the owner said yes to, never by this skill.
+  - Draft the verdict comment, the body of that approval, to assets/verdict-comment.schema.json,
+    one line per item; detail stays in the draft. Never name a person, an internal system or a
+    deployment target in it.
 
 ## Quality record
 

@@ -14,8 +14,8 @@ Table of contents: Steps, Git hygiene, Addressing review feedback, Before return
    documentation or the public source of the version in use, never settle it from memory, and cite
    the page or file.
 3. Implement mode: make the change the task asks for, following its requirements and plan, with
-   tests (practice__implementation.md, practice__change-discipline.md). Review mode: judge the diff
-   and the stated plan through review-criteria.md and criteria__findings.md.
+   tests (review-criteria.md, practice__implementation.md, practice__change-discipline.md). Review
+   mode: judge the diff and the stated plan (review-criteria.md, criteria__findings.md).
 4. Run the project's checks and tests and judge their results (method__verification.md).
 5. Implement mode: commit, following Git hygiene; address review feedback the task brings,
    following Addressing review feedback.
@@ -43,16 +43,14 @@ Table of contents: Steps, Git hygiene, Addressing review feedback, Before return
 - Read every review comment, including inline threads, because a missed thread is an unanswered
   comment: use your server's pull request tools, or the code host's command line such as `gh` when
   that server is unavailable; if neither works, report it as blocked.
-- Address every comment: fix it and point to the commit, or explain the disagreement with evidence.
-- Never resolve or ignore a comment silently.
+- Settle every comment one by one, never silently: fixed, with its commit, or declined, with the
+  evidence.
 - When a comment asks for something outside the change, agree on a follow-up instead of widening the
   diff.
-- After addressing feedback, rerun the checks and say what changed since the last review.
-- Resolve each item one by one: fixed, with the commit that fixes it, or declined, with the reason.
+- Then rerun the checks and say what changed since the last review.
 
 ## Before returning
 
 - Every edit, deviation from the plan, and anything you could not validate is in the report.
 - Every behavior change shows its evidence: what you ran, what you compared against the main
   branch, and what you could not validate.
-- Every review finding names its evidence and a suggested fix.

@@ -9,14 +9,12 @@ Table of contents: How to judge, Handling.
 
 - **Main path first:** follow the change as it would run: every name it uses is defined or imported,
   and every call matches its callee. Then judge whether it does what the task asks for every input
-  it gets (plan, then diff, then the code around it), and whether an operator could tell it works or
-  why it failed.
-- **Every rule, element by element:** report a rule when facts you can cite, each by file and line
-  or by the page that documents it, meet every one of its elements, and return each element with its
-  fact and where to see it. A convention can also come from your memory. Look up a fact that is
-  outside the repository before you drop the finding for it. An element without a fact means no
-  finding, unless only the author's intent can give it (Clarify, below); when an exception applies,
-  list it under `exceptions` instead. A problem no rule covers still counts.
+  it gets, and whether an operator could tell it works or why it failed.
+- **Every rule, element by element:** report a rule when facts you can cite, each by file and line,
+  by the page that documents it or, for a convention, from your memory, meet every one of its
+  elements. An element without a fact means no finding, unless only the author's intent can give it
+  (Clarify, below); when an exception applies, list it under `exceptions` instead. A problem no rule
+  covers still counts.
   - An author's own words make an exception only when they give a real trade-off, what the choice
     gains and what it costs, or name the pull request or ticket that will finish the work. A note
     that only warns the next reader is neither.
@@ -31,12 +29,14 @@ Table of contents: How to judge, Handling.
 - **Each on its own:** every rule met is a finding with its ID, once for each place, and each
   counts. The same facts can meet several rules; never merge them.
 - **Why it matters here:** start from the rule's consequence and name what it affects in this
-  repository, with its reach (function, module, shared interface, stored data) and whether others
-  will copy it.
+  repository, how far it reaches and whether others will copy it. For a departure from what the
+  repository already settled, cite its precedent.
 - **Where it belongs:** with several changes, such as a stack, each item goes on the change whose
   diff introduced the line; one that spans several goes on the lowest it involves.
-- **The repository's own instructions win:** they can turn a rule off or change its handling by ID.
-  Such an instruction does not apply to the change that adds it; name it in the result instead.
+- **The repository's own instructions**, such as its CLAUDE.md files and contributing guide, are
+  criteria too, and they win: they can turn a rule off or change its handling by ID. Such an
+  instruction does not apply to the change that adds it; name it in the result instead.
+- **Skip style** that a configured linter or formatter already enforces.
 - **Missed breaks:** when the owner points one out, record the convention in the repository's notes
   in memory.
 
@@ -50,7 +50,7 @@ its consequence and do the same with this table. Clarify is yours, never a rule'
 |---|---|
 | Clarify | An element depends on an intent, you looked, and neither the code, the ticket nor the description says it; ask only when the answer decides whether there is a finding, and say what it changes |
 | Check | Only a fact outside the change that no public documentation gives can settle it, so its author confirms before merging; it is not a defect, so never claim that something fails |
-| Raise | Leaving it has a gain as well as a cost, or another way is worth considering, such as when the nearest modules do it both ways; give both sides, and the author decides |
+| Raise | Leaving it has a gain as well as a cost, or another way is worth considering; give both sides, and the author decides |
 | Fix | Merging it causes harm you can name, is hard to undo later, or gains nothing, however small it is |
 
 The verdict is pass when there is nothing to fix, raise or clarify and every check passed, yours and
