@@ -1,6 +1,7 @@
 """Parses Markdown into Documents: the frontmatter as YAML, the body as CommonMark with tables."""
 
 from collections.abc import Mapping
+from urllib.parse import unquote
 
 import yaml
 from markdown_it import MarkdownIt
@@ -76,6 +77,12 @@ def parse(file: TextFile) -> Document:
             for token in tokens
             if token.type in VERBATIM_BLOCKS and token.map
             for number in range(token.map[0], token.map[1])
+        ),
+        links=tuple(
+            Block(line=line(token), text=unquote(str(child.attrs["href"])))
+            for token in tokens
+            for child in token.children or ()
+            if child.type == "link_open"
         ),
     )
 

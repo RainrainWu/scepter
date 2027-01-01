@@ -9,7 +9,8 @@ Table of contents: Allowed targets, Priority, Category, Every proposal.
 
 - Weekly mode: the bot's own SOUL, and the skills, agents and references it uses.
 - Joint mode: also the shared collaboration rules and the Peer sections of the participating bots.
-- A tool for scepter is a check in its scripts/check.py, proposed as a diff like any other.
+- A tool for scepter is a rule in its scripts/harness/entities/rules/, proposed as a diff like any
+  other.
 - A tool for another repository is a ticket draft for the owner, under "Tool proposals", never a
   diff here: name the repository, the check, and the incidents it would have caught.
 - A change to the review criteria is a draft for touchstone in the same place, never a rule in

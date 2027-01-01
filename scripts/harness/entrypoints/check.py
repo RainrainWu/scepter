@@ -1,4 +1,4 @@
-"""The check entry point: parse arguments, wire the adapters into the use case, print findings, set the exit code."""
+"""The check command: parse arguments, wire the adapters into the use case, print findings, set the exit code."""
 
 import argparse
 import os
@@ -17,6 +17,7 @@ from harness.use_cases.check import CheckService
 
 def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(
+        prog="scepter.py check",
         description="Check scepter against CLAUDE.md and .claude/rules/.",
         epilog="Set HARNESS_DENY_LIST to a file of terms outside the repository, one per line, # for comments.",
     )

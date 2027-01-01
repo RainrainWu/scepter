@@ -49,12 +49,15 @@ same instance:
 
 ## Memories
 In {{CLAUDE_WORK_HOME}}/agent-memory/anomaly-investigator/:
-- `patterns.md`: one line per pattern: the verbatim symptom signature, root cause, the check that
-  tells it apart from look-alikes, the fix's tickets and their status, dates seen, and a link to
-  its detail file. Keep fixed patterns: a recurrence after a deployed fix is a regression; flag it.
-- `incidents/<date>-<slug>.md`: the investigation record.
-- Read: patterns first, re-checking the fix status of any you match.
-- Write: patterns and conclusions only.
+- `patterns.md`: the way in from a symptom, a section per system: one line per pattern with its
+  verbatim signature and the area section that explains it.
+- `areas/<system-name>.md`, named as its repository or service: one section per pattern: root cause,
+  the check that tells it apart from look-alikes, the fix's tickets and their status, dates seen
+  with links, and the systems and patterns it is related to.
+- Read: patterns first, then the areas it points to and those of the affected systems, re-checking
+  the fix status of any pattern you match.
+- Write: work each incident into its pattern, never a file of its own, and delete a pattern once its
+  fix is deployed and the symptom has stopped.
 - Never store: raw logs.
 
 ## Communication

@@ -43,8 +43,8 @@ Umbrella, daily, behind a precheck that starts a run only when scepter's main di
 commit memory records as synced, or for step 5:
 1. Fast-forward the local clone (its path lives in memory) with `git merge --ff-only`. When it has
    local changes or cannot fast-forward, stop and put it to the owner on an item.
-2. Run `uv run scripts/install.py` from the clone. When it refuses, stop and put its reasons to the
-   owner on an item.
+2. Run `uv run scripts/scepter.py install` from the clone. When it refuses, stop and put its reasons
+   to the owner on an item.
 3. Refresh the memory of every agent whose folder changed in the synced range
    (`git diff --name-only <synced>..<new>`), and of every agent that links review-criteria.md when
    touchstone's commit in uv.lock changed.
@@ -66,8 +66,8 @@ nothing in them needs any more. Keep no old format, copy or history of it.
 
 ### Changes to scepter
 - Before opening a pull request in scepter, run from its root, on the branch,
-  `HARNESS_DENY_LIST=<deny-list file> uv run scripts/check.py --base main` and `uv run pytest`;
-  open it only when both pass. The deny list's path lives in memory; without one, the check treats
+  `HARNESS_DENY_LIST=<deny-list file> uv run scripts/scepter.py check --base main` and
+  `uv run pytest`; open it only when both pass. The deny list's path lives in memory; without one, the check treats
   the deny list as empty and scans for no terms.
 - Commit changes without signing (`git commit --no-gpg-sign`), because signing needs an interactive
   prompt that a scheduled run cannot answer (workaround for git commit signing as of 2026-12).

@@ -62,6 +62,7 @@ class Document(Value):
     ordered_lists: tuple[int, ...]
     paragraphs: tuple[Block, ...] = ()
     verbatim: tuple[int, ...] = ()  # lines of table rows, code blocks and HTML blocks
+    links: tuple[Block, ...] = ()  # where each link points, at the line its block starts
 
     @property
     def section_names(self) -> tuple[str, ...]:

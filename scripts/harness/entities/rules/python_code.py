@@ -1,4 +1,4 @@
-"""Rules for the Python under scripts/: no underscore-prefixed functions, and docstrings of one line."""
+"""Rules for the Python under scripts/: one script, no underscore-prefixed functions, and docstrings of one line."""
 
 import ast
 from collections.abc import Iterator
@@ -6,11 +6,16 @@ from collections.abc import Iterator
 from harness.entities.findings import Finding, error
 from harness.entities.model import RepositorySnapshot
 
+# install.py only forwards to scepter.py, for hosts set up before it.
+SCRIPTS = ("scripts/scepter.py", "scripts/install.py")
+
 
 def check_python_code(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for file in snapshot.tracked_text_files:
         if not (file.path.startswith("scripts/") and file.path.endswith(".py")):
             continue
+        if file.path.count("/") == 1 and file.path not in SCRIPTS:
+            yield error(file.path, 1, "a script of its own; make it a command of scripts/scepter.py")
         try:
             tree = ast.parse(file.text)
         except SyntaxError as failure:

@@ -28,6 +28,11 @@ class DenyListSource(Protocol):
         """Read the work-content terms, or say that none are configured or why they cannot be read."""
 
 
+class MemorySource(Protocol):
+    def files(self) -> dict[str, tuple[TextFile, ...]]:
+        """Read every Markdown file of each agent's memory, by agent."""
+
+
 class DocumentReader(Protocol):
     def document(self, file: TextFile) -> Document:
         """Parse a Markdown file: its frontmatter, sections, list items, paragraphs and tables."""

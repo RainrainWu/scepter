@@ -11,11 +11,11 @@ project state, people) never lives here; it stays in the work profile's memory.
 
 ## Architecture
 
-<img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, build their SOUL.md from one local clone of this repo that Umbrella syncs daily, and send /skill-name messages to their engineering, business and research skills, and each to the shared retro skill. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; Umbrella runs scripts/install.py on each sync, which creates the ~/.claude-work symlinks and renders the agents. A CI check runs scripts/check.py on every pull request to this repo, which the owner reviews." width="100%">
+<img src="docs/architecture-dark.svg" alt="Umbrella, Breeze and Shizuku run on the Orca host, build their SOUL.md from one local clone of this repo that Umbrella syncs daily, and send /skill-name messages to their engineering, business and research skills, and each to the shared retro skill. Breeze sends Umbrella the priority brief and Shizuku sends it proposals; Umbrella escalates to the owner. Skills delegate to five sub-agents under ~/.claude-work, whose memory stays outside the repo; Umbrella runs scripts/scepter.py install on each sync, which creates the ~/.claude-work symlinks and renders the agents. A CI check runs scripts/scepter.py check on every pull request to this repo, which the owner reviews." width="100%">
 
-- **Install:** `uv run scripts/install.py` links the profile and each skill into `~/.claude-work` and
-  renders each agent definition there. Re-run it after pulling a new skill or a change to an agent
-  definition.
+- **Install:** `uv run scripts/scepter.py install` links the profile and each skill into
+  `~/.claude-work` and renders each agent definition there. Re-run it after pulling a new skill or a
+  change to an agent definition.
   - code-maintainer's review criteria and the form of its findings come from
     [touchstone](https://github.com/RainrainWu/touchstone), at the commit `uv.lock` pins, so the
     first install after that commit changes needs access to GitHub.
@@ -25,19 +25,22 @@ project state, people) never lives here; it stays in the work profile's memory.
   `~/.scepter` and link the skills and agents there:
 
   ```bash
-  uv run --no-dev --project ~/.scepter ~/.scepter/scripts/install.py --link-into ~/.claude
+  uv run --no-dev --project ~/.scepter ~/.scepter/scripts/scepter.py install --link-into ~/.claude
   ```
 
   - Reinstalling during a session takes effect from the next user message.
   - The setup script's result is [cached for roughly two
     days](https://code.claude.com/docs/en/cloud-environments).
+- **Check agent memory:** `uv run scripts/scepter.py memory` lists, without using a model, what is
+  due for review, too long, undated or missing from an index; it names files and sections and
+  changes nothing.
 - **Run:** start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
-- **Sync:** Umbrella syncs one local clone daily (fast-forward, `scripts/install.py`, agent memory
-  refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from that
+- **Sync:** Umbrella syncs one local clone daily (fast-forward, `scripts/scepter.py install`, agent
+  memory refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from that
   clone and refreshes its own memory, so all three run one commit.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
-contents at commit `4652050`.
+contents at commit `429f345`.
 
 ## Skills
 

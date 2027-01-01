@@ -40,10 +40,9 @@ task states the mode:
 
 ## Memories
 In {{CLAUDE_WORK_HOME}}/agent-memory/architect/:
-- `areas/<area-name>.md`: durable knowledge per area: systems, boundaries, constraints, key
-  decisions with dates and links, known pitfalls.
-- `decisions.md`: one line per significant decision: date, decision, area, and a link to the full
-  record in the result or design document.
+- `areas/<area-name>.md`, named as its repository or service: systems, boundaries, constraints,
+  known pitfalls, and each significant decision in force in one line: date, decision, and a link to
+  the full record in the result or design document.
 - Read: before starting, the relevant areas and, when it exists, the atlas in
   {{CLAUDE_WORK_HOME}}/codebase-maps/<repository-name>/atlas/: its README.md, then the cards of the
   modules involved, checked for freshness first.

@@ -10,7 +10,7 @@
     "repository": {
       "url": "https://github.com/RainrainWu/scepter",
       "provider": "github",
-      "revision": "53a44f06f11a5f44f944e9b967f6e73b78ea3b76"
+      "revision": "429f345da35feecee20bf70240e1c8d0d996d305"
     },
     "legend": {
       "entries": {
@@ -435,13 +435,13 @@
     {
       "id": "install",
       "type": "cloud",
-      "label": "install.py",
+      "label": "scepter.py install",
       "sublabel": "links and renders into ~/.claude-work",
       "sources": [
         {
-          "path": "scripts/install.py",
+          "path": "scripts/scepter.py",
           "line": 1,
-          "end_line": 12
+          "end_line": 9
         },
         {
           "path": "scripts/harness/adapters/work_home.py",
@@ -483,7 +483,7 @@
       "id": "ci",
       "type": "cloud",
       "label": "check CI",
-      "sublabel": "scripts/check.py per PR",
+      "sublabel": "scepter.py check per PR",
       "tag": "gates every merge",
       "sources": [
         {
@@ -492,9 +492,9 @@
           "end_line": 9
         },
         {
-          "path": "scripts/check.py",
+          "path": "scripts/scepter.py",
           "line": 1,
-          "end_line": 7
+          "end_line": 9
         }
       ],
       "pos": [

@@ -11,7 +11,10 @@ paths:
   functions), use_cases, adapters, entrypoints. Imports point inward and are absolute
   (`harness.<layer>.<module>`), and every model is a strict, frozen Pydantic model.
 - **Checks:** every rule a tool can decide is a pure function in scripts/harness/entities/rules/
-  with a test, run by scripts/check.py, never a separate script.
+  with a test, run by `scripts/scepter.py check`; rules/memory.py, on the agents' memory outside this
+  repository, is run by `scripts/scepter.py memory`.
+- **One command:** scripts/scepter.py is the only script. Anything new is a command of it: a module
+  in entrypoints/ and a line in entrypoints/command_line.py.
 - **Tests:** in scripts/tests/, rules on in-memory snapshots; adapters, command lines and the
   installer on temporary folders. Every bug fix comes with a test that fails without it.
 - **Style:** functions and methods never start with an underscore, a docstring is one line, and

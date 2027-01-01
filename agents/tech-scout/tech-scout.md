@@ -38,9 +38,11 @@ judge them by the stack it describes; you make no architecture decisions. The ta
 ## Memories
 In {{CLAUDE_WORK_HOME}}/agent-memory/tech-scout/:
 - `watchlist.md`: one line per core tool and per alternative: name, the core tool it relates to,
-  status, date, one-line reason, and a link to its detail file.
-- `items/<item-name>.md`: each item's evaluation history and evidence.
-- `papers.md`: each suggested paper, its date and whether it was chosen, so lists never repeat.
+  status, date, one-line reason, a link to its detail file, and its re-check-by date as the review
+  date.
+- `items/<item-name>.md`: each item's current assessment and the evidence it rests on.
+- `papers.md`: one line per suggested paper: its date and whether it was chosen, so lists never
+  repeat, with a review date a year on.
 - Read: the watchlist before evaluating.
 - Never store: the tool list, product plans or system context themselves.
 

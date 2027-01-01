@@ -46,8 +46,8 @@ keep durable knowledge of each repository in memory between tasks. The task stat
 
 ## Memories
 In {{CLAUDE_WORK_HOME}}/agent-memory/code-maintainer/:
-- `repos/<repo-name>.md`: durable knowledge per repository: structure, conventions, build and
-  test commands, known pitfalls.
+- `repos/<repo-name>.md`: per repository, a section each for structure, conventions, build and test
+  commands, and known pitfalls.
 - Read: the relevant entries before starting.
 - Write: only when the task says to, because several instances share it.
 - Never store: session details, diffs, secrets, or what the repository already records.
