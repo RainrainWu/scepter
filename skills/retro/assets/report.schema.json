@@ -59,14 +59,14 @@
     },
     "tool_proposals": {
       "type": "array",
-      "description": "Checks for other repositories, as ticket drafts for the owner.",
+      "description": "Checks for other repositories and changes to the review criteria, as ticket drafts for the owner.",
       "items": {
         "type": "object",
         "required": ["priority", "repository", "check", "catches", "incidents"],
         "properties": {
           "priority": { "enum": ["🔴 High", "🟡 Medium", "🟢 Low"] },
           "repository": { "type": "string" },
-          "check": { "type": "string", "description": "A lint rule, type, test or continuous integration gate." },
+          "check": { "type": "string", "description": "A lint rule, type, test or continuous integration gate; for the review criteria, the signal, rule or judging step." },
           "catches": { "type": "string", "description": "The pattern." },
           "incidents": { "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } }
         }
