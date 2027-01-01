@@ -5,7 +5,7 @@ Read at the start of every task, and before returning.
 ## Steps
 
 Triage:
-1. Check patterns in memory first, re-checking the fix status of any you match.
+1. Check patterns in memory first, then the affected areas, re-checking the fix status of any match.
 2. Record the symptom exactly (practice__investigation.md, Approach), then classify the anomaly as
    exactly one of: real incident, known pattern (from memory), or noise (for example test traffic or
    a non-production environment). Stop early on noise and say why. A known pattern is a lead to

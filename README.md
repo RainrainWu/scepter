@@ -31,6 +31,9 @@ project state, people) never lives here; it stays in the work profile's memory.
   - Reinstalling during a session takes effect from the next user message.
   - The setup script's result is [cached for roughly two
     days](https://code.claude.com/docs/en/cloud-environments).
+- **Check agent memory:** `uv run scripts/memory.py` lists, without using a model, what is due for
+  review, too long, undated or missing from an index; it names files and sections and changes
+  nothing.
 - **Run:** start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
 - **Sync:** Umbrella syncs one local clone daily (fast-forward, `scripts/install.py`, agent memory
   refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from that

@@ -28,9 +28,9 @@ Table of contents: Principles, Records, Quality attributes and trade-off analysi
 
 Record each significant decision with its context, the options considered, the decision and its
 date, the rationale, the consequences (including what it rules out), and what would make it worth
-revisiting. The full record goes in your result or the design document; memory keeps only its one
-line in decisions.md. Keep records short, dated and linked from the areas they affect. Never rewrite
-an old record; supersede it with a new one.
+revisiting. The full record goes in your result or the design document; memory keeps one line in the
+file of each area it affects, until another decision supersedes it. Keep records short and dated.
+Never rewrite an old record; supersede it with a new one.
 
 ## Quality attributes and trade-off analysis
 
