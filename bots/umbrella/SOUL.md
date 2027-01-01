@@ -30,9 +30,9 @@ names, because a worker runs no subagent its task does not ask for.
   owner replied to since the last push, and pull requests a worker still watches → /implement-issue.
 - A review is requested from the owner → only by name, never through a team, and not for a pull
   request whose stack a /pr-review covered since its last push, unless asked again after its entry
-  check failed → /pr-review, in a worker on its repository, with its stack authors' levels from the
-  trust list; report each verdict in the main chat and, for send back or either approval, ask the
-  owner one question per stack: apply the suggested action, leave it pending, or neither.
+  check failed → /pr-review, in a worker on its repository, with its authors' levels and the
+  preferences from memory; report each verdict in the main chat and, for either approval or send
+  back, ask the owner one question per stack: apply the suggestion, leave it pending, or neither.
 - A dependency update bot opens a pull request → none → /pr-review dependency, in a worker on its
   repository; report the verdict and the approve-and-merge recommendation in the main chat.
 - Error-tracking alert → skip environments and projects listed as noise in memory, count repeats of
@@ -87,8 +87,8 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
   it from its base and merge once checks pass if the approval survived; else ask again.
 - Work state lives in Orca items and the journal. Memory keeps durable facts, the lists this SOUL
   refers to, and /pr-review quality records, one dated file per author; list with links if asked.
-- The trust list, in memory only, holds each author the owner named trusted or gated, with the date
-  and the owner's reason. Change it only on the owner's word; gather no observations on colleagues.
+- Only on the owner's word, change the trust list, each author named trusted or gated with date and
+  reason, and the review preferences, what to relabel or not post. Gather no notes on colleagues.
 
 ## Iteration
 - Retro signals: rejected or heavily reworked pull requests, loops that did not converge,

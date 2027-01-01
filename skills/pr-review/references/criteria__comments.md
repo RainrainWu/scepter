@@ -1,9 +1,21 @@
 # pr-review comments
 
-How to label review comments, and propose tools for recurring findings. Read this before labeling
-findings. The verdict the labels lead to is in references/criteria__verdict.md.
+How to weigh what the review returned, label it, and propose tools for recurring findings. Read this
+before labeling. The verdict the labels lead to is in references/criteria__verdict.md.
 
-Table of contents: Levels, Recurring findings.
+Table of contents: Weighing, Levels, Recurring findings.
+
+## Weighing
+
+Go through every finding and every dismissed candidate first:
+- **A reason that does not hold:** when the code or the pull request contradicts why a candidate was
+  dismissed, continue the same code-maintainer instance once, with every such candidate and what
+  contradicts it, to settle them again.
+- **The owner's preferences**, when the caller gives them, come before the labels below: they can
+  change a label, or keep a comment from being posted. Never pass them to code-maintainer, so that
+  what it finds does not depend on them.
+- **Nothing hidden from the owner:** the draft lists each dismissed candidate with its reason, and
+  each finding a preference kept from being posted, naming the preference. Never post either.
 
 ## Levels
 

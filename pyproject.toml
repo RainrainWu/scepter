@@ -27,7 +27,7 @@ package = false
 
 # The review criteria; uv.lock pins the commit, and `uv lock --upgrade-package touchstone` moves it.
 [tool.uv.sources]
-touchstone = { git = "https://github.com/RainrainWu/touchstone" }
+touchstone = { git = "https://github.com/RainrainWu/touchstone", rev = "fff59798049e41a12ba58350082a5b5b59b173d9" }
 
 [tool.pytest.ini_options]
 pythonpath = ["scripts"]

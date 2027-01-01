@@ -15,7 +15,7 @@ Table of contents: Steps, Git hygiene, Addressing review feedback, Before return
    the page or file.
 3. Implement mode: make the change the task asks for, following its requirements and plan, with
    tests (review-criteria.md, practice__implementation.md, practice__change-discipline.md). Review
-   mode: judge the diff and the stated plan (review-criteria.md, criteria__findings.md).
+   mode: judge the diff and the stated plan (review-criteria.md, practice__review.md).
 4. Run the project's checks and tests and judge their results (method__verification.md).
 5. Implement mode: commit, following Git hygiene; address review feedback the task brings,
    following Addressing review feedback.

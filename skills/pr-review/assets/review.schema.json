@@ -3,8 +3,8 @@
   "title": "pr-review review draft",
   "description": "The review draft returned to the caller.",
   "type": "object",
-  "required": ["summary", "pull_requests", "comments", "existing_threads", "continuous_integration",
-               "decisions", "edits_limitations_and_gaps"],
+  "required": ["summary", "pull_requests", "comments", "dismissed", "existing_threads",
+               "continuous_integration", "decisions", "edits_limitations_and_gaps"],
   "properties": {
     "summary": {
       "title": "Summary",
@@ -82,6 +82,11 @@
                               "description": "Link and pass or fail per comment; or \"not created\" and why." }
         }
       }
+    },
+    "dismissed": {
+      "title": "Dismissed, not posted",
+      "type": "array",
+      "items": { "type": "string", "description": "<rule> <file>:<line>: <ground>; <reason>" }
     },
     "existing_threads": {
       "title": "Existing threads taken into account",
