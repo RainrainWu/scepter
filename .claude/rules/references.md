@@ -2,6 +2,7 @@
 paths:
   - "skills/*/references/**"
   - "agents/*/references/**"
+  - "bots/_shared/references/**"
 ---
 
 # References

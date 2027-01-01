@@ -15,7 +15,7 @@ from harness.entities.model import (
 )
 from harness.entities.policy import HOME_PLACEHOLDER
 from harness.entities.rules.agents import check_agents
-from harness.entities.rules.bots import check_souls
+from harness.entities.rules.bots import check_bot_references, check_souls
 from harness.entities.rules.diagrams import check_diagram_changes, check_diagrams
 from harness.entities.rules.layers import check_layers
 from harness.entities.rules.lines import check_line_length
@@ -322,6 +322,23 @@ class TestBots:
         soul = TextFile(path="bots/umbrella/SOUL.md", text=SOUL_MD.replace("## Peer\n", "## Peers\n"))
         found = messages(check_souls(changed(snapshot, bots=(snapshot.bots[0].replace(soul=soul),))))
         assert found and found[0].startswith("sections must be")
+
+    def test_the_shared_rules_name_each_reference(self, snapshot):
+        folder = "bots/_shared"
+        name = "practice__notes.md"
+        modified = changed(
+            snapshot,
+            shared_bot_rules=TextFile(path=f"{folder}/collaboration.md", text=f"Read {folder}/references/{name}.\n"),
+            bot_references={name: TextFile(path=f"{folder}/references/{name}", text="# notes\n")},
+        )
+        assert messages(check_bot_references(modified)) == []
+        renamed = {"notes.md": TextFile(path=f"{folder}/references/notes.md", text="# notes\n")}
+        found = messages(check_bot_references(changed(modified, bot_references=renamed)))
+        assert found[0].startswith("name a reference <type>__<topic>.md")
+        assert found[1:] == [
+            f"links references/{name}, which does not exist",
+            f"not linked from collaboration.md; name it as {folder}/references/notes.md",
+        ]
 
 
 class TestDiagrams:

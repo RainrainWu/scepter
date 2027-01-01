@@ -109,7 +109,7 @@ class TestReviewDates:
     ("path", "kinds"),
     [
         ("agents/_shared/working-rules.md", AGENT_MEMORY_LIFETIMES.keys()),
-        ("bots/_shared/collaboration.md", BOT_MEMORY_LIFETIMES.keys() - AGENT_MEMORY_LIFETIMES.keys()),
+        ("bots/_shared/references/practice__memory.md", BOT_MEMORY_LIFETIMES.keys() - AGENT_MEMORY_LIFETIMES.keys()),
     ],
 )
 def test_the_shared_rules_name_every_kind(path, kinds):

@@ -1,7 +1,7 @@
 """One pure function per family of rules in CLAUDE.md and .claude/rules/: (RepositorySnapshot) -> findings."""
 
 from harness.entities.rules.agents import check_agents
-from harness.entities.rules.bots import check_souls
+from harness.entities.rules.bots import check_bot_references, check_souls
 from harness.entities.rules.diagrams import check_diagram_changes, check_diagrams
 from harness.entities.rules.layers import check_layers
 from harness.entities.rules.lines import check_line_length
@@ -15,6 +15,7 @@ ALL_RULES = (
     check_diagrams,
     check_agents,
     check_souls,
+    check_bot_references,
     check_no_hooks,
     check_diagram_changes,
     check_work_content,

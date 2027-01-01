@@ -120,6 +120,7 @@ def valid_snapshot() -> RepositorySnapshot:
             diagrams={"alpha": diagram},
             readme=readme,
             shared_agent_rules=TextFile(path="agents/_shared/working-rules.md", text="## Shared rules\n"),
+            shared_bot_rules=TextFile(path="bots/_shared/collaboration.md", text="## Collaboration\n"),
         )
     )
 

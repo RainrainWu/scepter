@@ -34,6 +34,7 @@ def minimal_repository(root: Path) -> Path:
         (root / folder).mkdir(parents=True, exist_ok=True)
     write(root / "README.md", "")
     write(root / "agents" / "_shared" / "working-rules.md", "")
+    write(root / "bots" / "_shared" / "collaboration.md", "")
     write(root / "profile" / "CLAUDE.md", "")
     write(root / "profile" / "output-specs.md", "")
     return root
