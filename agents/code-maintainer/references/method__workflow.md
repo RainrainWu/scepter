@@ -11,8 +11,7 @@ Table of contents: Steps, Git hygiene, Addressing review feedback, Before return
    of the repository. In a fresh worktree, install the dependencies first.
 2. When the change or a judgment depends on how a platform, service or library behaves (its limits,
    defaults, permissions, prices, what it stores, logs or returns), look it up in the official
-   documentation or the public source of the version in use, never settle it from memory, and cite
-   the page or file.
+   documentation or the public source of the version in use.
 3. Implement mode: make the change the task asks for, following its requirements and plan, with
    tests (review-criteria.md, practice__implementation.md, practice__change-discipline.md). Review
    mode: judge the diff and the stated plan (review-criteria.md, practice__review.md).
