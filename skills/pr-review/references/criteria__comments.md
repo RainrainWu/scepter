@@ -25,8 +25,10 @@ reworded as references/communication__comments.md says. Anchor it at `path` and 
 | check | check | the facts in `elements` → relies_on, `confirm` → confirm |
 | clarify | question | `question` → wondering and ask, `answer_changes` → reasons |
 
-- Label a raise item by its impact and `reach` in this repository, never by its kind. Only self mode
-  differs: references/practice__modes.md makes a convention break with a `precedent` a concern.
+- Label a raise item by its impact and `reach` in this repository, never by its kind. Between two
+  alike in both, one whose `occurrence` is always or normal use ranks above an exceptional one. Only
+  self mode differs: references/practice__modes.md makes a convention break with a `precedent` a
+  concern.
 - A concern that can name neither the harm nor the needless cost is a question.
 - A departure from the repository's settled way that others will copy is at least a suggestion,
   because a pattern left in place gets copied again (`likely_copied`). Link its precedent in the

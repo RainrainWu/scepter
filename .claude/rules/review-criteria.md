@@ -8,8 +8,9 @@ paths:
 # Review criteria
 
 - The violations a code review looks for live in touchstone
-  (https://github.com/RainrainWu/touchstone), never here: what each is, what it leads to and how to
-  handle it. Change one there, then run `uv lock --upgrade-package touchstone`.
+  (https://github.com/RainrainWu/touchstone), never here: what each is, what it leads to, how to
+  handle it and the grades for when it does its harm. Change one there, then run
+  `uv lock --upgrade-package touchstone`.
 - How much a violation matters stays here: its impact and reach, its comment label, and when a
   change is sent back.
 - scripts/harness/entities/policy.py selects them by `include` and `exclude_rules`, and the

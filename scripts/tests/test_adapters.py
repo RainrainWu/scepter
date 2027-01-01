@@ -60,6 +60,7 @@ class TestCriteria:
         change = self.spec("agents/code-maintainer/assets/review.schema.json")["properties"]["changes"]["items"]
         category = change["properties"]["findings"]["items"]["properties"]["category"]
         record = self.spec("skills/pr-review/assets/review.schema.json")["properties"]["pull_requests"]["items"]
+        categories.remove("Occurrence")
         assert set(category["enum"]) == set(categories)
         assert set(record["properties"]["concern_categories"]["items"]["enum"]) == set(categories)
 
@@ -68,12 +69,14 @@ class TestCriteria:
         element = {"number": 1, "fact": "The queue can deliver twice", "reference": "infra/queue.tf:12"}
         shared = {"rule": "FU-007", "location": place, "elements": [element]}
         check = shared | {"handling": "check", "confirm": "The queue exists"}
-        fix = shared | {"handling": "fix", "problem": "Stored twice", "consequence": "Wrong total", "fix": "Skip it"}
+        harm = {"occurrence": "normal use", "problem": "Stored twice", "consequence": "Wrong total"}
+        fix = shared | harm | {"handling": "fix", "fix": "Skip it"}
         own = {"category": "Function", "reach": "module", "likely_copied": False, "recurring": False}
         assert self.review_problems(check) == []
         assert self.review_problems(fix | own) == []
         assert self.review_problems(fix) != []
-        assert self.review_problems({name: value for name, value in (fix | own).items() if name != "elements"}) != []
+        for missing in ("elements", "occurrence"):
+            assert self.review_problems({name: value for name, value in (fix | own).items() if name != missing}) != []
 
 
 class TestGit:
