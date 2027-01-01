@@ -25,6 +25,15 @@ lives in memory, never here.
 - Overwrite files with `>|`: under zsh noclobber, `>` fails and leaves the stale file in place
   (workaround for zsh noclobber as of 2026-12).
 
+## Tool output and waiting
+- Ask a tool for only what the task needs, because every later step reads its output again: count or
+  search before opening, read the part of a large file or log that matters, and set a query's
+  fields, time range and row limit.
+- Where completeness matters, such as every caller of a changed function, page through all of it.
+  Anywhere else, say when a result was cut off, because a part reads like the whole.
+- Wait with one background command that ends when the thing is done or a time limit passes, never by
+  looking again every few minutes, because each look sends the whole conversation again.
+
 ## Posting as the owner
 - Start every pull request, comment, reply and update posted under the owner's identity with one
   line saying the owner's agent wrote it, with a timestamp in the owner's time zone from memory:

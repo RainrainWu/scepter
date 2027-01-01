@@ -23,7 +23,12 @@ Table of contents: The label, Watching, Handling AI review comments.
 ## Watching
 
 - Watch every pull request of the stack that this run opened, pushed to or found still running, on
-  its current head. Poll every 2 minutes.
+  its current head.
+- Look once after the label is added. Then wait with a background command per pull request,
+  `gh pr checks <url> --watch --fail-fast --interval 60`, with a time limit of 15 minutes, and look
+  again only when one ends. Once a check has failed, leave out `--fail-fast`, which would end it at
+  once. When no check is reported yet, or only an AI review without a check run is left, wait with
+  `sleep 300` instead.
 - The AI reviewer is the automated account that reviews or comments after the label is applied or
   the head changes, together with any check run the label started. A bot that only reports a status
   or a link, such as coverage, a preview deployment or a ticket link, is not it.
