@@ -3,8 +3,8 @@
   "title": "pr-review review draft",
   "description": "The review draft returned to the caller.",
   "type": "object",
-  "required": ["summary", "pull_requests", "comments", "existing_threads", "continuous_integration",
-               "decisions", "edits_limitations_and_gaps"],
+  "required": ["summary", "pull_requests", "comments", "dismissed", "existing_threads",
+               "continuous_integration", "decisions", "edits_limitations_and_gaps"],
   "properties": {
     "summary": {
       "title": "Summary",
@@ -70,14 +70,10 @@
                                   "items": { "enum": ["Consistency", "Security", "Function", "Rigor",
                                                       "Verification", "Interface", "Utility"] } },
           "checks_passed": { "title": "Checks passed", "type": "boolean" },
-          "trust_level": { "title": "Trust level, never posted", "enum": ["trusted", "standard", "gated"],
-                           "description": "Peer mode only." },
-          "fix_findings": { "title": "Fix findings", "type": "integer", "minimum": 0,
-                            "description": "Peer mode only, before labeling; left out when not reviewed." },
-          "raise_findings": { "title": "Raise findings", "type": "integer", "minimum": 0,
-                              "description": "Peer mode only, before labeling; left out when not reviewed." },
+          "trust_level": { "title": "Trust level, never posted", "enum": ["trusted", "standard", "gated"] },
+          "fix_findings": { "title": "Fix findings", "type": "integer", "minimum": 0 },
+          "raise_findings": { "title": "Raise findings", "type": "integer", "minimum": 0 },
           "entry_check_failures": { "title": "Entry check failures", "type": "array", "uniqueItems": true,
-                                    "description": "Gated authors only; empty when it passed.",
                                     "items": { "enum": ["checks", "description", "nonexistent names",
                                                         "earlier problems"] } },
           "review_body": { "title": "Review body if the owner says yes", "type": "string",
@@ -86,6 +82,11 @@
                               "description": "Link and pass or fail per comment; or \"not created\" and why." }
         }
       }
+    },
+    "dismissed": {
+      "title": "Dismissed, not posted",
+      "type": "array",
+      "items": { "type": "string", "description": "<rule> <file>:<line>: <ground>; <reason>" }
     },
     "existing_threads": {
       "title": "Existing threads taken into account",

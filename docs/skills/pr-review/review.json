@@ -61,7 +61,7 @@
       "col": 0,
       "type": "external",
       "label": "/pr-review",
-      "sublabel": "stack link · mode, focus, trust levels",
+      "sublabel": "link, mode, focus, trust, preferences",
       "tag": "effort medium"
     },
     {
@@ -89,7 +89,7 @@
       "type": "messagebus",
       "label": "code-maintainer",
       "sublabel": "review mode · effort from fresh band",
-      "tag": "each element met, with its fact"
+      "tag": "findings · dismissed candidates"
     },
     {
       "id": "scout",
@@ -114,7 +114,7 @@
       "lane": "skill",
       "col": 4,
       "type": "backend",
-      "label": "Label and write",
+      "label": "Weigh, label, write",
       "sublabel": "criteria__comments.md · its schema",
       "tag": "criteria__verdict.md · one verdict"
     },

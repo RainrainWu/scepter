@@ -8,11 +8,6 @@ Table of contents: Every mode, Self, Peer, Dependency, Infrastructure changes, L
 
 ## Every mode
 
-- The repository's own instructions, such as its CLAUDE.md files and contributing guide, are review
-  criteria: check the change against them.
-- Skip style that a configured linter or formatter already enforces.
-- Ask for every departure from what the repository already settled, each with its precedent; the
-  label comes afterwards, from its impact (references/criteria__comments.md).
 - Set the effort by the atlas band of the riskiest module touched, after the freshness check in
   the work profile's CLAUDE.md, because risky code needs a deeper look: Critical or High, xhigh;
   Moderate, high; Low, medium; no atlas, high; dependency mode, medium.
@@ -24,9 +19,6 @@ The caller's own pull request, before asking for reviewers.
 - Whatever a reviewer would ask about, so reviewers can approve without a round trip: every ticket
   requirement covered and nothing unrelated, tests for new behavior and fixes with passing checks,
   readable names and structure, unexplained choices, missing context, leftover debugging code.
-- The strictest standard, as for code the owner writes: a departure from what the repository already
-  settled that cites its precedent is a concern, whatever its impact; one about a split convention
-  stays a question.
 
 ## Peer
 
@@ -36,7 +28,7 @@ code-maintainer applies its own review criteria; the focus is:
   security, data loss, backward compatibility, and performance on hot paths.
 - Respect the author's approach: judge whether it works, not whether it matches how you would have
   written it. A departure from what the repository already settled is not their approach: report
-  it, labeled by its impact. Skip nits unless they matter.
+  it. Skip nits unless they matter.
 
 ## Dependency
 

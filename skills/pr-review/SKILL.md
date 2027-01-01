@@ -24,8 +24,8 @@ risk is worse than an extra question; a weak concern is worse than none, as it c
 - Never write a trust level in a comment, review body or agent task, because it judges a person.
 
 ## Contract
-Inputs: the pull request link, any one of a stack; optionally the mode, a focus and trust levels by
-author; the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ when it exists.
+Inputs: the link of any pull request in a stack; optionally the mode, a focus, authors' trust levels
+and preferences; the atlas at ~/.claude-work/codebase-maps/<repository-name>/atlas/ if it exists.
 Without a mode, infer it from the author: the signed-in account → self; an automated account (type
 Bot, or a login ending in `[bot]`) → dependency; anyone else → peer.
 
@@ -52,8 +52,8 @@ User gates: stop and return to the caller when
    run; ask it to flag recurring findings its memory holds and update memory once, in its last task.
 3. Dependency mode: send tech-scout one task in upgrade mode at high effort with the dependency,
    both versions, language and runtime; continue code-maintainer for uses of the changed interfaces.
-4. Label findings, never merging two (references/criteria__comments.md), choose each pull request's
-   verdict (references/criteria__verdict.md), write the comments, add each to its pull request's
+4. Weigh and label each result, never merging two (references/criteria__comments.md), choose the
+   verdicts (references/criteria__verdict.md), write the comments, add each to its pull request's
    peer pending review and read it back, or draft the verdict comment. Then write the draft.
 
 ## Heuristics

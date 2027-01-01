@@ -12,13 +12,12 @@ request takes its own author's.
 
 | Level | For | What changes |
 |---|---|---|
-| trusted | An author whose judgment the owner relies on | A raise item is at most a question, since the choice is theirs, and it still counts as a suggestion for the verdict. Leave nits out of the comments. The verdict is never send back: three or more concerns make it request changes. |
+| trusted | An author whose judgment the owner relies on | A raise item is a question at most, since the choice is theirs, but counts as a suggestion for the verdict. No nit is posted. The verdict is never send back. |
 | standard | Everyone else | Nothing |
 | gated | An author whose pull requests cost the owner time before they are ready | The entry check comes first. Once it passes, nothing else changes. |
 
 - No level changes what is looked for or how a fix item is handled, security included: the draft
   lists every finding for the owner, one left out of the comments under "Not placed inline".
-- Never tell code-maintainer the level, so that its findings do not depend on the author.
 
 ## Entry check
 

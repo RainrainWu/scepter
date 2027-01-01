@@ -1,9 +1,21 @@
 # pr-review comments
 
-How to label review comments, and propose tools for recurring findings. Read this before labeling
-findings. The verdict the labels lead to is in references/criteria__verdict.md.
+How to weigh what the review returned, label it, and propose tools for recurring findings. Read this
+before labeling. The verdict the labels lead to is in references/criteria__verdict.md.
 
-Table of contents: Levels, Recurring findings.
+Table of contents: Weighing, Levels, Recurring findings.
+
+## Weighing
+
+Go through every finding and every dismissed candidate first:
+- **A reason that does not hold:** when the code or the pull request contradicts why a candidate was
+  dismissed, continue the same code-maintainer instance once, with every such candidate and what
+  contradicts it, to settle them again.
+- **The owner's preferences**, when the caller gives them, come before the labels below: they can
+  change a label, or keep a comment from being posted. Never pass them to code-maintainer, so that
+  what it finds does not depend on them.
+- **Nothing hidden from the owner:** the draft lists each dismissed candidate with its reason, and
+  each finding a preference kept from being posted, naming the preference. Never post either.
 
 ## Levels
 
@@ -26,10 +38,10 @@ reworded as references/communication__comments.md says. Anchor it at `path` and 
 | clarify | question | `question` → wondering and ask, `answer_changes` → reasons |
 
 - Label a raise item by its impact and `reach` in this repository, never by its kind. Between two
-  alike in both, one whose `occurrence` is always or normal use ranks above an exceptional one. Two
-  cases differ: self mode makes a convention break with a `precedent` a concern
-  (references/practice__modes.md), and a trusted author gets a question at most
-  (references/criteria__trust.md).
+  alike in both, one whose `occurrence` is always or normal use ranks above an exceptional one.
+- Two cases differ. In self mode, a convention break with a `precedent` is a concern whatever its
+  impact, as for any code the owner writes, except that a split convention stays a question. For a
+  trusted author, a raise item is a question at most (references/criteria__trust.md).
 - A concern that can name neither the harm nor the needless cost is a question.
 - A departure from the repository's settled way that others will copy is at least a suggestion,
   because a pattern left in place gets copied again (`likely_copied`). Link its precedent in the

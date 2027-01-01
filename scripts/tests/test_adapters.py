@@ -51,16 +51,15 @@ class TestCriteria:
         form = Resource.from_contents(json.loads(self.files[FINDINGS_FILE]))
         registry = Registry().with_resource(f"../{FINDINGS_FILE}", form)
         spec = Draft202012Validator(self.spec("agents/code-maintainer/assets/review.schema.json"), registry=registry)
-        change = {"change": "feat/one", "commit": "3f1c0d9", "findings": [finding], "exceptions": []}
+        change = {"change": "feat/one", "commit": "3f1c0d9", "findings": [finding], "dismissed": []}
         review = {"verdict": "changes required", "changes": [change], "checks_run": [], "edits_made": []}
         return [problem.message for problem in spec.iter_errors(review)]
 
     def test_the_review_specs_list_every_category_of_the_criteria(self):
-        categories = re.findall(r"^## (.+)$", self.files[CRITERIA_FILE], re.MULTILINE)
+        categories = re.findall(r"^## (.+)\n\n\| ID \|", self.files[CRITERIA_FILE], re.MULTILINE)
         change = self.spec("agents/code-maintainer/assets/review.schema.json")["properties"]["changes"]["items"]
         category = change["properties"]["findings"]["items"]["properties"]["category"]
         record = self.spec("skills/pr-review/assets/review.schema.json")["properties"]["pull_requests"]["items"]
-        categories.remove("Occurrence")
         assert set(category["enum"]) == set(categories)
         assert set(record["properties"]["concern_categories"]["items"]["enum"]) == set(categories)
 
