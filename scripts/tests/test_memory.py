@@ -14,7 +14,7 @@ from harness.entrypoints import memory
 
 TODAY = date(2027, 3, 1)
 INDEX = "- [repos/alpha.md](repos/alpha.md): how alpha is built and tested; read when changing it.\n"
-FILE = "# alpha\n\n## Testing\n_Fact, confirmed 2027-02-20._\n\n- Tests need a database.\n"
+FILE = "# alpha\n\n## Testing\n_Fact, confirmed 2027-02-25._\n\n- Tests need a database.\n"
 
 
 def found(file: str = FILE, index: str | None = INDEX) -> list[tuple[str, int, str]]:
@@ -58,8 +58,8 @@ class TestReviewDates:
     @pytest.mark.parametrize(
         ("kind", "last_day", "due_day"),
         [
-            ("Fact", "2027-01-31", "2027-01-30"),
-            ("Decision", "2027-01-01", "2026-12-31"),
+            ("Fact", "2027-02-23", "2027-02-22"),
+            ("Decision", "2027-02-16", "2027-02-15"),
         ],
     )
     def test_each_kind_is_due_after_its_own_time(self, kind, last_day, due_day):
@@ -73,7 +73,7 @@ class TestReviewDates:
         assert len(found(section("_Review by 2027-03-01._"))) == 1
 
     def test_entries_can_carry_it_instead_of_the_section(self):
-        kept = "- One, wrapped\n  here. _Fact, confirmed 2027-02-01._"
+        kept = "- One, wrapped\n  here. _Fact, confirmed 2027-02-25._"
         assert found(section(kept)) == []
         assert found(section(f"{kept}\n- Two. _Review by 2027-02-15._")) == [
             ("repos/alpha.md", 4, 'an entry in "Testing" has been due for review since 2027-02-15')
@@ -81,7 +81,7 @@ class TestReviewDates:
         assert "neither starts with" in found(section(f"{kept}\n- Two."))[0][2]
 
     def test_an_entry_can_be_due_before_its_section(self):
-        text = "_Decision, confirmed 2027-02-20._\n\n- Until the fix. _Review by 2027-02-15._"
+        text = "_Decision, confirmed 2027-02-25._\n\n- Until the fix. _Review by 2027-02-15._"
         assert [line for _, line, _ in found(section(text))] == [4]
 
     @pytest.mark.parametrize(
@@ -89,7 +89,7 @@ class TestReviewDates:
         [
             ("Tests need a database.", "neither starts with"),
             ("", "neither starts with"),
-            ("_Habit, confirmed 2027-02-20._", "Habit is not one of Fact, Decision"),
+            ("_Habit, confirmed 2027-02-25._", "Habit is not one of Fact, Decision"),
             ("_Fact, confirmed 2027-02-30._", "2027-02-30 is not a date"),
             ("_Fact, confirmed 2027-03-02._", "still to come"),
         ],
@@ -127,7 +127,7 @@ class TestCommandLine:
         arguments = self.write(base, section("_Fact, confirmed 2027-01-01._\n\n- A detail."))
         assert memory.main(arguments, today=TODAY) == 1
         out = capsys.readouterr().out
-        assert out == 'worker/repos/alpha.md:1: "Testing" has been due for review since 2027-01-31\n'
+        assert out == 'worker/repos/alpha.md:1: "Testing" has been due for review since 2027-01-08\n'
 
     def test_exits_2_without_a_memory_folder(self, base, capsys):
         assert memory.main(["--work-home", str(base)]) == 2
