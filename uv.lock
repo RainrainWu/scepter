@@ -491,7 +491,7 @@ requires-dist = [
     { name = "markdown-it-py", specifier = ">=4.3" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pyyaml", specifier = ">=6.0.5" },
-    { name = "touchstone", git = "https://github.com/RainrainWu/touchstone?rev=fff59798049e41a12ba58350082a5b5b59b173d9" },
+    { name = "touchstone", git = "https://github.com/RainrainWu/touchstone" },
 ]
 
 [package.metadata.requires-dev]
@@ -506,7 +506,7 @@ dev = [
 [[package]]
 name = "touchstone"
 version = "1.0.0"
-source = { git = "https://github.com/RainrainWu/touchstone?rev=fff59798049e41a12ba58350082a5b5b59b173d9#fff59798049e41a12ba58350082a5b5b59b173d9" }
+source = { git = "https://github.com/RainrainWu/touchstone#9493103e9904918da7e66bcda5898b1200ccbf0d" }
 
 [[package]]
 name = "ty"
