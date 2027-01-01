@@ -61,7 +61,7 @@
       "col": 0,
       "type": "external",
       "label": "/pr-review",
-      "sublabel": "stack link · mode, focus, atlas",
+      "sublabel": "stack link · mode, focus, trust levels",
       "tag": "effort medium"
     },
     {
@@ -115,7 +115,7 @@
       "col": 4,
       "type": "backend",
       "label": "Label and write",
-      "sublabel": "criteria__comments.md · comment.schema.json",
+      "sublabel": "criteria__comments.md · its schema",
       "tag": "criteria__verdict.md · one verdict"
     },
     {
@@ -134,6 +134,15 @@
       "type": "security",
       "label": "Link missing",
       "sublabel": "say what is needed"
+    },
+    {
+      "id": "entry",
+      "lane": "skill",
+      "col": 2,
+      "type": "backend",
+      "label": "Entry check",
+      "sublabel": "gated authors · criteria__trust.md",
+      "tag": "fails: send back, no review"
     },
     {
       "id": "secret",
@@ -219,6 +228,27 @@
       "to": "missing",
       "variant": "security",
       "role": "error"
+    },
+    {
+      "from": "collect",
+      "to": "entry",
+      "label": "gated",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "from": "entry",
+      "to": "review",
+      "label": "passes",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "from": "entry",
+      "to": "merge",
+      "label": "fails",
+      "variant": "dashed",
+      "role": "branch"
     },
     {
       "from": "collect",

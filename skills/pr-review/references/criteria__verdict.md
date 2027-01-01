@@ -11,9 +11,10 @@ Take the first row that applies.
 
 | Suggested verdict | When | Then |
 |---|---|---|
+| Send back | Its author is gated and the entry check failed (references/criteria__trust.md) | Draft the review body that reference describes; ask the owner |
 | After its base | It sits above a pull request that is sent back, and fixing the base will move it | Its findings count and it gets its comments, but no suggested action until the base is fixed |
-| Send back | Three or more concerns in its own diff | Draft the review body; ask the owner |
-| Request changes | One or two concerns | Draft the review body; the owner reads the change first |
+| Send back | Three or more concerns in its own diff, unless its author is trusted | Draft the review body; ask the owner |
+| Request changes | Any other concern | Draft the review body; the owner reads the change first |
 | Comment | A question, a decision that needs a human call, or a check that has not passed: one code-maintainer ran, or continuous integration on its head | The owner reads the change first |
 | Approve with suggestions | Only suggestions, checks for the author or nits, with at least one suggestion or check | Ask the owner |
 | Approve | Nothing, or only nits | Ask the owner |
@@ -38,4 +39,11 @@ raises it or its line is outside the diff.
 ## Quality record
 
 For the caller's memory, per pull request: its author, link, date, suggested verdict, its number of
-concerns and their categories, and whether its checks passed.
+concerns and their categories, and whether its checks passed. In peer mode, also:
+- the trust level it was reviewed at;
+- its number of fix and raise findings as code-maintainer returned them, because labels depend on
+  the level and would make records at different levels impossible to compare; leave both out when
+  it was not reviewed;
+- for a gated author, the entry check items that failed, or an empty list when it passed.
+
+A record holds facts about the code, never a judgment about the author.
