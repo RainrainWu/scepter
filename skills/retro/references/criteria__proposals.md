@@ -12,6 +12,9 @@ Table of contents: Allowed targets, Priority, Category, Every proposal.
 - A tool for scepter is a check in its scripts/check.py, proposed as a diff like any other.
 - A tool for another repository is a ticket draft for the owner, under "Tool proposals", never a
   diff here: name the repository, the check, and the incidents it would have caught.
+- A change to the review criteria is a draft for touchstone in the same place, never a rule in
+  scepter: name the rule's ID and the signal, rule or judging step to change. Word it for any
+  project, as touchstone is public; only its incidents, for the owner alone, link to the work.
 - For anything shared with another bot, name who else is affected.
 - Anything the invariants forbid becomes feedback for the owner instead.
 
