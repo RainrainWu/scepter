@@ -1,4 +1,4 @@
-"""The memory command line: parse arguments, wire the adapters into the use case, print findings, set the exit code."""
+"""The memory command: parse arguments, wire the adapters into the use case, print findings, set the exit code."""
 
 import argparse
 import sys
@@ -14,6 +14,7 @@ from harness.use_cases.memory import MemoryService
 
 def main(argv: Sequence[str] | None = None, today: date | None = None) -> int:
     parser = argparse.ArgumentParser(
+        prog="scepter.py memory",
         description="Check the format, size and review dates of the agents' memory. It changes nothing.",
         epilog="Exits with 0 when nothing needs attention, 1 when something does, 2 when there is no memory to read.",
     )

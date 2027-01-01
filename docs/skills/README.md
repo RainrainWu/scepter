@@ -48,8 +48,8 @@ diagram in one change and update this version, so no image mixes two versions' l
    The exporter refuses to overwrite an existing file, so remove the old SVG first.
 
 3. Commit the JSON and the SVG together. `.archify/` holds the intermediate HTML and is ignored.
-4. Run `uv run scripts/check.py --base main`: it fails when a diagram names a file its skill does
-   not have, and warns when a SKILL.md changed while none of its diagrams did.
+4. Run `uv run scripts/scepter.py check --base main`: it fails when a diagram names a file its
+   skill does not have, and warns when a SKILL.md changed while none of its diagrams did.
 
 The architecture diagram in the root README follows the same steps from its source,
 `docs/architecture.json`, with `architecture` in place of `workflow`, `--repo-root .` so Archify

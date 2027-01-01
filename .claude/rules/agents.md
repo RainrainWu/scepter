@@ -17,11 +17,11 @@ Sections, in order: Responsibilities, Invariants, Heuristics, Memories, Communic
 - The frontmatter sets `name` in lowercase letters and hyphens only, `model: claude-opus-5-6` and
   `effort: high` as the defaults, and `memory: user` when the agent keeps one, which lives under
   ~/.claude-work/agent-memory/, never in this repo.
-- Write a path under ~/.claude-work as `{{CLAUDE_WORK_HOME}}/…`, which scripts/install.py renders as
-  this machine's path, including the agent's own `agents/<agent-name>/references/<file>.md` and
+- Write a path under ~/.claude-work as `{{CLAUDE_WORK_HOME}}/…`, which
+  `scripts/scepter.py install` renders as this machine's path, including the agent's own `agents/<agent-name>/references/<file>.md` and
   `agents/<agent-name>/assets/<mode>.schema.json`.
 - agents/_shared/working-rules.md sets the format every agent's memory keeps, and
-  scripts/memory.py checks it. How long each kind lasts and the line limits are in
+  `scripts/scepter.py memory` checks it. How long each kind lasts and the line limits are in
   scripts/harness/entities/policy.py.
 - A rule for several agents goes in agents/_shared/working-rules.md, which the installer appends to
   each.

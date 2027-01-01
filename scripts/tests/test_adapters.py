@@ -16,7 +16,7 @@ from harness.adapters.filesystem import FilesystemRepository
 from harness.adapters.git import GitError, GitRepository
 from harness.entities.model import DenyListTerms, DenyListUnusable
 from harness.entities.policy import CRITERIA_FILE, CRITERIA_SELECTION, FINDINGS_FILE
-from harness.entrypoints import check, install
+from harness.entrypoints import check, command_line, install
 
 
 def git(root: Path, *arguments: str) -> None:
@@ -182,3 +182,16 @@ class TestCommandLines:
         assert install.main(["--work-home", str(work), "--link-into", str(alias)], root=repository) == 1
         assert "is the work configuration folder itself" in capsys.readouterr().err
         assert list(work.iterdir()) == []
+
+    def test_scepter_passes_each_command_its_own_arguments(self, base, capsys):
+        repository = str(base / "work")
+        assert command_line.main(["memory", "--work-home", repository]) == 2
+        assert f"no folder at {repository}" in capsys.readouterr().err
+        for name in command_line.COMMANDS:
+            with pytest.raises(SystemExit) as stopped:
+                command_line.main([name, "--help"])
+            assert stopped.value.code == 0
+            assert f"usage: scepter.py {name}" in capsys.readouterr().out
+        with pytest.raises(SystemExit) as stopped:
+            command_line.main(["other"])
+        assert stopped.value.code == 2

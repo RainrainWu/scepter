@@ -1,6 +1,5 @@
-# The dependencies of both entry points. Everything runs through uv from the repository root:
-# uv run scripts/check.py, uv run scripts/install.py, uv run pytest, uv run ruff check, uv run ruff format,
-# uv run ty check.
+# The dependencies of every command. Everything runs through uv from the repository root:
+# uv run scripts/scepter.py <command>, uv run pytest, uv run ruff check, uv run ruff format, uv run ty check.
 [project]
 name = "scepter"
 version = "0"

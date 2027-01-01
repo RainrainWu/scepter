@@ -1,4 +1,4 @@
-"""The install command line: parse arguments, wire the adapters into the install use case, print, set the exit code."""
+"""The install command: parse arguments, wire the adapters into the install use case, print, set the exit code."""
 
 import argparse
 import sys
@@ -13,7 +13,9 @@ from harness.use_cases.install import InstallService
 
 
 def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Install scepter into the work configuration folder.")
+    parser = argparse.ArgumentParser(
+        prog="scepter.py install", description="Install scepter into the work configuration folder."
+    )
     parser.add_argument(
         "--work-home",
         type=Path,

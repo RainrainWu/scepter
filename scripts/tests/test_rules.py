@@ -599,6 +599,10 @@ class TestPythonCode:
         file = TextFile(path=path, text=text)
         return places(check_python_code(snapshot.replace(tracked_text_files=(file,))))
 
+    def test_a_second_script_is_flagged(self, snapshot):
+        assert self.python_findings(snapshot, "", path="scripts/scepter.py") == []
+        assert self.python_findings(snapshot, "", path="scripts/other.py") == [("scripts/other.py", 1)]
+
     def test_plain_names_dunder_methods_and_one_line_docstrings_pass(self, snapshot):
         text = '"""One line."""\nclass A:\n    def __init__(self):\n        """One."""\n        self._b = 1\n'
         assert self.python_findings(snapshot, text) == []

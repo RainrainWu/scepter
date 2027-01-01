@@ -36,14 +36,18 @@ def check_agent_definitions_use_only_the_home_placeholder(snapshot: RepositorySn
     for path, number, line in rendered_lines(snapshot):
         for placeholder in PLACEHOLDER.findall(line):
             if placeholder != HOME_PLACEHOLDER:
-                yield error(path, number, f"uses {placeholder}; scripts/install.py renders only {HOME_PLACEHOLDER}")
+                yield error(
+                    path, number, f"uses {placeholder}; scripts/scepter.py install renders only {HOME_PLACEHOLDER}"
+                )
 
 
 def check_unrendered_files_lack_the_placeholder(snapshot: RepositorySnapshot) -> Iterator[Finding]:
     for path, number, line in unrendered_lines(snapshot):
         if HOME_PLACEHOLDER in line:
             yield error(
-                path, number, f"uses {HOME_PLACEHOLDER}, which scripts/install.py renders only in agent definitions"
+                path,
+                number,
+                f"uses {HOME_PLACEHOLDER}, which scripts/scepter.py install renders only in agent definitions",
             )
 
 

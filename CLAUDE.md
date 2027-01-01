@@ -37,7 +37,7 @@ every rule file whose `paths` match them yourself, because then none loads.
 ## Pull requests
 
 - Work on a branch and open a pull request; I review and merge every one.
-- First run `uv run scripts/check.py --base main` from the repository root, with HARNESS_DENY_LIST
-  set to a file of company terms kept outside this repo, and fix every violation. CI runs the same
-  check without a deny list, so only your run looks for work content.
+- First run `uv run scripts/scepter.py check --base main` from the repository root, with
+  HARNESS_DENY_LIST set to a file of company terms kept outside this repo, and fix every violation.
+  CI runs the same check without a deny list, so only your run looks for work content.
 - The check decides only what a tool can; the rest of these rules rests on you.
