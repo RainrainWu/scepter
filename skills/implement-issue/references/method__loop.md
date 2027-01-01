@@ -52,8 +52,8 @@ Table of contents: Before the first round, Each round, Stopping.
 ## Stopping
 
 - The loop passes only when the review leaves nothing but check items, every check it ran passed,
-  and the combined check that continuous integration runs passes on every branch; one tool passing on
-  its own is informational.
+  and the combined check that continuous integration runs passes on every branch; one tool passing
+  on its own is informational.
 - Stop at the round limit. The limit counts the rounds of each pass through the loop, the first
   one or one a watch cycle starts; the history in the loop state file carries over to later runs.
 - An out-of-scope failure, a check out of attempts, a check waiting on an approval, and checks or an
