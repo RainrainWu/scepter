@@ -30,7 +30,7 @@ class DenyListSource(Protocol):
 
 class MemorySource(Protocol):
     def files(self) -> dict[str, tuple[TextFile, ...]]:
-        """Read every Markdown file of each agent's memory, by agent."""
+        """Read every Markdown file of each memory, by the agent or the bot that keeps it."""
 
 
 class DocumentReader(Protocol):

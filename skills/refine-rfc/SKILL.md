@@ -23,7 +23,8 @@ review. A draft that strays from the asked scope or rests on unchecked claims is
 Inputs, from the caller, by mode: `draft <requirements-link> [proposal | comparison]` (a ticket,
 parent, or RFC or scout template request) with the constraints, audience, related documents, any
 organization template and the branch (else references/criteria__comparisons.md picks it);
-`revise <rfc-link>` with any spec link; `review <doc-link>` with any focus and the caller's systems.
+`revise <rfc-link>` with any spec link and notes on commenters; `review <doc-link>` with any focus
+and the caller's systems.
 
 Scope: only what the request asks; topics it only mentions go under "Related scope", never designed.
 

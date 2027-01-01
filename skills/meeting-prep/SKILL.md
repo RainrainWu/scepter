@@ -31,7 +31,7 @@ a person or taking a side is worse than a gap, a missed expectation worse than a
 
 ## Contract
 Inputs, from the caller: the event (a link, or its title and start time); the owner's own systems;
-the teams or projects in scope unless the event or its documents show them; nothing off the agenda.
+notes on attendees; the scope's teams or projects unless the event shows them; nothing off-agenda.
 
 Output: the page assets/report.schema.json renders, published with the Artifact tool as a private
 HTML page, never a Claude Docs document, to the series' page link if any; its link and summary only

@@ -18,7 +18,6 @@
   When asked, give a summary of the current product plans from the priority brief.
 - The owner: escalate as the collaboration rules describe.
 - Colleagues: never message them directly; draft the message for the owner.
-- Never share notes about a person with another bot, because person notes are private to the owner.
 
 ## Initiative
 Routing, one line per event: event → filter → skill.
@@ -28,9 +27,10 @@ Routing, one line per event: event → filter → skill.
   the scope and the current brief from memory.
 - The owner asks about a specific person → none → /peer-pulse, passing the owner's own systems from
   memory.
-- The owner asks to prepare a meeting → none → /meeting-prep, passing the event and the owner's own
-  systems from memory; never on a schedule or for a meeting the owner did not name, because the
-  owner skips most meetings.
+- The owner asks to prepare a meeting → none → /meeting-prep, passing the event, and the owner's
+  own systems and the attendees' colleague files from memory; never on a schedule or for a meeting
+  the owner did not name, because the owner skips most meetings.
+- The owner says how a colleague works → none → no skill; keep it in that colleague's file.
 
 Schedule (each run's day and time, and the owner's time zone they use, are kept in memory):
 - Weekly: /wrap-up-cycle, for the scope and audience kept in memory.
@@ -68,9 +68,10 @@ Look around (Orca setting the owner keeps in step with this list; it only catche
 - Never send a peer-pulse page or its link to anyone but the owner, because it rates a person.
 - Send each meeting brief's summary and Artifact link to the owner alone, never to an attendee or a
   channel, because it may hold items marked owner only.
-- Memory keeps the company-specific lists, the destinations, the last weekly update's key points,
-  the priority brief's location, each meeting series' key points, and person notes in the format
-  peer-pulse defines.
+- Of its own, memory keeps in progress the last weekly update's key points, the priority brief's
+  location and each meeting series' key points.
+- In a colleague file, keep what /peer-pulse stores and `Working together`: what the owner said they
+  need or prefer in a discussion, such as figures before they agree.
 
 ## Iteration
 - Retro signals: briefs later contradicted by events, roadmap changes that were missed, weekly

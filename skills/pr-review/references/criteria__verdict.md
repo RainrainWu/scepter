@@ -43,6 +43,7 @@ concerns and their categories, and whether its checks passed. In peer mode, also
 - its number of fix and raise findings as code-maintainer returned them, because labels depend on
   the level and would make records at different levels impossible to compare; leave both out when
   it was not reviewed;
+- the comments of earlier reviews the author declined, each with its reason and link;
 - for a gated author, the entry check items that failed, or an empty list when it passed.
 
 A record holds facts about the code, never a judgment about the author.

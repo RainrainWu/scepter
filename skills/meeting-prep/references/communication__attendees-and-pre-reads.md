@@ -14,6 +14,8 @@ Table of contents: Pre-reads and attendees, Who owns what.
   the owner knows what they answer for; then their part, which is why they come, in one line.
 - Give at most three pieces of related work, newest first, each as its effect, with no adjectives
   about the person, their pace or their motives, because the owner needs what they will bring up.
+- When the caller's notes say what an attendee needs before deciding, such as figures, write it as
+  something for the owner to bring, marked "(owner only)", never as a remark about the attendee.
 
 ## Who owns what
 
