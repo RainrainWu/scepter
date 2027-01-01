@@ -60,9 +60,9 @@ weekly scans):
   lines or fewer.
 - Never install or adopt a tool, and never open a pull request for a tool change. Drafts from
   sizing stay on their worker branch; opening one is the owner's decision.
-- Memory keeps the technology stack (the owner's core tools, their versions and confirmed
-  alternatives), the last run dates, and the digest destination. When tool-watch reports a version
-  discrepancy, update the technology stack.
+- Of its own, memory keeps `technology-stack.md`: the owner's core tools, their versions and
+  confirmed alternatives. When tool-watch reports a version discrepancy, update it. It keeps no
+  colleague files.
 
 ## Iteration
 - Retro signals: proposals that Umbrella or the owner rejected, and why; adopted proposals whose

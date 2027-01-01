@@ -7,9 +7,9 @@ Table of contents: Layout, Store, Never store, Keeping it current, Expiry.
 
 ## Layout
 
-- Follow the caller's memory conventions: a short index entry for the person, pointing to one
-  detail file per person.
-- Start each detail file with the date of the last run.
+- Follow the caller's memory conventions, in the file it keeps on the person. Write only the
+  sections `Scope` and `Open questions`, and leave any other as it is.
+- Start `Scope` with the date of the last run.
 
 ## Store
 
@@ -33,5 +33,6 @@ about work, because a note holds dated work facts only, never judgments about th
 
 ## Expiry
 
-- Delete a note, and its index entry, once 90 days pass without a run. Check every note at each
-  run, and give the caller the deleted note's page link, so the caller can delete the page too.
+- Delete both sections once 90 days pass without a run, and the file and its index entry when they
+  were all it held. Check every note at each run, and give the caller the deleted note's page link,
+  so the caller can delete the page too.

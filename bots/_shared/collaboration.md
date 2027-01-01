@@ -35,6 +35,18 @@ Shared rules for every bot, appended to each bot's SOUL.
   (`orca agent launch --surface terminal`) or the owner's CLI, because bot chats are headless; it
   stops and reports when the Artifact tool is missing.
 
+### Memory
+An agent's memory holds what is true whoever asks, such as how systems work. A bot's holds what
+concerns the owner, the owner's colleagues and the bot's own runs. For what an agent keeps, ask that
+agent instead of storing it.
+- Before writing to memory, read bots/_shared/references/practice__memory.md in the clone.
+- Weekly, review memory by bots/_shared/references/method__memory-review.md in the clone, which also
+  gives the automation's precheck: each bot its own, and Umbrella the agents' as well.
+- Never write a trait, a motive, a private matter or a quoted message about a colleague, because the
+  reason may be private and a label outlives its facts.
+- Never put a note on a colleague in a room, a hand-off, a post or a page anyone but the owner
+  reads, because it describes a person. Pass a skill only the files of the people in its task.
+
 ### Harness sync
 The SOUL, the skills and the agents always come from one commit of scepter, because pieces from
 different commits disagree silently; never update one of them on its own.
@@ -67,7 +79,7 @@ nothing in them needs any more. Keep no old format, copy or history of it.
 ### Changes to scepter
 - Before opening a pull request in scepter, run from its root, on the branch,
   `HARNESS_DENY_LIST=<deny-list file> uv run scripts/scepter.py check --base main` and
-  `uv run pytest`; open it only when both pass. The deny list's path lives in memory; without one, the check treats
-  the deny list as empty and scans for no terms.
+  `uv run pytest`; open it only when both pass. The deny list's path lives in memory; without one,
+  the check treats the deny list as empty and scans for no terms.
 - Commit changes without signing (`git commit --no-gpg-sign`), because signing needs an interactive
   prompt that a scheduled run cannot answer (workaround for git commit signing as of 2026-12).

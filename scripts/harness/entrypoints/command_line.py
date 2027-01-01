@@ -8,7 +8,7 @@ from harness.entrypoints import check, install, memory
 COMMANDS = {
     "check": (check.main, "check this repository against its own rules"),
     "install": (install.main, "install the profile, the skills and the agents into the work configuration folder"),
-    "memory": (memory.main, "list what needs a review in the agents' memory"),
+    "memory": (memory.main, "list what needs a review in the agents' and the bots' memory"),
 }
 
 

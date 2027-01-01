@@ -1,9 +1,9 @@
 # pr-review trust levels
 
-How far the owner's trust in an author changes a peer review. Read this in peer mode, before
-collecting a pull request. Self and dependency mode have no levels.
+How far the owner's trust in an author, and the author's earlier reviews, change a peer review. Read
+this in peer mode, before collecting a pull request. Self and dependency mode have no levels.
 
-Table of contents: Levels, Entry check.
+Table of contents: Levels, Entry check, Earlier reviews.
 
 ## Levels
 
@@ -38,3 +38,12 @@ pull request, its checks and a search of the repository:
 - A secret in the diff stops the run first, whatever the entry check finds.
 - A pending check, or an item you cannot decide from these sources, does not fail; say so in the
   draft.
+
+## Earlier reviews
+
+When the caller passes an author's records from earlier pull requests, use only those of this
+repository:
+- **What recurs** goes into the review task as places to check first, naming the problem and never
+  the author. It is no evidence: a finding still rests on this diff alone.
+- **A comment they declined with a reason:** post one of the same kind only when that reason does
+  not hold here, and say why it does not.

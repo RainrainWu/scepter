@@ -20,7 +20,10 @@ AGENT_MEMORY = "user"
 MEMORY_FOLDER = "agent-memory"  # under the work home, a folder per agent
 MEMORY_INDEX = "MEMORY.md"
 MEMORY_FILE_LIMIT = 150  # lines, the index included: Claude Code loads only its first 200
-MEMORY_LIFETIMES = {"Fact": 7, "Decision": 14}  # days from confirmed to due
+BOT_MEMORY_ARCHIVE = "archive.md"  # Orca's own record of what its nightly Tidy-up retired
+# Days from confirmed to due, by kind; None for what each run overwrites.
+AGENT_MEMORY_LIFETIMES: dict[str, int | None] = {"Fact": 7, "Decision": 14}
+BOT_MEMORY_LIFETIMES: dict[str, int | None] = {**AGENT_MEMORY_LIFETIMES, "Colleague": 14, "Progress": None}
 HOME_PLACEHOLDER = "{{CLAUDE_WORK_HOME}}"
 AGENT_LINK_PREFIX = f"{HOME_PLACEHOLDER}/agents/"
 CRITERIA_FILE = "review-criteria.md"

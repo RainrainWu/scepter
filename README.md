@@ -31,9 +31,9 @@ project state, people) never lives here; it stays in the work profile's memory.
   - Reinstalling during a session takes effect from the next user message.
   - The setup script's result is [cached for roughly two
     days](https://code.claude.com/docs/en/cloud-environments).
-- **Check agent memory:** `uv run scripts/scepter.py memory` lists, without using a model, what is
-  due for review, too long, undated or missing from an index; it names files and sections and
-  changes nothing.
+- **Check memory:** `uv run scripts/scepter.py memory [agents | <bot-name>]...` lists, without using
+  a model, what is due for review, too long, undated or missing from an index in the memory of the
+  agents and the bots; it names files and sections and changes nothing. Each bot runs it weekly.
 - **Run:** start bot sessions with `CLAUDE_CONFIG_DIR=~/.claude-work`.
 - **Sync:** Umbrella syncs one local clone daily (fast-forward, `scripts/scepter.py install`, agent
   memory refresh); each bot then rebuilds its `SOUL.md` with `bots/_shared/collaboration.md` from that

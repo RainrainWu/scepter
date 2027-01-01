@@ -1,4 +1,4 @@
-"""Tests for the agents' memory: the rules on in-memory files, and the command line on a temporary folder."""
+"""Tests for the memory of agents and bots: the rules on in-memory files, and the command line on temporary folders."""
 
 from datetime import date
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from harness.adapters.markdown import parse
 from harness.entities.files import TextFile
 from harness.entities.memory import MemoryFolder
-from harness.entities.policy import MEMORY_FILE_LIMIT, MEMORY_LIFETIMES
+from harness.entities.policy import AGENT_MEMORY_LIFETIMES, BOT_MEMORY_LIFETIMES, MEMORY_FILE_LIMIT
 from harness.entities.rules.memory import check_memory
 from harness.entrypoints import memory
 
@@ -21,7 +21,7 @@ def found(file: str = FILE, index: str | None = INDEX) -> list[tuple[str, int, s
     """What the rules report on a memory of one file and its index."""
     texts = {"worker/repos/alpha.md": file} | ({} if index is None else {"worker/MEMORY.md": index})
     files = tuple(parse(TextFile(path=path, text=text)) for path, text in texts.items())
-    findings = check_memory(MemoryFolder(agent="worker", files=files), TODAY)
+    findings = check_memory(MemoryFolder(owner="worker", files=files), TODAY)
     return [(finding.path.removeprefix("worker/"), finding.line, finding.message) for finding in findings]
 
 
@@ -105,10 +105,43 @@ class TestReviewDates:
             ]
 
 
-def test_the_shared_rules_name_every_kind():
-    rules = Path(__file__).parents[2] / "agents/_shared/working-rules.md"
-    text = rules.read_text(encoding="utf-8")
-    assert [kind for kind in MEMORY_LIFETIMES if f"  - {kind}: " not in text] == []
+@pytest.mark.parametrize(
+    ("path", "kinds"),
+    [
+        ("agents/_shared/working-rules.md", AGENT_MEMORY_LIFETIMES.keys()),
+        ("bots/_shared/references/practice__memory.md", BOT_MEMORY_LIFETIMES.keys() - AGENT_MEMORY_LIFETIMES.keys()),
+    ],
+)
+def test_the_shared_rules_name_every_kind(path, kinds):
+    text = (Path(__file__).parents[2] / path).read_text(encoding="utf-8")
+    assert [kind for kind in kinds if f"  - {kind}: " not in text] == []
+
+
+class TestBots:
+    INDEX = "- [memory/progress.md](memory/progress.md): where each run stopped; read before a run.\n"
+
+    def found(self, file: str, index: str = INDEX) -> list[tuple[str, int, str]]:
+        texts = {"helper/MEMORY.md": index, "helper/memory/progress.md": file}
+        files = tuple(parse(TextFile(path=path, text=text)) for path, text in texts.items())
+        findings = check_memory(MemoryFolder(owner="helper", files=files, is_bot=True), TODAY)
+        return [(finding.path, finding.line, finding.message) for finding in findings]
+
+    def test_progress_is_never_due(self):
+        assert self.found(section("_Progress, confirmed 2026-01-01._")) == []
+
+    def test_a_colleague_section_is_due_after_two_weeks(self):
+        assert self.found(section("_Colleague, confirmed 2027-02-16._")) == []
+        assert len(self.found(section("_Colleague, confirmed 2027-02-15._"))) == 1
+
+    @pytest.mark.parametrize("kind", ["Colleague", "Progress"])
+    def test_an_agent_has_no_such_kind(self, kind):
+        assert f"{kind} is not one of Fact, Decision" in found(section(f"_{kind}, confirmed 2027-02-25._"))[0][2]
+
+    def test_a_note_left_in_the_index(self):
+        index = f"# Memory\n\n- 2027-02-27 The owner moved the report.\n{self.INDEX}"
+        assert self.found(section("_Progress, confirmed 2027-02-25._"), index) == [
+            ("helper/MEMORY.md", 3, "holds a note that no file has taken in yet")
+        ]
 
 
 class TestCommandLine:
@@ -117,11 +150,11 @@ class TestCommandLine:
         (folder / "repos").mkdir(parents=True, exist_ok=True)
         (folder / "MEMORY.md").write_text(INDEX)
         (folder / "repos/alpha.md").write_text(file)
-        return ["--work-home", str(base)]
+        return ["agents", "--work-home", str(base)]
 
     def test_exits_0_when_nothing_is_due(self, base, capsys):
         assert memory.main(self.write(base, FILE), today=TODAY) == 0
-        assert capsys.readouterr().out == "OK: nothing to review, 1 agents checked.\n"
+        assert capsys.readouterr().out == "OK: nothing to review, 1 checked.\n"
 
     def test_exits_1_and_names_places_but_never_content(self, base, capsys):
         arguments = self.write(base, section("_Fact, confirmed 2027-01-01._\n\n- A detail."))
@@ -130,5 +163,30 @@ class TestCommandLine:
         assert out == 'worker/repos/alpha.md:1: "Testing" has been due for review since 2027-01-08\n'
 
     def test_exits_2_without_a_memory_folder(self, base, capsys):
-        assert memory.main(["--work-home", str(base)]) == 2
+        assert memory.main(["--work-home", str(base), "--bots-home", str(base / "bots")]) == 2
         assert "no folder at" in capsys.readouterr().err
+
+    def test_reads_the_named_bot_and_only_its_memory(self, base, capsys):
+        _, *arguments = self.write(base, section("_Fact, confirmed 2027-01-01._"))
+        for name in ("helper", "other"):
+            soul = base / "repository/bots" / name / "SOUL.md"
+            soul.parent.mkdir(parents=True)
+            soul.write_text("")
+        home = base / "homes/helper"
+        (home / "memory/clone/docs").mkdir(parents=True)
+        for path in ("SOUL.md", "memory/archive.md", "memory/clone/docs/a.md"):
+            (home / path).write_text("No section here.\n")
+        (home / "MEMORY.md").write_text("- [memory/settings.md](memory/settings.md): the owner's choices.\n")
+        (home / "memory/settings.md").write_text(section("_Decision, confirmed 2027-02-25._"))
+
+        def run(*owners: str) -> int:
+            homes = [*arguments, "--bots-home", str(base / "homes")]
+            return memory.main([*owners, *homes], root=base / "repository", today=TODAY)
+
+        assert run("helper") == 0
+        assert capsys.readouterr().out == "OK: nothing to review, 1 checked.\n"
+        assert run() == 1, "every memory on this machine, the agents' included"
+        assert capsys.readouterr().out.startswith("worker/repos/alpha.md:1: ")
+        assert run("other") == 2, "a bot named but without a home"
+        with pytest.raises(SystemExit):
+            run("nobody")

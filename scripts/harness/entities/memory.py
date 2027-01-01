@@ -1,11 +1,12 @@
-"""An agent's memory as the rules look at it."""
+"""The memory of an agent or a bot as the rules look at it."""
 
 from harness.entities.files import Document
 from harness.entities.value import Value
 
 
 class MemoryFolder(Value):
-    """agent-memory/<agent>/: its Markdown files, their paths relative to agent-memory/."""
+    """One owner's Markdown files, their paths starting with its name."""
 
-    agent: str
+    owner: str
     files: tuple[Document, ...]
+    is_bot: bool = False
