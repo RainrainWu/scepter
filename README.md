@@ -40,7 +40,7 @@ project state, people) never lives here; it stays in the work profile's memory.
   clone and refreshes its own memory, so all three run one commit.
 
 The diagram was generated with [Archify](https://github.com/tt-a1i/archify) from the repository
-contents at commit `4652050`.
+contents at commit `429f345`.
 
 ## Skills
 
